@@ -18,6 +18,9 @@
         '<p class="xs text-blue">' + esc(AREA_LABELS[i.area] || i.area) + '</p>' +
         '<p class="xs mt-1" style="color:var(--gray-500)">' + esc(i.description) + '</p></li>').join('');
 
+    const video = s.video_id && /^[\w-]{11}$/.test(s.video_id)
+        ? '<div class="video-wrap" style="position:relative;padding-bottom:56.25%;height:0"><iframe src="https://www.youtube.com/embed/' + esc(s.video_id) + '" title="Project video" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
+        : '<div class="notice">Group video (10-12 minutes) will be embedded here. ' + esc(s.video_note || '') + '</div>';
     document.getElementById('app').innerHTML =
         '<section class="hero"><div class="container">' +
         '<p class="eyebrow">Scenario</p><h1>' + esc(s.scenario_title) + '</h1>' +
@@ -26,6 +29,7 @@
         '<a href="how-it-works.html" class="btn btn-outline">See how the model works</a></div></div></section>' +
         '<div class="container page stack-10" style="padding-top:2.5rem;padding-bottom:2.5rem">' +
         '<div class="notice">' + WARNING_ICON + '<p>' + esc(s.hypothetical_notice) + '</p></div>' +
+        '<section><h2 class="h2 mb-3">Project video</h2>' + video + '</section>' +
         '<section><h2 class="h2 mb-2">Context</h2><p class="max-4xl" style="color:var(--gray-700)">' + esc(s.scenario_context) + '</p></section>' +
         '<section><h2 class="h2 mb-4">Stakeholders</h2><div class="grid sm-2 lg-3">' + stakeholders + '</div></section>' +
         '<section class="grid md-2 gap-8">' +

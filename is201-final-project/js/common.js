@@ -88,9 +88,7 @@
             ['index.html', 'Overview', 'home'],
             ['simulator.html', 'Simulator', 'simulator'],
             ['how-it-works.html', 'How it works', 'model'],
-            ['references.html', 'References', 'references'],
-            ['ai-use.html', 'AI Use', 'ai-use'],
-            ['team.html', 'Team', 'team'],
+            ['references.html', 'References, AI Use & Team', 'references'],
         ];
         const items = links.map((l) =>
             '<a href="' + l[0] + '"' + (l[2] === page ? ' class="active" aria-current="page"' : '') + '>' + l[1] + '</a>').join('');

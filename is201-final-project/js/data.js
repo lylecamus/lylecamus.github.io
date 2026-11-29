@@ -149,7 +149,9 @@ window.SIM_DATA = {
         "citation": "National Institute of Standards and Technology (2024). The NIST Cybersecurity Framework (CSF) 2.0.",
         "url": "https://www.nist.gov/cyberframework"
       }
-    ]
+    ],
+    "video_id": "",
+    "video_note": "Add the 11-character YouTube video ID to settings.video_id in data.js to embed the group video here."
   },
   "indicators": [
     {
@@ -206,11 +208,12 @@ window.SIM_DATA = {
           "label": "Online-only platform",
           "description": "Requires continuous internet.",
           "tradeoff": "Cheapest to build, but excludes poorly connected schools.",
-          "rationale": "Digital-only models exclude those with limited connectivity (UNICEF & ITU, 2020), which in the Philippines means many GIDA schools and low-income households.",
+          "rationale": "Digital-only models exclude those with limited connectivity (UNICEF & ITU, 2020), which in the Philippines means many GIDA schools and low-income households. Continuous connection sends learner activity to remote servers, which increases exposure. Hypothetical weight.",
           "effects": {
             "fairness": -20,
             "efficiency": 10,
-            "sustainability": -5
+            "sustainability": -5,
+            "privacy": -5
           },
           "is_default": true,
           "id": "connectivity.online"
@@ -220,11 +223,12 @@ window.SIM_DATA = {
           "label": "Offline-first with periodic sync",
           "description": "Content is cached locally and syncs when possible.",
           "tradeoff": "Works in remote schools, but costs more to build.",
-          "rationale": "Offline-first design is a standard approach for low-connectivity contexts (UNESCO, 2023) and fits GIDA schools with intermittent signal.",
+          "rationale": "Offline-first design is a standard approach for low-connectivity contexts (UNESCO, 2023) and fits GIDA schools with intermittent signal. Learner records stay on local school servers between syncs, so less data moves through third parties. Hypothetical weight.",
           "effects": {
             "fairness": 20,
             "efficiency": -10,
-            "sustainability": 5
+            "sustainability": 5,
+            "privacy": 5
           },
           "is_default": false,
           "id": "connectivity.offline"
@@ -242,11 +246,13 @@ window.SIM_DATA = {
           "label": "Learners bring their own devices",
           "description": "No school-provided devices.",
           "tradeoff": "No device cost to the agency, but many learners have none.",
-          "rationale": "Device ownership follows income, so this widens gaps (van Dijk, 2020).",
+          "rationale": "Device ownership follows income, so this widens gaps (van Dijk, 2020). Personal devices mix learner data with family accounts and apps, and the school cannot enforce updates or safeguards. Hypothetical weight.",
           "effects": {
             "fairness": -15,
             "sustainability": 5,
-            "efficiency": 5
+            "efficiency": 5,
+            "privacy": -5,
+            "security": -5
           },
           "is_default": true,
           "id": "devices.byod"
@@ -256,11 +262,13 @@ window.SIM_DATA = {
           "label": "School-lent shared devices",
           "description": "Devices provided to schools.",
           "tradeoff": "More equal, but costly and creates e-waste.",
-          "rationale": "Providing devices narrows access gaps but adds lifecycle impact (Forti et al., 2020), including e-waste handling under RA 9003 and RA 6969.",
+          "rationale": "Providing devices narrows access gaps but adds lifecycle impact (Forti et al., 2020), including e-waste handling under RA 9003 and RA 6969. School-managed devices can be configured and monitored by the school, which keeps learner data off personal accounts. Hypothetical weight.",
           "effects": {
             "fairness": 15,
             "sustainability": -10,
-            "efficiency": -5
+            "efficiency": -5,
+            "privacy": 5,
+            "security": 5
           },
           "is_default": false,
           "id": "devices.school"
@@ -291,10 +299,11 @@ window.SIM_DATA = {
           "label": "Localised content in regional languages",
           "description": "Materials adapted by region and mother tongue, such as Cebuano, Ilocano, Hiligaynon and others.",
           "tradeoff": "More inclusive, but costs more.",
-          "rationale": "Localisation, consistent with the mother tongue approach in RA 10533, improves access and relevance.",
+          "rationale": "Localisation, consistent with the mother tongue approach in RA 10533, improves access and relevance. Privacy notices and complaint channels in learners' and parents' own languages make rights usable in practice (RA 10173 transparency principle). Hypothetical weight.",
           "effects": {
             "fairness": 10,
-            "efficiency": -5
+            "efficiency": -5,
+            "accountability": 5
           },
           "is_default": false,
           "id": "content.local"
@@ -312,10 +321,12 @@ window.SIM_DATA = {
           "label": "No dedicated training",
           "description": "Teachers learn on their own.",
           "tradeoff": "No cost, but uneven use.",
-          "rationale": "Technology without teacher support often fails to improve learning (Reich, 2020).",
+          "rationale": "Technology without teacher support often fails to improve learning (Reich, 2020). Without training, teachers are less able to spot data misuse or unsafe account practices, and complaints have no clear route. Hypothetical weight.",
           "effects": {
             "fairness": -5,
-            "efficiency": -10
+            "efficiency": -10,
+            "accountability": -5,
+            "security": -5
           },
           "is_default": true,
           "id": "teachers.none"
@@ -325,11 +336,13 @@ window.SIM_DATA = {
           "label": "Ongoing training and support",
           "description": "Training and a help channel.",
           "tradeoff": "Improves use, but takes teacher time and budget.",
-          "rationale": "Teacher support is a major factor in effective use (UNESCO, 2023).",
+          "rationale": "Teacher support is a major factor in effective use (UNESCO, 2023). Trained teachers can explain learner rights, flag misuse and handle complaints, and they apply basic child-safety and account-security practice (RA 10173; RA 7610). Hypothetical weight.",
           "effects": {
             "fairness": 5,
             "efficiency": 10,
-            "sustainability": -3
+            "sustainability": -3,
+            "accountability": 5,
+            "security": 5
           },
           "is_default": false,
           "id": "teachers.training"
@@ -362,11 +375,12 @@ window.SIM_DATA = {
           "label": "Minimal, school-controlled data",
           "description": "Only data needed for teaching, held by the agency.",
           "tradeoff": "Protects children, but less insight.",
-          "rationale": "Data minimisation is a core principle of RA 10173.",
+          "rationale": "Data minimisation is a core principle of RA 10173. Data minimisation and school control follow the proportionality principle of the Data Privacy Act and make oversight simpler (RA 10173; NPC guidance). Hypothetical weight.",
           "effects": {
             "privacy": 15,
             "security": 5,
-            "efficiency": -5
+            "efficiency": -5,
+            "accountability": 10
           },
           "is_default": false,
           "id": "data.minimal"
