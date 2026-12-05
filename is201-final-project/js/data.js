@@ -6,7 +6,7 @@ window.SIM_DATA = {
     "max_score": 100,
     "team_name": "Ethics Across Borders",
     "scenario_title": "Digital Learning for Public Schools: A Unified DepEd Platform, Including Geographically Isolated Communities",
-    "scenario_summary": "The Department of Education (DepEd) plans one digital learning platform for all public schools, including island, mountain and indigenous community schools with poor connectivity. You advise DepEd on 22 decisions in six groups: access and technology, content and pedagogy, capacity and support, student wellbeing, learner data, and platform governance. Each choice shifts trade-offs among equity of access, governance, sustainability, learner privacy, child safety, affordability and learning effectiveness.",
+    "scenario_summary": "The Department of Education (DepEd) plans one digital learning platform for all public schools, including island, mountain and indigenous community schools with poor connectivity. You advise DepEd on 21 decisions in six groups: access and technology, content and pedagogy, capacity and support, student wellbeing, learner data, and platform governance. Each choice shifts trade-offs among equity of access, governance, sustainability, learner privacy, child safety, affordability and learning effectiveness.",
     "scenario_context": "The Philippines has thousands of public schools across 7,000 islands. Some are in cities with fibre internet, while others are in geographically isolated and disadvantaged areas (GIDA) with intermittent mobile signal and shared devices. The pandemic showed how modular and online learning left many learners behind, and the 2022 PISA results showed low learning levels. Teachers are overloaded, and learners speak many languages at home, while instruction is in Filipino, English and mother tongues. Learner data belongs to minors and is protected by RA 10173 and child protection rules.",
     "stakeholders": [
       {
@@ -252,8 +252,8 @@ window.SIM_DATA = {
           "tradeoff": "No public device cost, but access depends on household income.",
           "rationale": "Access follows household income. Many poor and GIDA homes have no device or only one shared phone (UNICEF & ITU, 2020). Devices stay unmanaged, so account security is weaker. Hypothetical weight.",
           "effects": {
-            "fairness": -3,
-            "sustainability": 4,
+            "fairness": -4,
+            "sustainability": 5,
             "security": -4,
             "cost": 3
           },
@@ -269,11 +269,11 @@ window.SIM_DATA = {
           "tradeoff": "Removes the biggest hardware barrier, but costs the most and adds e-waste.",
           "rationale": "A device in every eligible home removes the main hardware barrier. Procurement adds e-waste, while managed devices are easier to secure. Hypothetical weight.",
           "effects": {
-            "fairness": 3,
-            "sustainability": -7,
-            "security": 3,
+            "fairness": 4,
+            "sustainability": -8,
+            "security": 4,
             "efficiency": 2,
-            "cost": -3
+            "cost": -4
           },
           "gains": "Island, GIDA and low-income learners",
           "loses": "DepEd budget; the environment (device e-waste)",
@@ -289,7 +289,7 @@ window.SIM_DATA = {
           "effects": {
             "fairness": 2,
             "sustainability": -3,
-            "security": 2,
+            "security": 3,
             "efficiency": 1,
             "cost": -2
           },
@@ -316,7 +316,7 @@ window.SIM_DATA = {
           "effects": {
             "fairness": -5,
             "efficiency": 2,
-            "sustainability": -4,
+            "sustainability": -5,
             "privacy": -3,
             "cost": 1
           },
@@ -352,7 +352,7 @@ window.SIM_DATA = {
           "effects": {
             "fairness": 4,
             "efficiency": -2,
-            "sustainability": 4,
+            "sustainability": 5,
             "privacy": 3,
             "cost": -2
           },
@@ -396,7 +396,7 @@ window.SIM_DATA = {
           "effects": {
             "fairness": 5,
             "accountability": 7,
-            "sustainability": -9,
+            "sustainability": -10,
             "efficiency": 2,
             "cost": -2
           },
@@ -412,7 +412,7 @@ window.SIM_DATA = {
           "tradeoff": "Faster and cheaper, but some learners wait for full access.",
           "rationale": "Core features remove the most severe barriers early. Full inclusion is delayed, and the added overhead is smaller than for full compliance. Hypothetical weight.",
           "effects": {
-            "fairness": 2,
+            "fairness": 3,
             "accountability": 3,
             "sustainability": -4,
             "efficiency": 1,
@@ -475,7 +475,7 @@ window.SIM_DATA = {
           "rationale": "When learners must buy tools themselves, outcomes track family income. Fewer vendor tools means less data shared. Hypothetical weight.",
           "effects": {
             "fairness": -3,
-            "efficiency": -2,
+            "efficiency": -3,
             "privacy": 2,
             "cost": 2
           },
@@ -516,8 +516,8 @@ window.SIM_DATA = {
           "tradeoff": "Best comprehension, but costly to produce and may depart from the Filipino/English default.",
           "rationale": "Teaching in the home language helps comprehension and inclusion. It costs more to produce and sits less cleanly with the default medium in RA 12027. Hypothetical weight.",
           "effects": {
-            "fairness": 3,
-            "efficiency": 2,
+            "fairness": 4,
+            "efficiency": 3,
             "accountability": -1,
             "cost": -2
           },
@@ -562,7 +562,7 @@ window.SIM_DATA = {
             "accountability": 3,
             "efficiency": -1,
             "fairness": -1,
-            "cost": 1
+            "cost": 2
           },
           "gains": "Teachers (ready-made materials); DepEd quality control",
           "loses": "Learners who need locally relevant content",
@@ -579,7 +579,7 @@ window.SIM_DATA = {
             "fairness": 2,
             "efficiency": 2,
             "accountability": 1,
-            "cost": -1
+            "cost": -2
           },
           "gains": "Learners who relate to local examples",
           "loses": "Teachers (extra preparation work)",
@@ -683,7 +683,7 @@ window.SIM_DATA = {
             "fairness": -3,
             "accountability": -2,
             "efficiency": -1,
-            "cost": 1
+            "cost": 2
           },
           "gains": "Teachers and DepEd (simplest to run)",
           "loses": "Learners with disabilities or poor connectivity",
@@ -714,7 +714,7 @@ window.SIM_DATA = {
           "tradeoff": "Most equitable, but adds teacher workload and makes grades harder to compare.",
           "rationale": "Designing for all learners from the start removes barriers before they appear. Teacher workload and comparability are the costs. Hypothetical weight.",
           "effects": {
-            "fairness": 3,
+            "fairness": 4,
             "accountability": 3,
             "efficiency": 2,
             "cost": -2
@@ -777,8 +777,8 @@ window.SIM_DATA = {
             "privacy": -6,
             "fairness": -1,
             "efficiency": 2,
-            "security": 3,
-            "cost": -1
+            "security": 4,
+            "cost": -2
           },
           "gains": "Schools that want strong cheating control; learners who follow the rules",
           "loses": "Learners flagged by weak connections; learners' privacy; DepEd (licences)",
@@ -789,124 +789,66 @@ window.SIM_DATA = {
       "id": "grading"
     },
     {
-      "key": "training",
-      "name": "Learner and teacher training",
-      "description": "How are learners and teachers prepared to use the LMS and other technologies?",
-      "group": "capacity",
-      "options": [
-        {
-          "key": "none",
-          "label": "No dedicated training",
-          "description": "Learners and teachers figure out the platform on their own.",
-          "tradeoff": "No cost, but digital-literacy gaps leave unsupported learners behind.",
-          "rationale": "Untrained teachers shift the burden to learners, and unsupported learners fall behind. Untrained staff are also more likely to mishandle accounts and data. Hypothetical weight.",
-          "effects": {
-            "fairness": -3,
-            "efficiency": -4,
-            "security": -4,
-            "accountability": -2,
-            "cost": 2
-          },
-          "gains": "DepEd budget; teachers' time",
-          "loses": "Learners and teachers with low digital skills",
-          "is_default": true,
-          "id": "training.none"
-        },
-        {
-          "key": "video",
-          "label": "Video tutorials or links only",
-          "description": "Tutorials are posted at the start of the school year.",
-          "tradeoff": "Cheap and available any time, but assumes bandwidth and self-study.",
-          "rationale": "Posted guides help confident users but assume bandwidth and self-study (see connectivity). Hypothetical weight.",
-          "effects": {
-            "fairness": -1,
-            "efficiency": 1,
-            "cost": 1
-          },
-          "gains": "Confident, well-connected learners and teachers",
-          "loses": "Learners with weak signal or low digital skills",
-          "is_default": false,
-          "id": "training.video"
-        },
-        {
-          "key": "live",
-          "label": "Live orientation plus video tutorials with offline copies",
-          "description": "In-person or live orientation, supported by videos that can be saved offline.",
-          "tradeoff": "Best preparation, but costs time away from teaching.",
-          "rationale": "Hands-on orientation builds competence (DepEd Order 42, s. 2017 teacher standards) and offline copies reach weakly connected learners. It takes teaching time and extra content. Hypothetical weight.",
-          "effects": {
-            "fairness": 3,
-            "efficiency": 4,
-            "security": 3,
-            "accountability": 2,
-            "sustainability": -3,
-            "cost": -2
-          },
-          "gains": "Learners and teachers with low digital skills; remote schools with offline copies",
-          "loses": "Teachers' teaching time; DepEd budget",
-          "is_default": false,
-          "id": "training.live"
-        }
-      ],
-      "id": "training"
-    },
-    {
       "key": "support",
-      "name": "Technical support and help resources",
-      "description": "Who fixes technical problems with the LMS, where do learners reach them, and what are the hours?",
+      "name": "Training and technical support",
+      "description": "How are learners and teachers prepared to use the LMS, and who fixes technical problems, where can they be reached, and when?",
       "group": "capacity",
       "options": [
         {
-          "key": "school",
-          "label": "School-level support with built-in guides",
-          "description": "Clear in-platform instructions, FAQs and a school contact.",
-          "tradeoff": "Always on hand to all users, but relies on local capacity and extra platform features.",
-          "rationale": "Built-in guides give all users instructions and FAQs, so most issues resolve at once. They need more storage and additional LMS features. Hypothetical weight.",
-          "effects": {
-            "fairness": 5,
-            "efficiency": 6,
-            "sustainability": -13,
-            "cost": -1
-          },
-          "gains": "All users, who find instructions in the platform",
-          "loses": "ICT coordinators in schools (extra load); energy use of extra features",
-          "is_default": true,
-          "id": "support.school"
-        },
-        {
-          "key": "regional",
-          "label": "Regional support with mandatory training",
-          "description": "A regional help desk plus required training for learners and teachers.",
-          "tradeoff": "More uniform support, but slower, and learners in isolated areas may miss the training.",
-          "rationale": "Training builds familiarity and digital literacy. Not everyone can attend, especially in isolated communities, which leaves knowledge gaps. It adds storage and setup. Hypothetical weight.",
-          "effects": {
-            "fairness": 3,
-            "efficiency": 4,
-            "sustainability": -9,
-            "cost": -2
-          },
-          "gains": "Schools with weak ICT capacity (uniform regional help)",
-          "loses": "Learners in isolated areas who cannot attend training",
-          "is_default": false,
-          "id": "support.regional"
-        },
-        {
-          "key": "email",
-          "label": "Email support on request only",
-          "description": "No help desk. Learners email when they have a problem.",
-          "tradeoff": "Lightest on the platform, but disadvantages the least confident and least connected users.",
-          "rationale": "Not all users have email or know how to use it, so issues stay unresolved. It uses little storage, but sends learner problems to another third-party application. Hypothetical weight.",
+          "key": "minimal",
+          "label": "No training; email help on request only",
+          "description": "Learners and teachers learn the platform on their own and email when something breaks.",
+          "tradeoff": "Lightest on budget, platform and staff time, but leaves the least confident and least connected users stranded.",
+          "rationale": "Untrained users fall behind and untrained staff are more likely to mishandle accounts and data. Not all users have email or know how to use it, so problems stay unresolved. It uses little storage, but sends learner problems to another third-party application. Hypothetical weight.",
           "effects": {
             "fairness": -5,
             "efficiency": -6,
-            "sustainability": 9,
-            "security": -8,
-            "cost": 2
+            "security": -7,
+            "accountability": -2,
+            "sustainability": 8,
+            "cost": 3
           },
-          "gains": "DepEd budget and the platform's storage and energy use",
-          "loses": "Learners without email or low digital skills",
+          "gains": "DepEd budget, platform storage and energy use; teachers' time",
+          "loses": "Learners and teachers with low digital skills or no email",
+          "is_default": true,
+          "id": "support.minimal"
+        },
+        {
+          "key": "guides",
+          "label": "Built-in guides and video tutorials with school-level help",
+          "description": "Clear in-platform instructions, FAQs and tutorials, with a school ICT contact.",
+          "tradeoff": "Help is always at hand, but relies on bandwidth, self-study and local ICT capacity.",
+          "rationale": "Built-in guides give all users instructions and FAQs, so most issues resolve at once. They need more storage and extra LMS features, and they overload school ICT coordinators. Hypothetical weight.",
+          "effects": {
+            "fairness": 4,
+            "efficiency": 5,
+            "sustainability": -12,
+            "accountability": 1,
+            "cost": -1
+          },
+          "gains": "All users, who find instructions in the platform; schools with confident users",
+          "loses": "School ICT coordinators (extra load); energy use of extra features",
           "is_default": false,
-          "id": "support.email"
+          "id": "support.guides"
+        },
+        {
+          "key": "full",
+          "label": "Live orientation, offline tutorials and a regional help desk",
+          "description": "In-person or live orientation, tutorials with offline copies, and a regional help desk with posted hours.",
+          "tradeoff": "Best preparation and most uniform help, but costs teaching time, setup and storage, and isolated learners may miss the sessions.",
+          "rationale": "Hands-on orientation builds competence (DepEd Order 42, s. 2017 teacher standards) and regional support is more uniform than school-by-school help. Not everyone can attend, which leaves knowledge gaps, and the training adds storage and setup. Hypothetical weight.",
+          "effects": {
+            "fairness": 5,
+            "efficiency": 6,
+            "security": 4,
+            "accountability": 2,
+            "sustainability": -13,
+            "cost": -4
+          },
+          "gains": "Learners and teachers with low digital skills; schools with weak ICT capacity",
+          "loses": "Teachers' teaching time; DepEd budget; learners in isolated areas who cannot attend",
+          "is_default": false,
+          "id": "support.full"
         }
       ],
       "id": "support"
@@ -983,7 +925,7 @@ window.SIM_DATA = {
         {
           "key": "direct",
           "label": "Direct aid",
-          "description": "Cash or in-kind support such as allowances, load or data, and device subsidy.",
+          "description": "Cash or in-kind support such as allowances and mobile load or data.",
           "tradeoff": "Most direct help, but needs fair targeting and has budget limits.",
           "rationale": "Direct aid cuts the cost barrier for poor families (cf. RA 11310 on 4Ps). Targeting rules must avoid stigma and exclusion errors. Hypothetical weight.",
           "effects": {
@@ -991,7 +933,7 @@ window.SIM_DATA = {
             "accountability": 1,
             "efficiency": 1,
             "sustainability": -3,
-            "cost": -3
+            "cost": -4
           },
           "gains": "Low-income learners and families",
           "loses": "DepEd budget; learners who are not targeted fairly",
@@ -1065,9 +1007,9 @@ window.SIM_DATA = {
           "effects": {
             "fairness": 3,
             "efficiency": 1,
-            "security": -2,
+            "security": -3,
             "privacy": -1,
-            "cost": -1
+            "cost": -2
           },
           "gains": "Learners near a hub during outages",
           "loses": "Learners far from hubs; hub staff (safety and supervision duties)",
@@ -1082,8 +1024,8 @@ window.SIM_DATA = {
           "rationale": "Hubs and quick replacement keep learners in the course. Replacement devices add e-waste and loss liability. Hypothetical weight.",
           "effects": {
             "fairness": 4,
-            "efficiency": 2,
-            "security": -2,
+            "efficiency": 3,
+            "security": -3,
             "privacy": -1,
             "sustainability": -4,
             "cost": -3
@@ -1125,9 +1067,9 @@ window.SIM_DATA = {
           "tradeoff": "Equal chance to catch up, but depends on tutor supply and screening.",
           "rationale": "Free tutoring gives every learner a chance to catch up (cf. RA 12028 ARAL). Volunteers need training, supervision and screening to protect children. Hypothetical weight.",
           "effects": {
-            "fairness": 2,
+            "fairness": 3,
             "efficiency": 3,
-            "security": -2,
+            "security": -3,
             "cost": -2
           },
           "gains": "Learners who need help, whatever their family's income",
@@ -1142,10 +1084,10 @@ window.SIM_DATA = {
           "tradeoff": "Targets effort where it is needed, but flagging learners can stigmatise them and needs tracking data.",
           "rationale": "Matching intensity to need gives the best learning gain. Flagging learners requires progress data and can stigmatise them. Hypothetical weight.",
           "effects": {
-            "fairness": 3,
-            "efficiency": 4,
+            "fairness": 4,
+            "efficiency": 5,
             "privacy": -2,
-            "security": -2,
+            "security": -3,
             "cost": -2
           },
           "gains": "Learners with the greatest need",
@@ -1170,7 +1112,7 @@ window.SIM_DATA = {
           "rationale": "Regular shared activities build connection and wellbeing. Travel and supervision raise cost and child-safety duties (DepEd Order 40, s. 2012). Hypothetical weight.",
           "effects": {
             "efficiency": 2,
-            "security": -2,
+            "security": -3,
             "sustainability": -2,
             "fairness": 1,
             "cost": -2
@@ -1206,7 +1148,7 @@ window.SIM_DATA = {
           "effects": {
             "efficiency": -1,
             "fairness": -1,
-            "cost": 1
+            "cost": 2
           },
           "gains": "DepEd budget; teachers' time",
           "loses": "Learners who lose peer connection",
@@ -1219,7 +1161,7 @@ window.SIM_DATA = {
     {
       "key": "conduct",
       "name": "School conduct policies",
-      "description": "What protects learners from bullying and cyberbullying, prevents cheating and sets expectations for computer ethics and online etiquette?",
+      "description": "What protects learners from bullying and cyberbullying and sets expectations for computer ethics and online etiquette?",
       "group": "wellbeing",
       "options": [
         {
@@ -1232,7 +1174,7 @@ window.SIM_DATA = {
             "accountability": -5,
             "security": -5,
             "efficiency": -1,
-            "cost": 1
+            "cost": 2
           },
           "gains": "DepEd and schools (no set-up work)",
           "loses": "Learners who are bullied or unfairly sanctioned",
@@ -1242,7 +1184,7 @@ window.SIM_DATA = {
         {
           "key": "code",
           "label": "Written code with confidential reporting and restorative responses",
-          "description": "Covers anti-bullying, integrity and netiquette. Learners and parents acknowledge it at enrolment, and trained staff respond.",
+          "description": "Covers anti-bullying and netiquette or computer ethics. Learners and parents acknowledge it at enrolment, and trained staff respond.",
           "tradeoff": "Protects learners and gives due process, but needs trained staff and orientation.",
           "rationale": "A written code, a confidential channel and graduated responses meet RA 10627 and DepEd Order 40, s. 2012 and give learners due process. Hypothetical weight.",
           "effects": {
@@ -1264,7 +1206,7 @@ window.SIM_DATA = {
           "rationale": "Monitoring catches more incidents quickly, but reading minors' messages raises privacy concerns (RA 10173) and zero-tolerance penalties can be disproportionate. Hypothetical weight.",
           "effects": {
             "accountability": -1,
-            "security": 3,
+            "security": 4,
             "privacy": -5,
             "fairness": -1,
             "efficiency": 2,
@@ -1292,7 +1234,7 @@ window.SIM_DATA = {
           "rationale": "Third-party sharing of children's data raises consent and breach risks under RA 10173. Detailed data improves early warning. Hypothetical weight.",
           "effects": {
             "privacy": -9,
-            "security": -6,
+            "security": -7,
             "accountability": -4,
             "efficiency": 3,
             "cost": 1
@@ -1310,7 +1252,7 @@ window.SIM_DATA = {
           "rationale": "Collecting less and keeping it at school limits the damage of any breach and respects minors' privacy. Hypothetical weight.",
           "effects": {
             "privacy": 8,
-            "security": 3,
+            "security": 4,
             "accountability": 3,
             "efficiency": -2,
             "cost": -1
@@ -1331,7 +1273,7 @@ window.SIM_DATA = {
             "security": 2,
             "accountability": 4,
             "efficiency": 1,
-            "cost": -1
+            "cost": -2
           },
           "gains": "Learners (privacy with some insight); DepEd planners",
           "loses": "DepEd (hosting and governance work)",
@@ -1419,7 +1361,7 @@ window.SIM_DATA = {
             "accountability": 3,
             "fairness": 1,
             "efficiency": -1,
-            "cost": -1
+            "cost": -2
           },
           "gains": "DepEd (control) and learners (uniform service)",
           "loses": "Local schools with specific needs",
@@ -1436,7 +1378,7 @@ window.SIM_DATA = {
             "accountability": 2,
             "efficiency": 1,
             "fairness": 1,
-            "security": -2,
+            "security": -3,
             "cost": -1
           },
           "gains": "Schools and local governments with a voice",
@@ -1480,7 +1422,7 @@ window.SIM_DATA = {
           "effects": {
             "accountability": -7,
             "privacy": -6,
-            "security": -2,
+            "security": -3,
             "cost": 2
           },
           "gains": "DepEd (no extra admin work)",
@@ -1497,7 +1439,7 @@ window.SIM_DATA = {
           "effects": {
             "accountability": 7,
             "privacy": 8,
-            "security": 2,
+            "security": 3,
             "efficiency": -1,
             "cost": -2
           },
@@ -1538,7 +1480,7 @@ window.SIM_DATA = {
           "tradeoff": "Cheapest, but exposes learners' data and accounts.",
           "rationale": "Weak, uneven security exposes minors' data and risks learning continuity (RA 10175, RA 10173). Hypothetical weight.",
           "effects": {
-            "security": -10,
+            "security": -11,
             "privacy": -2,
             "accountability": -2,
             "cost": 2
@@ -1555,7 +1497,7 @@ window.SIM_DATA = {
           "tradeoff": "Strong, uniform protection, but a central target and a cost for capacity.",
           "rationale": "A common baseline lowers breach risk and sets a clear response plan (National Cybersecurity Plan 2022). Centralisation creates a single point of failure. Hypothetical weight.",
           "effects": {
-            "security": 10,
+            "security": 11,
             "privacy": 2,
             "accountability": 2,
             "cost": -3
@@ -1572,7 +1514,7 @@ window.SIM_DATA = {
           "tradeoff": "Strong expertise on call, but less direct control.",
           "rationale": "Managed security gives expertise that schools lack. DepEd has less direct control over how it is done. Hypothetical weight.",
           "effects": {
-            "security": 6,
+            "security": 7,
             "accountability": -1,
             "privacy": 1,
             "cost": -1
@@ -1590,7 +1532,7 @@ window.SIM_DATA = {
     {
       "name": "Online only with learner-owned devices",
       "effects": {
-        "fairness": -3
+        "fairness": -4
       },
       "justification": "Learners without a device and without a connection are excluded twice.",
       "assumption": "Poorer households have fewer devices and weaker signal.",
@@ -1614,18 +1556,18 @@ window.SIM_DATA = {
       "option_b_label": "Emergency access and community support: No formal arrangement"
     },
     {
-      "name": "Devices without training",
+      "name": "Devices without training or support",
       "effects": {
-        "efficiency": -2,
+        "efficiency": -3,
         "sustainability": -4
       },
-      "justification": "Devices that teachers and learners cannot use sit idle, wasting resources and adding e-waste.",
+      "justification": "Devices that teachers and learners cannot use or get help with sit idle, wasting resources and adding e-waste.",
       "assumption": "Idle devices still have a lifecycle cost.",
       "limitation": "Usage rates are not modelled.",
       "option_a_id": "devices.provided",
-      "option_b_id": "training.none",
+      "option_b_id": "support.minimal",
       "option_a_label": "Gadgets and devices: DepEd issues devices to learners",
-      "option_b_label": "Learner and teacher training: No dedicated training"
+      "option_b_label": "Training and technical support: No training; email help on request only"
     },
     {
       "name": "Live sessions on online-only access",
@@ -1677,14 +1619,14 @@ window.SIM_DATA = {
       "assumption": "Teachers are the first line of data handling.",
       "limitation": "School-level practices vary.",
       "option_a_id": "data.extensive",
-      "option_b_id": "training.none",
+      "option_b_id": "support.minimal",
       "option_a_label": "Learner data and analytics: Detailed tracking with third-party analytics",
-      "option_b_label": "Learner and teacher training: No dedicated training"
+      "option_b_label": "Training and technical support: No training; email help on request only"
     },
     {
       "name": "Detailed tracking with weak security",
       "effects": {
-        "security": -6,
+        "security": -7,
         "privacy": -2
       },
       "justification": "A large store of learner data protected by basic measures makes a breach more likely and more damaging.",
@@ -1724,18 +1666,18 @@ window.SIM_DATA = {
       "option_b_label": "Data privacy governance: Vendors handle privacy under contract"
     },
     {
-      "name": "No help desk and no training",
+      "name": "Live sessions without technical help",
       "effects": {
-        "efficiency": -2,
+        "efficiency": -3,
         "fairness": -1
       },
-      "justification": "Learners with neither training nor help are stranded as soon as something goes wrong.",
-      "assumption": "The least confident users are the least likely to ask.",
-      "limitation": "Effects depend on learner digital literacy.",
-      "option_a_id": "support.email",
-      "option_b_id": "training.none",
-      "option_a_label": "Technical support and help resources: Email support on request only",
-      "option_b_label": "Learner and teacher training: No dedicated training"
+      "justification": "A failed login or dropped connection in a live session has no quick fix, so the lesson is lost for the learners least able to recover.",
+      "assumption": "Live sessions have fixed times and cannot be repeated.",
+      "limitation": "Failure rates depend on devices and connections.",
+      "option_a_id": "interaction.sync",
+      "option_b_id": "support.minimal",
+      "option_a_label": "Student-teacher interaction: Live (synchronous) sessions",
+      "option_b_label": "Training and technical support: No training; email help on request only"
     },
     {
       "name": "Tutoring with a progress dashboard",
