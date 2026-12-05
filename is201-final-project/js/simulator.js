@@ -27,18 +27,34 @@
         '<h3 class="h3 mt-8 mb-2">Interactions triggered by your combination</h3>' +
         '<div class="stack" id="interactions"></div></section></div>';
 
-    function renderDecisions() {
-        document.getElementById('decisions').innerHTML = D.variables.map((v) =>
-            '<fieldset><legend class="sr-only">' + esc(v.name) + '</legend>' +
-            '<h2 class="h3">' + esc(v.name) + '</h2><p class="xs mb-3" style="color:var(--gray-500)">' + esc(v.description) + '</p>' +
+    const GROUPS = [
+        { title: 'Access & infrastructure', note: 'How learners and schools get connected.', ids: ['connectivity', 'devices', 'hosting'] },
+        { title: 'Content & people', note: 'What is taught and who supports it.', ids: ['content', 'teachers'] },
+        { title: 'Data & privacy', note: 'How learner information is handled.', ids: ['data'] },
+    ];
+    function groupedVariables() {
+        const groups = GROUPS.map((g) => ({ title: g.title, note: g.note, vars: g.ids.map((id) => D.variables.find((v) => v.id === id)).filter(Boolean) }));
+        const used = new Set(GROUPS.flatMap((g) => g.ids));
+        const rest = D.variables.filter((v) => !used.has(v.id));
+        if (rest.length) groups.push({ title: 'Other decisions', note: '', vars: rest });
+        return groups.filter((g) => g.vars.length);
+    }
+    function renderVariable(v) {
+        return '<fieldset><legend class="sr-only">' + esc(v.name) + '</legend>' +
+            '<h3 class="h3">' + esc(v.name) + '</h3><p class="xs mb-3" style="color:var(--gray-500)">' + esc(v.description) + '</p>' +
             '<div class="options ' + (v.options.length > 2 ? 'three' : 'two') + '">' +
             v.options.map((o) =>
                 '<label class="option' + (selection[v.id] === o.id ? ' selected' : '') + '">' +
                 '<input class="sr-only" type="radio" name="' + esc(v.id) + '" value="' + esc(o.id) + '"' + (selection[v.id] === o.id ? ' checked' : '') + '>' +
                 '<span class="label">' + esc(o.label) + '</span><span class="desc">' + esc(o.description) + '</span></label>').join('') +
-            '</div></fieldset>').join('');
+            '</div></fieldset>';
     }
-
+    function renderDecisions() {
+        document.getElementById('decisions').innerHTML = groupedVariables().map((g) =>
+            '<section class="decision-group"><h2 class="h2 decision-group-title">' + esc(g.title) + '</h2>' +
+            (g.note ? '<p class="small muted mb-3">' + esc(g.note) + '</p>' : '') +
+            '<div class="decisions-inner">' + g.vars.map(renderVariable).join('') + '</div></section>').join('');
+    }
     function renderResults() {
         const result = S.calculate(selection);
 

@@ -107,7 +107,9 @@ main{flex:1}
 .sim-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.75rem;margin-bottom:1.5rem}
 .sim-layout{display:grid;gap:1.5rem}
 @media(min-width:1024px){.sim-layout{grid-template-columns:3fr 2fr;align-items:start}.sticky{position:sticky;top:5rem}}
-.decisions{display:grid;gap:1.25rem}
+.decisions{display:grid;gap:2rem}
+.decisions-inner{display:grid;gap:1.25rem}
+.decision-group-title{font-size:1.125rem;margin-bottom:.25rem;padding-bottom:.25rem;border-bottom:2px solid var(--gray-200)}
 fieldset{border:1px solid var(--gray-200);background:#fff;border-radius:.5rem;padding:1rem;margin:0;min-width:0;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .options{display:grid;gap:.5rem}
 @media(min-width:640px){.options.three{grid-template-columns:repeat(3,1fr)}.options.two{grid-template-columns:repeat(2,1fr)}}
