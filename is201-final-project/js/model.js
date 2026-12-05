@@ -12,6 +12,7 @@
         privacy: { dot: '#8b5cf6', bg: '#f5f3ff', fg: '#6d28d9' },
         security: { dot: '#0ea5e9', bg: '#f0f9ff', fg: '#0369a1' },
         efficiency: { dot: '#f59e0b', bg: '#fffbeb', fg: '#b45309' },
+        feasibility: { dot: '#64748b', bg: '#f1f5f9', fg: '#334155' },
     };
     const DEFAULT_STYLE = { dot: '#9ca3af', bg: '#f3f4f6', fg: '#374151' };
     const valueClass = (v) => (v > 0 ? 'pos-text' : v < 0 ? 'neg-text' : '');
@@ -101,7 +102,8 @@
                     const val = cell(o.effects, i.key);
                     return '<td class="tabular ' + (val > 0 ? 'pos-text' : val < 0 ? 'neg-text' : 'zero-text') + '"' + (val ? ' style="font-weight:500"' : '') + '>' + (val ? formatEffect(val) : '—') + '</td>';
                 }).join('') + '</tr>' +
-                '<tr><td class="why" colspan="' + (D.indicators.length + 1) + '"><strong>Why:</strong> ' + esc(o.rationale) + '</td></tr>').join('') +
+                '<tr><td class="why" colspan="' + (D.indicators.length + 1) + '"><strong>Why:</strong> ' + esc(o.rationale) +
+                    (o.gains ? '<br><strong>Gains:</strong> ' + esc(o.gains) : '') + (o.loses ? '<br><strong>Loses:</strong> ' + esc(o.loses) : '') + '</td></tr>').join('') +
             '</tbody></table></div></div>').join('');
     }
 

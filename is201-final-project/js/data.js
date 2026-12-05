@@ -6,7 +6,7 @@ window.SIM_DATA = {
     "max_score": 100,
     "team_name": "Ethics Across Borders",
     "scenario_title": "Digital Learning for Public Schools: A Unified DepEd Platform, Including Geographically Isolated Communities",
-    "scenario_summary": "The Department of Education (DepEd) plans one digital learning platform for all public schools, including island, mountain and indigenous community schools with poor connectivity. You advise DepEd on 22 decisions in six groups: access and technology, content and pedagogy, capacity and support, student wellbeing, learner data, and platform governance. Each choice shifts trade-offs among equity of access, governance, sustainability, learner privacy, child safety and learning effectiveness.",
+    "scenario_summary": "The Department of Education (DepEd) plans one digital learning platform for all public schools, including island, mountain and indigenous community schools with poor connectivity. You advise DepEd on 22 decisions in six groups: access and technology, content and pedagogy, capacity and support, student wellbeing, learner data, and platform governance. Each choice shifts trade-offs among equity of access, governance, sustainability, learner privacy, child safety, affordability and learning effectiveness.",
     "scenario_context": "The Philippines has thousands of public schools across 7,000 islands. Some are in cities with fibre internet, while others are in geographically isolated and disadvantaged areas (GIDA) with intermittent mobile signal and shared devices. The pandemic showed how modular and online learning left many learners behind, and the 2022 PISA results showed low learning levels. Teachers are overloaded, and learners speak many languages at home, while instruction is in Filipino, English and mother tongues. Learner data belongs to minors and is protected by RA 10173 and child protection rules.",
     "stakeholders": [
       {
@@ -42,7 +42,7 @@ window.SIM_DATA = {
       "Effect sizes are ordinal judgements informed by the cited literature, not empirical estimates.",
       "Decision variables are independent choices that can be combined freely.",
       "Option effects are rescaled so that choosing the best or the worst option in every decision stays close to the 0 to 100 range, rather than being capped early.",
-      "Public cost and staff workload are described in each trade-off but are not scored.",
+      "Public cost and staff workload are scored as one ordinal indicator (Affordability & Workload), so cheaper options carry a real benefit that must be weighed against equity, privacy and safety.",
       "Only the interactions listed in the model are considered; other interactions may exist."
     ],
     "limitations": [
@@ -51,7 +51,7 @@ window.SIM_DATA = {
       "The model illustrates trade-offs and does not predict real outcomes.",
       "Weights are hypothetical and were set by group judgement; different reasonable people could set different values.",
       "Indicators are simplified and do not separate different affected groups.",
-      "Time, cost in currency and detailed legal requirements are not modelled.",
+      "Cost is an ordinal score, not an amount in pesos. Time and detailed legal requirements are not modelled.",
       "Generative AI helped with research and code, but all sources and the model rules must be checked and justified by the group."
     ],
     "references": [
@@ -192,6 +192,13 @@ window.SIM_DATA = {
       "interpretation": "Higher means stronger safeguards. Below 40 suggests exposure of children's data."
     },
     {
+      "key": "cost",
+      "name": "Affordability & Workload",
+      "area": "feasibility",
+      "description": "Public cost and added workload for DepEd, schools and teachers.",
+      "interpretation": "Higher means cheaper and lighter to run. Below 40 suggests costs or workload that schools may struggle to sustain."
+    },
+    {
       "key": "efficiency",
       "name": "Learning Support Effectiveness",
       "area": "efficiency",
@@ -247,8 +254,11 @@ window.SIM_DATA = {
           "effects": {
             "fairness": -3,
             "sustainability": 4,
-            "security": -4
+            "security": -4,
+            "cost": 3
           },
+          "gains": "DepEd and taxpayers (no device purchase); households that already own devices",
+          "loses": "Island, GIDA and low-income learners without a device",
           "is_default": true,
           "id": "devices.byod"
         },
@@ -262,8 +272,11 @@ window.SIM_DATA = {
             "fairness": 3,
             "sustainability": -7,
             "security": 3,
-            "efficiency": 2
+            "efficiency": 2,
+            "cost": -3
           },
+          "gains": "Island, GIDA and low-income learners",
+          "loses": "DepEd budget; the environment (device e-waste)",
           "is_default": false,
           "id": "devices.provided"
         },
@@ -277,8 +290,11 @@ window.SIM_DATA = {
             "fairness": 2,
             "sustainability": -3,
             "security": 2,
-            "efficiency": 1
+            "efficiency": 1,
+            "cost": -2
           },
+          "gains": "Learners who would otherwise have no device; DepEd (devices are reused)",
+          "loses": "Families who may be held liable for loss or damage",
           "is_default": false,
           "id": "devices.lent"
         }
@@ -301,8 +317,11 @@ window.SIM_DATA = {
             "fairness": -5,
             "efficiency": 2,
             "sustainability": -4,
-            "privacy": -3
+            "privacy": -3,
+            "cost": 1
           },
+          "gains": "Well-connected urban learners; DepEd (simplest to build)",
+          "loses": "Learners in island and mountain schools with weak signal",
           "is_default": true,
           "id": "connectivity.online"
         },
@@ -316,8 +335,11 @@ window.SIM_DATA = {
             "fairness": 3,
             "efficiency": 1,
             "sustainability": 2,
-            "privacy": 1
+            "privacy": 1,
+            "cost": -2
           },
+          "gains": "Learners without reliable signal; parents who can supervise printed work",
+          "loses": "Teachers and schools (printing and distribution work)",
           "is_default": false,
           "id": "connectivity.hybrid"
         },
@@ -331,8 +353,11 @@ window.SIM_DATA = {
             "fairness": 4,
             "efficiency": -2,
             "sustainability": 4,
-            "privacy": 3
+            "privacy": 3,
+            "cost": -2
           },
+          "gains": "Remote and GIDA learners; learners' data privacy",
+          "loses": "DepEd developers (harder to build); learners who need the newest content",
           "is_default": false,
           "id": "connectivity.cached"
         }
@@ -354,8 +379,11 @@ window.SIM_DATA = {
           "effects": {
             "fairness": -5,
             "accountability": -3,
-            "efficiency": -2
+            "efficiency": -2,
+            "cost": 2
           },
+          "gains": "DepEd and developers (lowest build effort)",
+          "loses": "Learners with visual, hearing, motor or cognitive disabilities",
           "is_default": true,
           "id": "accessibility.visual"
         },
@@ -369,8 +397,11 @@ window.SIM_DATA = {
             "fairness": 5,
             "accountability": 7,
             "sustainability": -9,
-            "efficiency": 2
+            "efficiency": 2,
+            "cost": -2
           },
+          "gains": "Learners with disabilities; all learners who benefit from captions and structure",
+          "loses": "DepEd and developers (higher cost and effort)",
           "is_default": false,
           "id": "accessibility.wcag"
         },
@@ -384,8 +415,11 @@ window.SIM_DATA = {
             "fairness": 2,
             "accountability": 3,
             "sustainability": -4,
-            "efficiency": 1
+            "efficiency": 1,
+            "cost": -1
           },
+          "gains": "Learners who need captions, alt text or keyboard use first",
+          "loses": "Learners who need features not yet built",
           "is_default": false,
           "id": "accessibility.partial"
         }
@@ -407,8 +441,11 @@ window.SIM_DATA = {
           "effects": {
             "fairness": 2,
             "efficiency": 2,
-            "privacy": -2
+            "privacy": -2,
+            "cost": -1
           },
+          "gains": "Learners who cannot buy tools; teachers with a common toolset",
+          "loses": "Learners who would benefit from extra tools; DepEd (licence cost)",
           "is_default": true,
           "id": "tools.required"
         },
@@ -422,8 +459,11 @@ window.SIM_DATA = {
             "fairness": 3,
             "efficiency": 3,
             "privacy": -4,
-            "sustainability": -3
+            "sustainability": -3,
+            "cost": -2
           },
+          "gains": "Learners and teachers using richer tools",
+          "loses": "DepEd budget; learner privacy (more vendors hold data)",
           "is_default": false,
           "id": "tools.extended"
         },
@@ -436,8 +476,11 @@ window.SIM_DATA = {
           "effects": {
             "fairness": -3,
             "efficiency": -2,
-            "privacy": 2
+            "privacy": 2,
+            "cost": 2
           },
+          "gains": "DepEd budget",
+          "loses": "Low-income learners who must buy or go without tools",
           "is_default": false,
           "id": "tools.none"
         }
@@ -458,8 +501,11 @@ window.SIM_DATA = {
           "rationale": "A single medium is simplest and matches the default under RA 12027, but hurts comprehension and early literacy for learners whose home language differs. Hypothetical weight.",
           "effects": {
             "fairness": -3,
-            "efficiency": -2
+            "efficiency": -2,
+            "cost": 2
           },
+          "gains": "Learners who speak Filipino or English at home; DepEd (one set of content)",
+          "loses": "Learners whose home language differs",
           "is_default": true,
           "id": "language.single"
         },
@@ -472,8 +518,11 @@ window.SIM_DATA = {
           "effects": {
             "fairness": 3,
             "efficiency": 2,
-            "accountability": -1
+            "accountability": -1,
+            "cost": -2
           },
+          "gains": "Learners in regional-language communities; parents who can follow lessons",
+          "loses": "DepEd content producers (cost and effort)",
           "is_default": false,
           "id": "language.regional"
         },
@@ -486,8 +535,11 @@ window.SIM_DATA = {
           "effects": {
             "fairness": 2,
             "efficiency": 1,
-            "accountability": 3
+            "accountability": 3,
+            "cost": -1
           },
+          "gains": "Learners who need glossaries or audio in their home language",
+          "loses": "Learners in communities with little auxiliary content",
           "is_default": false,
           "id": "language.auxiliary"
         }
@@ -509,8 +561,11 @@ window.SIM_DATA = {
           "effects": {
             "accountability": 3,
             "efficiency": -1,
-            "fairness": -1
+            "fairness": -1,
+            "cost": 1
           },
+          "gains": "Teachers (ready-made materials); DepEd quality control",
+          "loses": "Learners who need locally relevant content",
           "is_default": true,
           "id": "materials.standard"
         },
@@ -523,8 +578,11 @@ window.SIM_DATA = {
           "effects": {
             "fairness": 2,
             "efficiency": 2,
-            "accountability": 1
+            "accountability": 1,
+            "cost": -1
           },
+          "gains": "Learners who relate to local examples",
+          "loses": "Teachers (extra preparation work)",
           "is_default": false,
           "id": "materials.local"
         },
@@ -538,8 +596,11 @@ window.SIM_DATA = {
             "efficiency": 2,
             "fairness": 1,
             "accountability": -2,
-            "privacy": -2
+            "privacy": -2,
+            "cost": 1
           },
+          "gains": "Teachers and learners who gain a wider choice; DepEd (low cost)",
+          "loses": "DepEd quality control; learners' data (third-party hosts)",
           "is_default": false,
           "id": "materials.oer"
         }
@@ -562,8 +623,11 @@ window.SIM_DATA = {
             "efficiency": 3,
             "fairness": -2,
             "sustainability": -3,
-            "security": -2
+            "security": -2,
+            "cost": -2
           },
+          "gains": "Learners who need quick feedback; learners with good connections",
+          "loses": "Learners with weak signal or shared devices; teachers (fixed hours)",
           "is_default": true,
           "id": "interaction.sync"
         },
@@ -576,8 +640,11 @@ window.SIM_DATA = {
           "effects": {
             "fairness": 1,
             "efficiency": 1,
-            "security": -2
+            "security": -2,
+            "cost": -1
           },
+          "gains": "Learners with shared devices or weak signal; teachers with flexible hours",
+          "loses": "Learners who need immediate answers",
           "is_default": false,
           "id": "interaction.async"
         },
@@ -589,8 +656,11 @@ window.SIM_DATA = {
           "rationale": "Without contact, learners with misconceptions are left alone and motivation drops. This option is not realistic for a full programme and is included as a lower bound. Hypothetical weight.",
           "effects": {
             "efficiency": -4,
-            "fairness": -1
+            "fairness": -1,
+            "cost": 2
           },
+          "gains": "Teachers (lowest workload); DepEd",
+          "loses": "Learners who need explanations; learners' motivation",
           "is_default": false,
           "id": "interaction.none"
         }
@@ -612,8 +682,11 @@ window.SIM_DATA = {
           "effects": {
             "fairness": -3,
             "accountability": -2,
-            "efficiency": -1
+            "efficiency": -1,
+            "cost": 1
           },
+          "gains": "Teachers and DepEd (simplest to run)",
+          "loses": "Learners with disabilities or poor connectivity",
           "is_default": true,
           "id": "assessment.uniform"
         },
@@ -626,8 +699,11 @@ window.SIM_DATA = {
           "effects": {
             "fairness": 2,
             "accountability": 3,
-            "efficiency": 1
+            "efficiency": 1,
+            "cost": -1
           },
+          "gains": "Learners with disabilities who ask for help",
+          "loses": "Teachers (extra handling); learners who do not ask",
           "is_default": false,
           "id": "assessment.accommodations"
         },
@@ -640,8 +716,11 @@ window.SIM_DATA = {
           "effects": {
             "fairness": 3,
             "accountability": 3,
-            "efficiency": 2
+            "efficiency": 2,
+            "cost": -2
           },
+          "gains": "Learners with disabilities or poor connectivity; all learners",
+          "loses": "Teachers (more design and marking work)",
           "is_default": false,
           "id": "assessment.differentiated"
         }
@@ -662,8 +741,11 @@ window.SIM_DATA = {
           "rationale": "Published criteria and appeal rights support fairness and accountability (DepEd Order 8, s. 2015). Cheating is harder to catch without extra checks. Hypothetical weight.",
           "effects": {
             "accountability": 4,
-            "efficiency": 1
+            "efficiency": 1,
+            "cost": 1
           },
+          "gains": "Learners and parents (appeal rights); school heads",
+          "loses": "Teachers who must detect cheating by hand",
           "is_default": true,
           "id": "grading.standard"
         },
@@ -677,8 +759,11 @@ window.SIM_DATA = {
             "accountability": 3,
             "efficiency": 2,
             "security": 1,
-            "privacy": -1
+            "privacy": -1,
+            "cost": -1
           },
+          "gains": "Learners who show understanding; teachers who value honest work",
+          "loses": "Teachers and staff (supervised sessions)",
           "is_default": false,
           "id": "grading.open"
         },
@@ -686,14 +771,17 @@ window.SIM_DATA = {
           "key": "proctoring",
           "label": "Automated proctoring and plagiarism detection",
           "description": "Third-party tools monitor exams and submissions.",
-          "tradeoff": "Strong cheating control, but collects sensitive data on minors and can wrongly flag poor connections.",
+          "tradeoff": "Strong cheating control and identity checks, but collects sensitive data on minors and can wrongly flag poor connections.",
           "rationale": "Proctoring tools collect sensitive data on minors (RA 10173) and can wrongly flag learners on poor or shared connections. Hypothetical weight.",
           "effects": {
             "privacy": -6,
             "fairness": -1,
-            "accountability": -2,
-            "efficiency": 1
+            "efficiency": 2,
+            "security": 3,
+            "cost": -1
           },
+          "gains": "Schools that want strong cheating control; learners who follow the rules",
+          "loses": "Learners flagged by weak connections; learners' privacy; DepEd (licences)",
           "is_default": false,
           "id": "grading.proctoring"
         }
@@ -716,8 +804,11 @@ window.SIM_DATA = {
             "fairness": -3,
             "efficiency": -4,
             "security": -4,
-            "accountability": -2
+            "accountability": -2,
+            "cost": 2
           },
+          "gains": "DepEd budget; teachers' time",
+          "loses": "Learners and teachers with low digital skills",
           "is_default": true,
           "id": "training.none"
         },
@@ -729,8 +820,11 @@ window.SIM_DATA = {
           "rationale": "Posted guides help confident users but assume bandwidth and self-study (see connectivity). Hypothetical weight.",
           "effects": {
             "fairness": -1,
-            "efficiency": 1
+            "efficiency": 1,
+            "cost": 1
           },
+          "gains": "Confident, well-connected learners and teachers",
+          "loses": "Learners with weak signal or low digital skills",
           "is_default": false,
           "id": "training.video"
         },
@@ -745,8 +839,11 @@ window.SIM_DATA = {
             "efficiency": 4,
             "security": 3,
             "accountability": 2,
-            "sustainability": -3
+            "sustainability": -3,
+            "cost": -2
           },
+          "gains": "Learners and teachers with low digital skills; remote schools with offline copies",
+          "loses": "Teachers' teaching time; DepEd budget",
           "is_default": false,
           "id": "training.live"
         }
@@ -768,8 +865,11 @@ window.SIM_DATA = {
           "effects": {
             "fairness": 5,
             "efficiency": 6,
-            "sustainability": -13
+            "sustainability": -13,
+            "cost": -1
           },
+          "gains": "All users, who find instructions in the platform",
+          "loses": "ICT coordinators in schools (extra load); energy use of extra features",
           "is_default": true,
           "id": "support.school"
         },
@@ -782,8 +882,11 @@ window.SIM_DATA = {
           "effects": {
             "fairness": 3,
             "efficiency": 4,
-            "sustainability": -9
+            "sustainability": -9,
+            "cost": -2
           },
+          "gains": "Schools with weak ICT capacity (uniform regional help)",
+          "loses": "Learners in isolated areas who cannot attend training",
           "is_default": false,
           "id": "support.regional"
         },
@@ -797,8 +900,11 @@ window.SIM_DATA = {
             "fairness": -5,
             "efficiency": -6,
             "sustainability": 9,
-            "security": -8
+            "security": -8,
+            "cost": 2
           },
+          "gains": "DepEd budget and the platform's storage and energy use",
+          "loses": "Learners without email or low digital skills",
           "is_default": false,
           "id": "support.email"
         }
@@ -821,8 +927,11 @@ window.SIM_DATA = {
             "accountability": 4,
             "fairness": 1,
             "efficiency": 1,
-            "privacy": -2
+            "privacy": -2,
+            "cost": -3
           },
+          "gains": "Learners who need mental-health support",
+          "loses": "DepEd budget; limited supply of licensed counsellors",
           "is_default": true,
           "id": "wellbeing.counselor"
         },
@@ -836,8 +945,11 @@ window.SIM_DATA = {
             "accountability": 3,
             "fairness": 2,
             "efficiency": 1,
-            "privacy": -1
+            "privacy": -1,
+            "cost": -1
           },
+          "gains": "Learners in schools without a licensed counsellor",
+          "loses": "Teachers asked to take on extra duties",
           "is_default": false,
           "id": "wellbeing.associate"
         },
@@ -851,8 +963,11 @@ window.SIM_DATA = {
             "accountability": -5,
             "fairness": -2,
             "efficiency": -2,
-            "privacy": 1
+            "privacy": 1,
+            "cost": 2
           },
+          "gains": "DepEd budget",
+          "loses": "Learners in distress who need help",
           "is_default": false,
           "id": "wellbeing.hotline"
         }
@@ -875,8 +990,11 @@ window.SIM_DATA = {
             "fairness": 4,
             "accountability": 1,
             "efficiency": 1,
-            "sustainability": -3
+            "sustainability": -3,
+            "cost": -3
           },
+          "gains": "Low-income learners and families",
+          "loses": "DepEd budget; learners who are not targeted fairly",
           "is_default": true,
           "id": "aid.direct"
         },
@@ -889,8 +1007,11 @@ window.SIM_DATA = {
           "effects": {
             "fairness": 2,
             "accountability": 1,
-            "efficiency": 1
+            "efficiency": 1,
+            "cost": -2
           },
+          "gains": "Families who can apply and use vouchers",
+          "loses": "Poorest families who cannot navigate the process",
           "is_default": false,
           "id": "aid.voucher"
         },
@@ -902,8 +1023,11 @@ window.SIM_DATA = {
           "rationale": "Without assistance, continued schooling depends on family income. Hypothetical weight.",
           "effects": {
             "fairness": -4,
-            "efficiency": -2
+            "efficiency": -2,
+            "cost": 2
           },
+          "gains": "DepEd budget",
+          "loses": "Low-income learners who may leave school",
           "is_default": false,
           "id": "aid.none"
         }
@@ -924,8 +1048,11 @@ window.SIM_DATA = {
           "rationale": "A sudden outage or broken device is handled alone by families, which hits poorer households hardest. Hypothetical weight.",
           "effects": {
             "fairness": -3,
-            "efficiency": -2
+            "efficiency": -2,
+            "cost": 2
           },
+          "gains": "DepEd and partner sites (no new duties)",
+          "loses": "Learners hit by outages or broken devices",
           "is_default": true,
           "id": "emergency.none"
         },
@@ -939,8 +1066,11 @@ window.SIM_DATA = {
             "fairness": 3,
             "efficiency": 1,
             "security": -2,
-            "privacy": -1
+            "privacy": -1,
+            "cost": -1
           },
+          "gains": "Learners near a hub during outages",
+          "loses": "Learners far from hubs; hub staff (safety and supervision duties)",
           "is_default": false,
           "id": "emergency.hubs"
         },
@@ -955,8 +1085,11 @@ window.SIM_DATA = {
             "efficiency": 2,
             "security": -2,
             "privacy": -1,
-            "sustainability": -4
+            "sustainability": -4,
+            "cost": -3
           },
+          "gains": "Learners who need fast replacement or extensions",
+          "loses": "DepEd budget; the environment (replacement devices)",
           "is_default": false,
           "id": "emergency.kit"
         }
@@ -977,8 +1110,11 @@ window.SIM_DATA = {
           "rationale": "Private tutoring alone widens gaps between learners whose parents can pay or help and those who cannot. Hypothetical weight.",
           "effects": {
             "fairness": -3,
-            "efficiency": -2
+            "efficiency": -2,
+            "cost": 2
           },
+          "gains": "DepEd budget; families who can pay for private tutors",
+          "loses": "Learners whose parents cannot help or pay",
           "is_default": true,
           "id": "tutoring.none"
         },
@@ -991,8 +1127,11 @@ window.SIM_DATA = {
           "effects": {
             "fairness": 2,
             "efficiency": 3,
-            "security": -2
+            "security": -2,
+            "cost": -2
           },
+          "gains": "Learners who need help, whatever their family's income",
+          "loses": "Teachers and volunteers (time and screening duties)",
           "is_default": false,
           "id": "tutoring.school"
         },
@@ -1006,8 +1145,11 @@ window.SIM_DATA = {
             "fairness": 3,
             "efficiency": 4,
             "privacy": -2,
-            "security": -2
+            "security": -2,
+            "cost": -2
           },
+          "gains": "Learners with the greatest need",
+          "loses": "DepEd budget; flagged learners at risk of stigma",
           "is_default": false,
           "id": "tutoring.tiered"
         }
@@ -1027,10 +1169,14 @@ window.SIM_DATA = {
           "tradeoff": "Reaches everyone, but costs more and carries travel and safety duties.",
           "rationale": "Regular shared activities build connection and wellbeing. Travel and supervision raise cost and child-safety duties (DepEd Order 40, s. 2012). Hypothetical weight.",
           "effects": {
-            "efficiency": 1,
+            "efficiency": 2,
             "security": -2,
-            "sustainability": -2
+            "sustainability": -2,
+            "fairness": 1,
+            "cost": -2
           },
+          "gains": "Learners who gain peer connection",
+          "loses": "DepEd budget; learners who cannot travel",
           "is_default": true,
           "id": "enrichment.activities"
         },
@@ -1043,8 +1189,11 @@ window.SIM_DATA = {
           "effects": {
             "efficiency": 1,
             "security": -2,
-            "fairness": 1
+            "fairness": 1,
+            "cost": -1
           },
+          "gains": "Learners who join clubs",
+          "loses": "Learners who are not active joiners",
           "is_default": false,
           "id": "enrichment.clubs"
         },
@@ -1056,8 +1205,11 @@ window.SIM_DATA = {
           "rationale": "Without peer contact, isolation and low motivation are more likely, and no safety exposure is added. Hypothetical weight.",
           "effects": {
             "efficiency": -1,
-            "fairness": -1
+            "fairness": -1,
+            "cost": 1
           },
+          "gains": "DepEd budget; teachers' time",
+          "loses": "Learners who lose peer connection",
           "is_default": false,
           "id": "enrichment.none"
         }
@@ -1079,8 +1231,11 @@ window.SIM_DATA = {
           "effects": {
             "accountability": -5,
             "security": -5,
-            "efficiency": -1
+            "efficiency": -1,
+            "cost": 1
           },
+          "gains": "DepEd and schools (no set-up work)",
+          "loses": "Learners who are bullied or unfairly sanctioned",
           "is_default": true,
           "id": "conduct.reminders"
         },
@@ -1093,8 +1248,11 @@ window.SIM_DATA = {
           "effects": {
             "accountability": 6,
             "security": 5,
-            "efficiency": 1
+            "efficiency": 1,
+            "cost": -1
           },
+          "gains": "Learners and parents (clear rules and a safe way to report)",
+          "loses": "Staff (training and case handling)",
           "is_default": false,
           "id": "conduct.code"
         },
@@ -1103,13 +1261,17 @@ window.SIM_DATA = {
           "label": "Written code plus active monitoring and strict sanctions",
           "description": "Automated moderation of chats, forums and submissions with predefined penalties.",
           "tradeoff": "Quick detection, but monitors minors' messages and risks disproportionate penalties.",
-          "rationale": "Monitoring catches more incidents, but reading minors' messages raises privacy concerns (RA 10173) and zero-tolerance penalties can be disproportionate. Hypothetical weight.",
+          "rationale": "Monitoring catches more incidents quickly, but reading minors' messages raises privacy concerns (RA 10173) and zero-tolerance penalties can be disproportionate. Hypothetical weight.",
           "effects": {
             "accountability": -1,
             "security": 3,
             "privacy": -5,
-            "fairness": -1
+            "fairness": -1,
+            "efficiency": 2,
+            "cost": -2
           },
+          "gains": "School staff who want fast detection",
+          "loses": "Learners' privacy; learners facing strict penalties",
           "is_default": false,
           "id": "conduct.monitoring"
         }
@@ -1132,8 +1294,11 @@ window.SIM_DATA = {
             "privacy": -9,
             "security": -6,
             "accountability": -4,
-            "efficiency": 3
+            "efficiency": 3,
+            "cost": 1
           },
+          "gains": "DepEd planners and analytics vendors",
+          "loses": "Learners' privacy; parents who cannot control data use",
           "is_default": true,
           "id": "data.extensive"
         },
@@ -1147,8 +1312,11 @@ window.SIM_DATA = {
             "privacy": 8,
             "security": 3,
             "accountability": 3,
-            "efficiency": -2
+            "efficiency": -2,
+            "cost": -1
           },
+          "gains": "Learners and parents (privacy); schools holding the data",
+          "loses": "Planners who lose early-warning insight",
           "is_default": false,
           "id": "data.minimal"
         },
@@ -1162,8 +1330,11 @@ window.SIM_DATA = {
             "privacy": 3,
             "security": 2,
             "accountability": 4,
-            "efficiency": 1
+            "efficiency": 1,
+            "cost": -1
           },
+          "gains": "Learners (privacy with some insight); DepEd planners",
+          "loses": "DepEd (hosting and governance work)",
           "is_default": false,
           "id": "data.moderate"
         }
@@ -1186,8 +1357,11 @@ window.SIM_DATA = {
             "efficiency": 3,
             "fairness": 1,
             "privacy": -3,
-            "accountability": 1
+            "accountability": 1,
+            "cost": -2
           },
+          "gains": "Teachers, parents and learners who can act early",
+          "loses": "Learners under pressure; learners' data exposure",
           "is_default": true,
           "id": "progress.dashboard"
         },
@@ -1200,8 +1374,11 @@ window.SIM_DATA = {
           "effects": {
             "efficiency": 1,
             "fairness": 1,
-            "privacy": -1
+            "privacy": -1,
+            "cost": -1
           },
+          "gains": "Parents and teachers who meet on schedule",
+          "loses": "Learners whose problems are noticed late",
           "is_default": false,
           "id": "progress.periodic"
         },
@@ -1215,8 +1392,11 @@ window.SIM_DATA = {
             "efficiency": -2,
             "accountability": -3,
             "fairness": -1,
-            "privacy": 2
+            "privacy": 2,
+            "cost": 1
           },
+          "gains": "Teachers (no reporting duty); learners' data privacy",
+          "loses": "Parents and learners who cannot see progress",
           "is_default": false,
           "id": "progress.teacher"
         }
@@ -1238,8 +1418,11 @@ window.SIM_DATA = {
           "effects": {
             "accountability": 3,
             "fairness": 1,
-            "efficiency": -1
+            "efficiency": -1,
+            "cost": -1
           },
+          "gains": "DepEd (control) and learners (uniform service)",
+          "loses": "Local schools with specific needs",
           "is_default": true,
           "id": "management.central"
         },
@@ -1253,8 +1436,11 @@ window.SIM_DATA = {
             "accountability": 2,
             "efficiency": 1,
             "fairness": 1,
-            "security": -2
+            "security": -2,
+            "cost": -1
           },
+          "gains": "Schools and local governments with a voice",
+          "loses": "Learners in schools with weak capacity",
           "is_default": false,
           "id": "management.shared"
         },
@@ -1268,8 +1454,11 @@ window.SIM_DATA = {
             "efficiency": 2,
             "accountability": -3,
             "privacy": -3,
-            "security": -2
+            "security": -2,
+            "cost": 2
           },
+          "gains": "DepEd budget; vendors and telecom providers",
+          "loses": "Learners' data control; DepEd accountability",
           "is_default": false,
           "id": "management.ppp"
         }
@@ -1291,8 +1480,11 @@ window.SIM_DATA = {
           "effects": {
             "accountability": -7,
             "privacy": -6,
-            "security": -2
+            "security": -2,
+            "cost": 2
           },
+          "gains": "DepEd (no extra admin work)",
+          "loses": "Learners and parents whose data is poorly protected",
           "is_default": true,
           "id": "privacy_gov.basic"
         },
@@ -1306,8 +1498,11 @@ window.SIM_DATA = {
             "accountability": 7,
             "privacy": 8,
             "security": 2,
-            "efficiency": -1
+            "efficiency": -1,
+            "cost": -2
           },
+          "gains": "Learners and parents (strong rights); the privacy regulator",
+          "loses": "DepEd (admin cost); data users who want broad access",
           "is_default": false,
           "id": "privacy_gov.design"
         },
@@ -1319,8 +1514,11 @@ window.SIM_DATA = {
           "rationale": "Delegating to vendors can dilute accountability if audits are weak, though contracts give DepEd some control. Hypothetical weight.",
           "effects": {
             "accountability": 1,
-            "privacy": 1
+            "privacy": 1,
+            "cost": 1
           },
+          "gains": "DepEd (vendor expertise at low cost)",
+          "loses": "Learners if audits are weak",
           "is_default": false,
           "id": "privacy_gov.vendor"
         }
@@ -1342,8 +1540,11 @@ window.SIM_DATA = {
           "effects": {
             "security": -10,
             "privacy": -2,
-            "accountability": -2
+            "accountability": -2,
+            "cost": 2
           },
+          "gains": "DepEd budget",
+          "loses": "Learners whose data and accounts are exposed",
           "is_default": true,
           "id": "cybersecurity.basic"
         },
@@ -1356,8 +1557,11 @@ window.SIM_DATA = {
           "effects": {
             "security": 10,
             "privacy": 2,
-            "accountability": 2
+            "accountability": 2,
+            "cost": -3
           },
+          "gains": "Learners and schools (uniform protection)",
+          "loses": "DepEd budget; the system if the central point is attacked",
           "is_default": false,
           "id": "cybersecurity.central"
         },
@@ -1370,8 +1574,11 @@ window.SIM_DATA = {
           "effects": {
             "security": 6,
             "accountability": -1,
-            "privacy": 1
+            "privacy": 1,
+            "cost": -1
           },
+          "gains": "Schools without security staff",
+          "loses": "DepEd (less direct control)",
           "is_default": false,
           "id": "cybersecurity.outsourced"
         }

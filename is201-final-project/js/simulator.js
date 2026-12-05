@@ -85,6 +85,8 @@
             return '<div class="card flat small"><p class="eyebrow-dark">' + esc(v.name) + '</p>' +
                 '<p style="font-weight:600">' + esc(o.label) + '</p>' +
                 '<p class="mt-1" style="color:var(--gray-700)">' + esc(o.tradeoff) + '</p>' +
+                (o.gains ? '<p class="xs mt-1"><strong class="pos-text">Gains:</strong> ' + esc(o.gains) + '</p>' : '') +
+                (o.loses ? '<p class="xs"><strong class="neg-text">Loses:</strong> ' + esc(o.loses) + '</p>' : '') +
                 '<div class="chips">' + effectChips(o.effects) + '</div></div>';
         }).join('');
 
