@@ -109,7 +109,13 @@ main{flex:1}
 @media(min-width:1024px){.sim-layout{grid-template-columns:3fr 2fr;align-items:start}.sticky{position:sticky;top:5rem}}
 .decisions{display:grid;gap:2rem}
 .decisions-inner{display:grid;gap:1.25rem}
-.decision-group-title{font-size:1.125rem;margin-bottom:.25rem;padding-bottom:.25rem;border-bottom:2px solid var(--gray-200)}
+.decision-group-title{display:flex;align-items:center;justify-content:space-between;gap:.75rem;cursor:pointer;list-style:none;margin-bottom:.5rem;padding-bottom:.25rem;border-bottom:2px solid var(--gray-200)}
+.decision-group-title::-webkit-details-marker{display:none}
+.decision-group-title .h2{font-size:1.125rem}
+.decision-group-title .h2::before{content:"\25B8";display:inline-block;width:1.25rem;color:var(--gray-500);transition:transform .15s}
+.decision-group[open]>.decision-group-title .h2::before{transform:rotate(90deg)}
+.decision-group-count{font-size:.75rem;color:var(--gray-500);font-weight:400}
+.decision-group-title:focus-visible{outline:2px solid var(--blue-600);outline-offset:2px}
 fieldset{border:1px solid var(--gray-200);background:#fff;border-radius:.5rem;padding:1rem;margin:0;min-width:0;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .options{display:grid;gap:.5rem}
 @media(min-width:640px){.options.three{grid-template-columns:repeat(3,1fr)}.options.two{grid-template-columns:repeat(2,1fr)}}
@@ -119,6 +125,9 @@ fieldset{border:1px solid var(--gray-200);background:#fff;border-radius:.5rem;pa
 .option:focus-within{outline:2px solid var(--blue-600);outline-offset:2px}
 .option .label{display:block;font-weight:500}
 .option .desc{display:block;font-size:.75rem;color:var(--gray-600);margin-top:.25rem}
+.option[data-tip]{position:relative}
+.option[data-tip]::after{content:attr(data-tip);position:absolute;left:0;right:0;bottom:calc(100% + 6px);z-index:20;background:var(--gray-900);color:#fff;font-size:.75rem;line-height:1.4;padding:.5rem .625rem;border-radius:.25rem;box-shadow:0 4px 10px rgba(0,0,0,.2);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s}
+.option[data-tip]:hover::after,.option[data-tip]:focus-within::after{opacity:1;visibility:visible}
 .dash-item{width:100%;text-align:left;background:none;border:0;padding:0;font:inherit;cursor:pointer;color:inherit;display:block}
 .dash-row{display:flex;justify-content:space-between;font-size:.875rem}
 .bar{height:.625rem;border-radius:.25rem;background:var(--gray-200);overflow:hidden;margin-top:.25rem}

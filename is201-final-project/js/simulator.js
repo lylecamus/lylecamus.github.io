@@ -40,17 +40,25 @@
             '<h3 class="h3">' + esc(v.name) + '</h3><p class="xs mb-3" style="color:var(--gray-500)">' + esc(v.description) + '</p>' +
             '<div class="options ' + (v.options.length > 2 ? 'three' : 'two') + '">' +
             v.options.map((o) =>
-                '<label class="option' + (selection[v.id] === o.id ? ' selected' : '') + '">' +
+                '<label class="option' + (selection[v.id] === o.id ? ' selected' : '') + '"' + (o.description ? ' data-tip="' + esc(o.description) + '"' : '') + '>' +
                 '<input class="sr-only" type="radio" name="' + esc(v.id) + '" value="' + esc(o.id) + '"' + (selection[v.id] === o.id ? ' checked' : '') + '>' +
-                '<span class="label">' + esc(o.label) + '</span><span class="desc">' + esc(o.description) + '</span></label>').join('') +
+                '<span class="label">' + esc(o.label) + '</span>' + (o.description ? '<span class="sr-only">' + esc(o.description) + '</span>' : '') + '</label>').join('') +
             '</div></fieldset>';
     }
+    const collapsed = new Set();
     function renderDecisions() {
         document.getElementById('decisions').innerHTML = groupedVariables().map((g) =>
-            '<section class="decision-group"><h2 class="h2 decision-group-title">' + esc(g.title) + '</h2>' +
+            '<details class="decision-group" data-group="' + esc(g.title) + '"' + (collapsed.has(g.title) ? '' : ' open') + '>' +
+            '<summary class="decision-group-title"><span class="h2">' + esc(g.title) + '</span>' +
+            '<span class="decision-group-count">' + g.vars.length + (g.vars.length === 1 ? ' decision' : ' decisions') + '</span></summary>' +
             (g.note ? '<p class="small muted mb-3">' + esc(g.note) + '</p>' : '') +
-            '<div class="decisions-inner">' + g.vars.map(renderVariable).join('') + '</div></section>').join('');
+            '<div class="decisions-inner">' + g.vars.map(renderVariable).join('') + '</div></details>').join('');
     }
+    document.getElementById('decisions').addEventListener('toggle', (e) => {
+        const d = e.target;
+        if (!d.classList || !d.classList.contains('decision-group')) return;
+        if (d.open) collapsed.delete(d.dataset.group); else collapsed.add(d.dataset.group);
+    }, true);
     function renderResults() {
         const result = S.calculate(selection);
 
