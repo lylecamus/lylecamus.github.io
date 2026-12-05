@@ -27,15 +27,11 @@
         '<h3 class="h3 mt-8 mb-2">Interactions triggered by your combination</h3>' +
         '<div class="stack" id="interactions"></div></section></div>';
 
-    const GROUPS = [
-        { title: 'Access & infrastructure', note: 'How learners and schools get connected.', ids: ['connectivity', 'devices', 'hosting'] },
-        { title: 'Content & people', note: 'What is taught and who supports it.', ids: ['content', 'teachers'] },
-        { title: 'Data & privacy', note: 'How learner information is handled.', ids: ['data'] },
-    ];
     function groupedVariables() {
-        const groups = GROUPS.map((g) => ({ title: g.title, note: g.note, vars: g.ids.map((id) => D.variables.find((v) => v.id === id)).filter(Boolean) }));
-        const used = new Set(GROUPS.flatMap((g) => g.ids));
-        const rest = D.variables.filter((v) => !used.has(v.id));
+        const defs = D.groups || [];
+        const groups = defs.map((g) => ({ title: g.title, note: g.note, vars: D.variables.filter((v) => v.group === g.id) }));
+        const known = new Set(defs.map((g) => g.id));
+        const rest = D.variables.filter((v) => !known.has(v.group));
         if (rest.length) groups.push({ title: 'Other decisions', note: '', vars: rest });
         return groups.filter((g) => g.vars.length);
     }

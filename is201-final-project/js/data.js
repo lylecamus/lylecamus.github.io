@@ -6,7 +6,7 @@ window.SIM_DATA = {
     "max_score": 100,
     "team_name": "Ethics Across Borders",
     "scenario_title": "Digital Learning for Public Schools: A Unified DepEd Platform, Including Geographically Isolated Communities",
-    "scenario_summary": "The Department of Education (DepEd) plans one digital learning platform for all public schools, including island, mountain and indigenous community schools with poor connectivity. You advise DepEd on six decisions. Each choice shifts trade-offs among equity of access, governance, sustainability, learner privacy, child safety and learning effectiveness.",
+    "scenario_summary": "The Department of Education (DepEd) plans one digital learning platform for all public schools, including island, mountain and indigenous community schools with poor connectivity. You advise DepEd on 22 decisions in six groups: access and technology, content and pedagogy, capacity and support, student wellbeing, learner data, and platform governance. Each choice shifts trade-offs among equity of access, governance, sustainability, learner privacy, child safety and learning effectiveness.",
     "scenario_context": "The Philippines has thousands of public schools across 7,000 islands. Some are in cities with fibre internet, while others are in geographically isolated and disadvantaged areas (GIDA) with intermittent mobile signal and shared devices. The pandemic showed how modular and online learning left many learners behind, and the 2022 PISA results showed low learning levels. Teachers are overloaded, and learners speak many languages at home, while instruction is in Filipino, English and mother tongues. Learner data belongs to minors and is protected by RA 10173 and child protection rules.",
     "stakeholders": [
       {
@@ -41,6 +41,8 @@ window.SIM_DATA = {
       "Every indicator starts at the base score and effects are added as integer points, then capped between the minimum and maximum.",
       "Effect sizes are ordinal judgements informed by the cited literature, not empirical estimates.",
       "Decision variables are independent choices that can be combined freely.",
+      "Option effects are rescaled so that choosing the best or the worst option in every decision stays close to the 0 to 100 range, rather than being capped early.",
+      "Public cost and staff workload are described in each trade-off but are not scored.",
       "Only the interactions listed in the model are considered; other interactions may exist."
     ],
     "limitations": [
@@ -197,175 +199,940 @@ window.SIM_DATA = {
       "interpretation": "Higher means more useful in classrooms. A low value is the cost of caution."
     }
   ],
-  "variables": [
+  "groups": [
     {
-      "key": "connectivity",
-      "name": "Connectivity model",
-      "description": "How the platform works without good internet.",
-      "options": [
-        {
-          "key": "online",
-          "label": "Online-only platform",
-          "description": "Requires continuous internet.",
-          "tradeoff": "Cheapest to build, but excludes poorly connected schools.",
-          "rationale": "Digital-only models exclude those with limited connectivity (UNICEF & ITU, 2020), which in the Philippines means many GIDA schools and low-income households. Continuous connection sends learner activity to remote servers, which increases exposure. Hypothetical weight.",
-          "effects": {
-            "fairness": -20,
-            "efficiency": 10,
-            "sustainability": -5,
-            "privacy": -5
-          },
-          "is_default": true,
-          "id": "connectivity.online"
-        },
-        {
-          "key": "offline",
-          "label": "Offline-first with periodic sync",
-          "description": "Content is cached locally and syncs when possible.",
-          "tradeoff": "Works in remote schools, but costs more to build.",
-          "rationale": "Offline-first design is a standard approach for low-connectivity contexts (UNESCO, 2023) and fits GIDA schools with intermittent signal. Learner records stay on local school servers between syncs, so less data moves through third parties. Hypothetical weight.",
-          "effects": {
-            "fairness": 20,
-            "efficiency": -10,
-            "sustainability": 5,
-            "privacy": 5
-          },
-          "is_default": false,
-          "id": "connectivity.offline"
-        }
-      ],
-      "id": "connectivity"
+      "id": "access",
+      "title": "Access & Technology",
+      "note": "Devices, connectivity, accessibility and tools learners need to take part."
     },
     {
+      "id": "content",
+      "title": "Content & Pedagogy",
+      "note": "What is taught, in which language, and how learners are taught and assessed."
+    },
+    {
+      "id": "capacity",
+      "title": "Capacity & Technical Support",
+      "note": "How learners and teachers are prepared for the platform and helped when it fails."
+    },
+    {
+      "id": "wellbeing",
+      "title": "Student Wellbeing & Support",
+      "note": "Support for learners' health, finances, study needs, safety and conduct."
+    },
+    {
+      "id": "data",
+      "title": "Learner Data, Progress & Assessment",
+      "note": "What data is collected and how progress is shared."
+    },
+    {
+      "id": "governance",
+      "title": "Platform Governance & Management",
+      "note": "Who runs the platform and protects learners' data and accounts."
+    }
+  ],
+  "variables": [
+    {
       "key": "devices",
-      "name": "Devices",
-      "description": "Where learners get devices.",
+      "name": "Gadgets and devices",
+      "description": "Who supplies the learning device, and who carries the cost, maintenance and risk of loss or damage?",
+      "group": "access",
       "options": [
         {
           "key": "byod",
-          "label": "Learners bring their own devices",
-          "description": "No school-provided devices.",
-          "tradeoff": "No device cost to the agency, but many learners have none.",
-          "rationale": "Device ownership follows income, so this widens gaps (van Dijk, 2020). Personal devices mix learner data with family accounts and apps, and the school cannot enforce updates or safeguards. Hypothetical weight.",
+          "label": "Learners use their own devices",
+          "description": "Families provide and maintain the device (bring your own device).",
+          "tradeoff": "No public device cost, but access depends on household income.",
+          "rationale": "Access follows household income. Many poor and GIDA homes have no device or only one shared phone (UNICEF & ITU, 2020). Devices stay unmanaged, so account security is weaker. Hypothetical weight.",
           "effects": {
-            "fairness": -15,
-            "sustainability": 5,
-            "efficiency": 5,
-            "privacy": -5,
-            "security": -5
+            "fairness": -3,
+            "sustainability": 4,
+            "security": -4
           },
           "is_default": true,
           "id": "devices.byod"
         },
         {
-          "key": "school",
-          "label": "School-lent shared devices",
-          "description": "Devices provided to schools.",
-          "tradeoff": "More equal, but costly and creates e-waste.",
-          "rationale": "Providing devices narrows access gaps but adds lifecycle impact (Forti et al., 2020), including e-waste handling under RA 9003 and RA 6969. School-managed devices can be configured and monitored by the school, which keeps learner data off personal accounts. Hypothetical weight.",
+          "key": "provided",
+          "label": "DepEd issues devices to learners",
+          "description": "Each eligible learner receives a device to keep.",
+          "tradeoff": "Removes the biggest hardware barrier, but costs the most and adds e-waste.",
+          "rationale": "A device in every eligible home removes the main hardware barrier. Procurement adds e-waste, while managed devices are easier to secure. Hypothetical weight.",
           "effects": {
-            "fairness": 15,
-            "sustainability": -10,
-            "efficiency": -5,
-            "privacy": 5,
-            "security": 5
+            "fairness": 3,
+            "sustainability": -7,
+            "security": 3,
+            "efficiency": 2
           },
           "is_default": false,
-          "id": "devices.school"
+          "id": "devices.provided"
+        },
+        {
+          "key": "lent",
+          "label": "DepEd lends devices for use",
+          "description": "Devices are loaned and returned after use.",
+          "tradeoff": "Reuses devices, but families may be held liable for loss or damage.",
+          "rationale": "Lending widens access and reuses hardware, which limits waste. Loss and damage rules can put poor families at risk, so the gain in access is smaller than for issued devices. Hypothetical weight.",
+          "effects": {
+            "fairness": 2,
+            "sustainability": -3,
+            "security": 2,
+            "efficiency": 1
+          },
+          "is_default": false,
+          "id": "devices.lent"
         }
       ],
       "id": "devices"
     },
     {
-      "key": "content",
-      "name": "Language and content",
-      "description": "Language and local relevance of materials.",
+      "key": "connectivity",
+      "name": "Connectivity model",
+      "description": "How do learners reach lessons given uneven internet access in island, rural and GIDA areas?",
+      "group": "access",
+      "options": [
+        {
+          "key": "online",
+          "label": "Online only",
+          "description": "Lessons need a continuous internet connection.",
+          "tradeoff": "Real-time and up to date, but excludes learners without signal or data budgets.",
+          "rationale": "Digital-only models exclude learners with limited connectivity (UNICEF & ITU, 2020). Constant connection also sends more learner activity to remote servers. Hypothetical weight.",
+          "effects": {
+            "fairness": -5,
+            "efficiency": 2,
+            "sustainability": -4,
+            "privacy": -3
+          },
+          "is_default": true,
+          "id": "connectivity.online"
+        },
+        {
+          "key": "hybrid",
+          "label": "Hybrid with printed or offline modules",
+          "description": "Online lessons are paired with printed or offline modules.",
+          "tradeoff": "Reaches most learners, but live interaction is limited and printing adds work.",
+          "rationale": "Printed and offline options keep learners without signal in the course, in line with the blended modalities in DepEd Order 12, s. 2020. Hypothetical weight.",
+          "effects": {
+            "fairness": 3,
+            "efficiency": 1,
+            "sustainability": 2,
+            "privacy": 1
+          },
+          "is_default": false,
+          "id": "connectivity.hybrid"
+        },
+        {
+          "key": "cached",
+          "label": "Offline with periodic sync",
+          "description": "Content is pre-loaded and syncs when a connection is available.",
+          "tradeoff": "Works in remote schools, but content freshness and live interaction suffer.",
+          "rationale": "Offline-first design is a standard approach for low-connectivity contexts (UNESCO, 2023). Records stay local between syncs, so less data moves through third parties. Hypothetical weight.",
+          "effects": {
+            "fairness": 4,
+            "efficiency": -2,
+            "sustainability": 4,
+            "privacy": 3
+          },
+          "is_default": false,
+          "id": "connectivity.cached"
+        }
+      ],
+      "id": "connectivity"
+    },
+    {
+      "key": "accessibility",
+      "name": "Platform accessibility",
+      "description": "Can learners with visual, hearing, motor or cognitive disabilities use the platform?",
+      "group": "access",
+      "options": [
+        {
+          "key": "visual",
+          "label": "Basic visual-only interface",
+          "description": "No accessibility features beyond the standard screen layout.",
+          "tradeoff": "Cheapest and fastest to build, but excludes learners with disabilities.",
+          "rationale": "A visual-only interface excludes blind, deaf and motor-impaired learners, contrary to RA 7277 and the non-discrimination duty in education. Hypothetical weight.",
+          "effects": {
+            "fairness": -5,
+            "accountability": -3,
+            "efficiency": -2
+          },
+          "is_default": true,
+          "id": "accessibility.visual"
+        },
+        {
+          "key": "wcag",
+          "label": "WCAG 2.1 AA compliant",
+          "description": "Meets the full international web accessibility standard.",
+          "tradeoff": "Includes every learner, but adds storage, bandwidth and development effort.",
+          "rationale": "WCAG is the technical standard for accessible web content. Captions, transcripts and structured layouts also help other learners. They add storage and bandwidth overhead. Hypothetical weight.",
+          "effects": {
+            "fairness": 5,
+            "accountability": 7,
+            "sustainability": -9,
+            "efficiency": 2
+          },
+          "is_default": false,
+          "id": "accessibility.wcag"
+        },
+        {
+          "key": "partial",
+          "label": "Core accessibility, phased path to AA",
+          "description": "Captions, alternative text and keyboard navigation first, then full AA.",
+          "tradeoff": "Faster and cheaper, but some learners wait for full access.",
+          "rationale": "Core features remove the most severe barriers early. Full inclusion is delayed, and the added overhead is smaller than for full compliance. Hypothetical weight.",
+          "effects": {
+            "fairness": 2,
+            "accountability": 3,
+            "sustainability": -4,
+            "efficiency": 1
+          },
+          "is_default": false,
+          "id": "accessibility.partial"
+        }
+      ],
+      "id": "accessibility"
+    },
+    {
+      "key": "tools",
+      "name": "Software, tools and licences",
+      "description": "Which learning tools are provided, such as office apps, educational technology, e-books and online libraries?",
+      "group": "access",
+      "options": [
+        {
+          "key": "required",
+          "label": "Required tools provided",
+          "description": "Learners get the tools the courses require.",
+          "tradeoff": "Covers the basics, but learners lack helpful extras.",
+          "rationale": "Free access to required tools stops outcomes from tracking family income. Vendor tools may still collect learner data. Hypothetical weight.",
+          "effects": {
+            "fairness": 2,
+            "efficiency": 2,
+            "privacy": -2
+          },
+          "is_default": true,
+          "id": "tools.required"
+        },
+        {
+          "key": "extended",
+          "label": "Required and supplemental tools provided",
+          "description": "Learners also get helpful supplemental technology.",
+          "tradeoff": "Strongest support, but the highest licensing cost and more vendors holding learner data.",
+          "rationale": "Broader tools improve learning support and fairness. More vendor tools mean more learner data shared and more software to run. Hypothetical weight.",
+          "effects": {
+            "fairness": 3,
+            "efficiency": 3,
+            "privacy": -4,
+            "sustainability": -3
+          },
+          "is_default": false,
+          "id": "tools.extended"
+        },
+        {
+          "key": "none",
+          "label": "No tools provided",
+          "description": "Learners buy or find their own tools.",
+          "tradeoff": "No licence cost, but learner outcomes follow family income.",
+          "rationale": "When learners must buy tools themselves, outcomes track family income. Fewer vendor tools means less data shared. Hypothetical weight.",
+          "effects": {
+            "fairness": -3,
+            "efficiency": -2,
+            "privacy": 2
+          },
+          "is_default": false,
+          "id": "tools.none"
+        }
+      ],
+      "id": "tools"
+    },
+    {
+      "key": "language",
+      "name": "Language of instruction and content",
+      "description": "In which language or languages are lessons, assessments and the interface delivered?",
+      "group": "content",
       "options": [
         {
           "key": "single",
-          "label": "Single national-language content (Filipino or English)",
-          "description": "One set of materials.",
-          "tradeoff": "Cheaper, but less accessible for some learners.",
-          "rationale": "Learning in a language learners understand improves outcomes (UNESCO, 2023); the Enhanced Basic Education Act (RA 10533) supports mother tongue-based instruction in early grades.",
+          "label": "Single national language",
+          "description": "All content is in Filipino or English only.",
+          "tradeoff": "Cheapest to produce and aligned with the default rule, but weaker comprehension for learners who speak other home languages.",
+          "rationale": "A single medium is simplest and matches the default under RA 12027, but hurts comprehension and early literacy for learners whose home language differs. Hypothetical weight.",
           "effects": {
-            "fairness": -10,
-            "efficiency": 5
+            "fairness": -3,
+            "efficiency": -2
           },
           "is_default": true,
-          "id": "content.single"
+          "id": "language.single"
+        },
+        {
+          "key": "regional",
+          "label": "Localised content in regional languages",
+          "description": "Lessons are produced in regional languages.",
+          "tradeoff": "Best comprehension, but costly to produce and may depart from the Filipino/English default.",
+          "rationale": "Teaching in the home language helps comprehension and inclusion. It costs more to produce and sits less cleanly with the default medium in RA 12027. Hypothetical weight.",
+          "effects": {
+            "fairness": 3,
+            "efficiency": 2,
+            "accountability": -1
+          },
+          "is_default": false,
+          "id": "language.regional"
+        },
+        {
+          "key": "auxiliary",
+          "label": "Filipino/English with regional-language support",
+          "description": "Filipino or English is the main medium, with glossaries, audio and bilingual notes in regional languages.",
+          "tradeoff": "Balances comprehension and national cohesion, but support quality varies.",
+          "rationale": "Follows RA 12027, which keeps Filipino/English as the default medium and allows regional languages as auxiliary support. Hypothetical weight.",
+          "effects": {
+            "fairness": 2,
+            "efficiency": 1,
+            "accountability": 3
+          },
+          "is_default": false,
+          "id": "language.auxiliary"
+        }
+      ],
+      "id": "language"
+    },
+    {
+      "key": "materials",
+      "name": "Learning materials",
+      "description": "What content do learners use, and who produces, curates and licenses it? (Tools are covered under software and tools.)",
+      "group": "content",
+      "options": [
+        {
+          "key": "standard",
+          "label": "DepEd-issued materials only",
+          "description": "Standardised, curriculum-aligned materials.",
+          "tradeoff": "Consistent quality, but little local relevance.",
+          "rationale": "Central control gives uniform quality and clear accountability, but local relevance suffers. Hypothetical weight.",
+          "effects": {
+            "accountability": 3,
+            "efficiency": -1,
+            "fairness": -1
+          },
+          "is_default": true,
+          "id": "materials.standard"
         },
         {
           "key": "local",
-          "label": "Localised content in regional languages",
-          "description": "Materials adapted by region and mother tongue, such as Cebuano, Ilocano, Hiligaynon and others.",
-          "tradeoff": "More inclusive, but costs more.",
-          "rationale": "Localisation, consistent with the mother tongue approach in RA 10533, improves access and relevance. Privacy notices and complaint channels in learners' and parents' own languages make rights usable in practice (RA 10173 transparency principle). Hypothetical weight.",
+          "label": "DepEd core plus teacher-created local materials",
+          "description": "Teachers add localised materials on the LMS.",
+          "tradeoff": "More relevant, but adds teacher workload and uneven quality.",
+          "rationale": "Teacher-made materials reflect local context and help learners relate to the lesson. Quality and teacher workload vary. Hypothetical weight.",
           "effects": {
-            "fairness": 10,
-            "efficiency": -5,
-            "accountability": 5
+            "fairness": 2,
+            "efficiency": 2,
+            "accountability": 1
           },
           "is_default": false,
-          "id": "content.local"
+          "id": "materials.local"
+        },
+        {
+          "key": "oer",
+          "label": "DepEd core plus third-party or open resources",
+          "description": "Core materials are supplemented with open educational resources.",
+          "tradeoff": "Wide choice at low cost, but weaker quality control and copyright exposure.",
+          "rationale": "Open resources widen content cheaply, but licensing and quality are harder to check. Third-party hosting can share learner data. Hypothetical weight.",
+          "effects": {
+            "efficiency": 2,
+            "fairness": 1,
+            "accountability": -2,
+            "privacy": -2
+          },
+          "is_default": false,
+          "id": "materials.oer"
         }
       ],
-      "id": "content"
+      "id": "materials"
     },
     {
-      "key": "teachers",
-      "name": "Teacher training",
-      "description": "Support for teachers.",
+      "key": "interaction",
+      "name": "Student-teacher interaction",
+      "description": "How and when can learners and parents reach teachers during posted consultation hours?",
+      "group": "content",
+      "options": [
+        {
+          "key": "sync",
+          "label": "Live (synchronous) sessions",
+          "description": "Teachers hold scheduled live sessions.",
+          "tradeoff": "Responsive and motivating, but needs bandwidth and shared devices at fixed times.",
+          "rationale": "Live contact supports motivation and quick correction, but fixed schedules and bandwidth needs disadvantage poorly connected households. Live sessions with minors also need supervision. Hypothetical weight.",
+          "effects": {
+            "efficiency": 3,
+            "fairness": -2,
+            "sustainability": -3,
+            "security": -2
+          },
+          "is_default": true,
+          "id": "interaction.sync"
+        },
+        {
+          "key": "async",
+          "label": "Discussion forums (asynchronous)",
+          "description": "Learners post questions and teachers reply during posted hours.",
+          "tradeoff": "Works with weak connections and shared devices, but replies are slower.",
+          "rationale": "Asynchronous contact fits intermittent signal and shared devices. Forums need moderation to protect minors. Hypothetical weight.",
+          "effects": {
+            "fairness": 1,
+            "efficiency": 1,
+            "security": -2
+          },
+          "is_default": false,
+          "id": "interaction.async"
+        },
+        {
+          "key": "none",
+          "label": "No scheduled interaction",
+          "description": "Learners work from posted materials with no set contact hours.",
+          "tradeoff": "Lowest teacher workload, but learners are isolated and misconceptions go unaddressed.",
+          "rationale": "Without contact, learners with misconceptions are left alone and motivation drops. This option is not realistic for a full programme and is included as a lower bound. Hypothetical weight.",
+          "effects": {
+            "efficiency": -4,
+            "fairness": -1
+          },
+          "is_default": false,
+          "id": "interaction.none"
+        }
+      ],
+      "id": "interaction"
+    },
+    {
+      "key": "assessment",
+      "name": "Learning activities and exams (fairness and inclusion)",
+      "description": "How are activities and exams kept fair, including for learners with special needs?",
+      "group": "content",
+      "options": [
+        {
+          "key": "uniform",
+          "label": "Same activities and exams for all",
+          "description": "No special provisions.",
+          "tradeoff": "Equal treatment on paper, but disadvantages learners with disabilities or poor connectivity.",
+          "rationale": "Identical tasks can disadvantage learners with disabilities or weak connections. This conflicts with the inclusion duties in RA 11650 and RA 7277. Hypothetical weight.",
+          "effects": {
+            "fairness": -3,
+            "accountability": -2,
+            "efficiency": -1
+          },
+          "is_default": true,
+          "id": "assessment.uniform"
+        },
+        {
+          "key": "accommodations",
+          "label": "Standard core with accommodations on request",
+          "description": "Extra time, alternative formats and assistive tools are available when asked.",
+          "tradeoff": "Fair for those who ask, but relies on learners and parents to request help.",
+          "rationale": "Reasonable accommodations meet the inclusion duty at moderate cost. Learners who do not ask are missed. Hypothetical weight.",
+          "effects": {
+            "fairness": 2,
+            "accountability": 3,
+            "efficiency": 1
+          },
+          "is_default": false,
+          "id": "assessment.accommodations"
+        },
+        {
+          "key": "differentiated",
+          "label": "Differentiated activities and flexible assessment",
+          "description": "Tiered tasks and project, oral or portfolio assessment are designed in from the start.",
+          "tradeoff": "Most equitable, but adds teacher workload and makes grades harder to compare.",
+          "rationale": "Designing for all learners from the start removes barriers before they appear. Teacher workload and comparability are the costs. Hypothetical weight.",
+          "effects": {
+            "fairness": 3,
+            "accountability": 3,
+            "efficiency": 2
+          },
+          "is_default": false,
+          "id": "assessment.differentiated"
+        }
+      ],
+      "id": "assessment"
+    },
+    {
+      "key": "grading",
+      "name": "Grading, academic integrity and honors",
+      "description": "How are grades set, checked and justified, how is cheating prevented, and how are honors decided?",
+      "group": "content",
+      "options": [
+        {
+          "key": "standard",
+          "label": "Teacher grading with school-head monitoring and appeals",
+          "description": "Standard DepEd grading rules, a learner/parent grade-appeal process, and honors by general average.",
+          "tradeoff": "Transparent and low in surveillance, but cheating in distance tasks is harder to detect.",
+          "rationale": "Published criteria and appeal rights support fairness and accountability (DepEd Order 8, s. 2015). Cheating is harder to catch without extra checks. Hypothetical weight.",
+          "effects": {
+            "accountability": 4,
+            "efficiency": 1
+          },
+          "is_default": true,
+          "id": "grading.standard"
+        },
+        {
+          "key": "open",
+          "label": "Open-resource formative work with supervised summative tasks",
+          "description": "Honors use general average plus an integrity record.",
+          "tradeoff": "Reduces cheating incentives without heavy monitoring, but needs supervised sessions.",
+          "rationale": "Assessment design that rewards understanding reduces the benefit of copying. Supervised summative tasks need staff time. Hypothetical weight.",
+          "effects": {
+            "accountability": 3,
+            "efficiency": 2,
+            "security": 1,
+            "privacy": -1
+          },
+          "is_default": false,
+          "id": "grading.open"
+        },
+        {
+          "key": "proctoring",
+          "label": "Automated proctoring and plagiarism detection",
+          "description": "Third-party tools monitor exams and submissions.",
+          "tradeoff": "Strong cheating control, but collects sensitive data on minors and can wrongly flag poor connections.",
+          "rationale": "Proctoring tools collect sensitive data on minors (RA 10173) and can wrongly flag learners on poor or shared connections. Hypothetical weight.",
+          "effects": {
+            "privacy": -6,
+            "fairness": -1,
+            "accountability": -2,
+            "efficiency": 1
+          },
+          "is_default": false,
+          "id": "grading.proctoring"
+        }
+      ],
+      "id": "grading"
+    },
+    {
+      "key": "training",
+      "name": "Learner and teacher training",
+      "description": "How are learners and teachers prepared to use the LMS and other technologies?",
+      "group": "capacity",
       "options": [
         {
           "key": "none",
           "label": "No dedicated training",
-          "description": "Teachers learn on their own.",
-          "tradeoff": "No cost, but uneven use.",
-          "rationale": "Technology without teacher support often fails to improve learning (Reich, 2020). Without training, teachers are less able to spot data misuse or unsafe account practices, and complaints have no clear route. Hypothetical weight.",
+          "description": "Learners and teachers figure out the platform on their own.",
+          "tradeoff": "No cost, but digital-literacy gaps leave unsupported learners behind.",
+          "rationale": "Untrained teachers shift the burden to learners, and unsupported learners fall behind. Untrained staff are also more likely to mishandle accounts and data. Hypothetical weight.",
           "effects": {
-            "fairness": -5,
-            "efficiency": -10,
-            "accountability": -5,
-            "security": -5
+            "fairness": -3,
+            "efficiency": -4,
+            "security": -4,
+            "accountability": -2
           },
           "is_default": true,
-          "id": "teachers.none"
+          "id": "training.none"
         },
         {
-          "key": "training",
-          "label": "Ongoing training and support",
-          "description": "Training and a help channel.",
-          "tradeoff": "Improves use, but takes teacher time and budget.",
-          "rationale": "Teacher support is a major factor in effective use (UNESCO, 2023). Trained teachers can explain learner rights, flag misuse and handle complaints, and they apply basic child-safety and account-security practice (RA 10173; RA 7610). Hypothetical weight.",
+          "key": "video",
+          "label": "Video tutorials or links only",
+          "description": "Tutorials are posted at the start of the school year.",
+          "tradeoff": "Cheap and available any time, but assumes bandwidth and self-study.",
+          "rationale": "Posted guides help confident users but assume bandwidth and self-study (see connectivity). Hypothetical weight.",
           "effects": {
-            "fairness": 5,
-            "efficiency": 10,
-            "sustainability": -3,
-            "accountability": 5,
-            "security": 5
+            "fairness": -1,
+            "efficiency": 1
           },
           "is_default": false,
-          "id": "teachers.training"
+          "id": "training.video"
+        },
+        {
+          "key": "live",
+          "label": "Live orientation plus video tutorials with offline copies",
+          "description": "In-person or live orientation, supported by videos that can be saved offline.",
+          "tradeoff": "Best preparation, but costs time away from teaching.",
+          "rationale": "Hands-on orientation builds competence (DepEd Order 42, s. 2017 teacher standards) and offline copies reach weakly connected learners. It takes teaching time and extra content. Hypothetical weight.",
+          "effects": {
+            "fairness": 3,
+            "efficiency": 4,
+            "security": 3,
+            "accountability": 2,
+            "sustainability": -3
+          },
+          "is_default": false,
+          "id": "training.live"
         }
       ],
-      "id": "teachers"
+      "id": "training"
+    },
+    {
+      "key": "support",
+      "name": "Technical support and help resources",
+      "description": "Who fixes technical problems with the LMS, where do learners reach them, and what are the hours?",
+      "group": "capacity",
+      "options": [
+        {
+          "key": "school",
+          "label": "School-level support with built-in guides",
+          "description": "Clear in-platform instructions, FAQs and a school contact.",
+          "tradeoff": "Always on hand to all users, but relies on local capacity and extra platform features.",
+          "rationale": "Built-in guides give all users instructions and FAQs, so most issues resolve at once. They need more storage and additional LMS features. Hypothetical weight.",
+          "effects": {
+            "fairness": 5,
+            "efficiency": 6,
+            "sustainability": -13
+          },
+          "is_default": true,
+          "id": "support.school"
+        },
+        {
+          "key": "regional",
+          "label": "Regional support with mandatory training",
+          "description": "A regional help desk plus required training for learners and teachers.",
+          "tradeoff": "More uniform support, but slower, and learners in isolated areas may miss the training.",
+          "rationale": "Training builds familiarity and digital literacy. Not everyone can attend, especially in isolated communities, which leaves knowledge gaps. It adds storage and setup. Hypothetical weight.",
+          "effects": {
+            "fairness": 3,
+            "efficiency": 4,
+            "sustainability": -9
+          },
+          "is_default": false,
+          "id": "support.regional"
+        },
+        {
+          "key": "email",
+          "label": "Email support on request only",
+          "description": "No help desk. Learners email when they have a problem.",
+          "tradeoff": "Lightest on the platform, but disadvantages the least confident and least connected users.",
+          "rationale": "Not all users have email or know how to use it, so issues stay unresolved. It uses little storage, but sends learner problems to another third-party application. Hypothetical weight.",
+          "effects": {
+            "fairness": -5,
+            "efficiency": -6,
+            "sustainability": 9,
+            "security": -8
+          },
+          "is_default": false,
+          "id": "support.email"
+        }
+      ],
+      "id": "support"
+    },
+    {
+      "key": "wellbeing",
+      "name": "Mental health, guidance and counselling",
+      "description": "How do learners get mental-health, guidance and counselling support at a distance?",
+      "group": "wellbeing",
+      "options": [
+        {
+          "key": "counselor",
+          "label": "Dedicated registered guidance counsellor",
+          "description": "Scheduled online or phone sessions.",
+          "tradeoff": "Highest duty of care, but counsellors are scarce nationally.",
+          "rationale": "A registered counsellor meets the duty of care and confidentiality standards (RA 11036; IRR of RA 12080). Sensitive records need protection. Hypothetical weight.",
+          "effects": {
+            "accountability": 4,
+            "fairness": 1,
+            "efficiency": 1,
+            "privacy": -2
+          },
+          "is_default": true,
+          "id": "wellbeing.counselor"
+        },
+        {
+          "key": "associate",
+          "label": "Trained teacher or counsellor associate with referral",
+          "description": "Mental health first aid with referral to licensed professionals.",
+          "tradeoff": "Scales to more schools, but depends on training and a working referral path.",
+          "rationale": "Counsellor associates and trained teachers reach more learners, with referral to licensed professionals for serious cases. Hypothetical weight.",
+          "effects": {
+            "accountability": 3,
+            "fairness": 2,
+            "efficiency": 1,
+            "privacy": -1
+          },
+          "is_default": false,
+          "id": "wellbeing.associate"
+        },
+        {
+          "key": "hotline",
+          "label": "No dedicated service, hotline list only",
+          "description": "Learners are given external hotlines and resources.",
+          "tradeoff": "No staffing cost, but learners in distress may not get help.",
+          "rationale": "A list of hotlines puts the whole burden on the learner. Non-licensed support without referral pathways risks harm. Hypothetical weight.",
+          "effects": {
+            "accountability": -5,
+            "fairness": -2,
+            "efficiency": -2,
+            "privacy": 1
+          },
+          "is_default": false,
+          "id": "wellbeing.hotline"
+        }
+      ],
+      "id": "wellbeing"
+    },
+    {
+      "key": "aid",
+      "name": "Scholarship and financial assistance",
+      "description": "What help is available to learners whose families face financial difficulty?",
+      "group": "wellbeing",
+      "options": [
+        {
+          "key": "direct",
+          "label": "Direct aid",
+          "description": "Cash or in-kind support such as allowances, load or data, and device subsidy.",
+          "tradeoff": "Most direct help, but needs fair targeting and has budget limits.",
+          "rationale": "Direct aid cuts the cost barrier for poor families (cf. RA 11310 on 4Ps). Targeting rules must avoid stigma and exclusion errors. Hypothetical weight.",
+          "effects": {
+            "fairness": 4,
+            "accountability": 1,
+            "efficiency": 1,
+            "sustainability": -3
+          },
+          "is_default": true,
+          "id": "aid.direct"
+        },
+        {
+          "key": "voucher",
+          "label": "Vouchers or scholarships",
+          "description": "Education service contracting and scholarship-based assistance.",
+          "tradeoff": "Gives families choice, but benefits those who can navigate the application process.",
+          "rationale": "Vouchers (cf. RA 6728) widen choice but reach fewer of the poorest households and depend on application skills. Hypothetical weight.",
+          "effects": {
+            "fairness": 2,
+            "accountability": 1,
+            "efficiency": 1
+          },
+          "is_default": false,
+          "id": "aid.voucher"
+        },
+        {
+          "key": "none",
+          "label": "No assistance",
+          "description": "Families fund schooling themselves.",
+          "tradeoff": "No public cost, but schooling depends on family income.",
+          "rationale": "Without assistance, continued schooling depends on family income. Hypothetical weight.",
+          "effects": {
+            "fairness": -4,
+            "efficiency": -2
+          },
+          "is_default": false,
+          "id": "aid.none"
+        }
+      ],
+      "id": "aid"
+    },
+    {
+      "key": "emergency",
+      "name": "Emergency access and community support",
+      "description": "Where can learners borrow gadgets or get free internet, repairs and study space when their own fail?",
+      "group": "wellbeing",
+      "options": [
+        {
+          "key": "none",
+          "label": "No formal arrangement",
+          "description": "Learners and families solve outages and breakdowns themselves.",
+          "tradeoff": "No cost, but a broken device or outage can stop a learner.",
+          "rationale": "A sudden outage or broken device is handled alone by families, which hits poorer households hardest. Hypothetical weight.",
+          "effects": {
+            "fairness": -3,
+            "efficiency": -2
+          },
+          "is_default": true,
+          "id": "emergency.none"
+        },
+        {
+          "key": "hubs",
+          "label": "Partner hubs with free loaner devices and internet",
+          "description": "Nearby schools, libraries and barangay centres open at set hours with an excused-submission window.",
+          "tradeoff": "Fixes most emergencies, but hubs are not close to every learner and shared spaces carry safety duties.",
+          "rationale": "Hubs help learners hit by outages (cf. RA 10929 free internet access, RA 8525 Adopt-a-School). Shared spaces raise child-safety and privacy duties (DepEd Order 40, s. 2012). Hypothetical weight.",
+          "effects": {
+            "fairness": 3,
+            "efficiency": 1,
+            "security": -2,
+            "privacy": -1
+          },
+          "is_default": false,
+          "id": "emergency.hubs"
+        },
+        {
+          "key": "kit",
+          "label": "Hubs plus an on-demand emergency kit",
+          "description": "Rapid device replacement or repair, data or offline content packs, and approved deadline extensions.",
+          "tradeoff": "Most reliable cover, but the highest cost and logistics, plus more devices.",
+          "rationale": "Hubs and quick replacement keep learners in the course. Replacement devices add e-waste and loss liability. Hypothetical weight.",
+          "effects": {
+            "fairness": 4,
+            "efficiency": 2,
+            "security": -2,
+            "privacy": -1,
+            "sustainability": -4
+          },
+          "is_default": false,
+          "id": "emergency.kit"
+        }
+      ],
+      "id": "emergency"
+    },
+    {
+      "key": "tutoring",
+      "name": "Tutoring and one-on-one academic support",
+      "description": "How can learners get one-on-one help when they do not understand a lesson and their parents cannot support them?",
+      "group": "wellbeing",
+      "options": [
+        {
+          "key": "none",
+          "label": "No structured tutoring",
+          "description": "Learners rely on parents, family or paid private tutors.",
+          "tradeoff": "No cost, but private tutoring widens gaps.",
+          "rationale": "Private tutoring alone widens gaps between learners whose parents can pay or help and those who cannot. Hypothetical weight.",
+          "effects": {
+            "fairness": -3,
+            "efficiency": -2
+          },
+          "is_default": true,
+          "id": "tutoring.none"
+        },
+        {
+          "key": "school",
+          "label": "Free school-organised tutoring",
+          "description": "Scheduled sessions led by teachers, plus trained peer or volunteer tutors.",
+          "tradeoff": "Equal chance to catch up, but depends on tutor supply and screening.",
+          "rationale": "Free tutoring gives every learner a chance to catch up (cf. RA 12028 ARAL). Volunteers need training, supervision and screening to protect children. Hypothetical weight.",
+          "effects": {
+            "fairness": 2,
+            "efficiency": 3,
+            "security": -2
+          },
+          "is_default": false,
+          "id": "tutoring.school"
+        },
+        {
+          "key": "tiered",
+          "label": "Tiered support with progress tracking",
+          "description": "Self-paced tutorials for all, small groups for learners who struggle, and one-on-one help for those with greatest need.",
+          "tradeoff": "Targets effort where it is needed, but flagging learners can stigmatise them and needs tracking data.",
+          "rationale": "Matching intensity to need gives the best learning gain. Flagging learners requires progress data and can stigmatise them. Hypothetical weight.",
+          "effects": {
+            "fairness": 3,
+            "efficiency": 4,
+            "privacy": -2,
+            "security": -2
+          },
+          "is_default": false,
+          "id": "tutoring.tiered"
+        }
+      ],
+      "id": "tutoring"
+    },
+    {
+      "key": "enrichment",
+      "name": "Extra-curricular and enrichment programs",
+      "description": "How can learners interact with peers outside academics?",
+      "group": "wellbeing",
+      "options": [
+        {
+          "key": "activities",
+          "label": "Monthly enrichment activities or field trips",
+          "description": "Scheduled events for all learners.",
+          "tradeoff": "Reaches everyone, but costs more and carries travel and safety duties.",
+          "rationale": "Regular shared activities build connection and wellbeing. Travel and supervision raise cost and child-safety duties (DepEd Order 40, s. 2012). Hypothetical weight.",
+          "effects": {
+            "efficiency": 1,
+            "security": -2,
+            "sustainability": -2
+          },
+          "is_default": true,
+          "id": "enrichment.activities"
+        },
+        {
+          "key": "clubs",
+          "label": "Clubs and organisations",
+          "description": "Interest-based groups that learners can join.",
+          "tradeoff": "Low cost and learner-led, but only active learners take part and online clubs raise online-safety duties.",
+          "rationale": "Clubs let learners connect over shared interests at low cost. Online contact among minors needs supervision. Hypothetical weight.",
+          "effects": {
+            "efficiency": 1,
+            "security": -2,
+            "fairness": 1
+          },
+          "is_default": false,
+          "id": "enrichment.clubs"
+        },
+        {
+          "key": "none",
+          "label": "No other programs",
+          "description": "The platform covers academics only.",
+          "tradeoff": "No cost, but learners lose peer connection.",
+          "rationale": "Without peer contact, isolation and low motivation are more likely, and no safety exposure is added. Hypothetical weight.",
+          "effects": {
+            "efficiency": -1,
+            "fairness": -1
+          },
+          "is_default": false,
+          "id": "enrichment.none"
+        }
+      ],
+      "id": "enrichment"
+    },
+    {
+      "key": "conduct",
+      "name": "School conduct policies",
+      "description": "What protects learners from bullying and cyberbullying, prevents cheating and sets expectations for computer ethics and online etiquette?",
+      "group": "wellbeing",
+      "options": [
+        {
+          "key": "reminders",
+          "label": "General reminders only",
+          "description": "Incidents are handled case by case with no written online code.",
+          "tradeoff": "No set-up cost, but victims are unprotected and sanctions are inconsistent.",
+          "rationale": "Unclear rules leave victims unprotected and learners unfairly sanctioned. Schools remain bound by RA 10627 and DepEd Order 40, s. 2012. Hypothetical weight.",
+          "effects": {
+            "accountability": -5,
+            "security": -5,
+            "efficiency": -1
+          },
+          "is_default": true,
+          "id": "conduct.reminders"
+        },
+        {
+          "key": "code",
+          "label": "Written code with confidential reporting and restorative responses",
+          "description": "Covers anti-bullying, integrity and netiquette. Learners and parents acknowledge it at enrolment, and trained staff respond.",
+          "tradeoff": "Protects learners and gives due process, but needs trained staff and orientation.",
+          "rationale": "A written code, a confidential channel and graduated responses meet RA 10627 and DepEd Order 40, s. 2012 and give learners due process. Hypothetical weight.",
+          "effects": {
+            "accountability": 6,
+            "security": 5,
+            "efficiency": 1
+          },
+          "is_default": false,
+          "id": "conduct.code"
+        },
+        {
+          "key": "monitoring",
+          "label": "Written code plus active monitoring and strict sanctions",
+          "description": "Automated moderation of chats, forums and submissions with predefined penalties.",
+          "tradeoff": "Quick detection, but monitors minors' messages and risks disproportionate penalties.",
+          "rationale": "Monitoring catches more incidents, but reading minors' messages raises privacy concerns (RA 10173) and zero-tolerance penalties can be disproportionate. Hypothetical weight.",
+          "effects": {
+            "accountability": -1,
+            "security": 3,
+            "privacy": -5,
+            "fairness": -1
+          },
+          "is_default": false,
+          "id": "conduct.monitoring"
+        }
+      ],
+      "id": "conduct"
     },
     {
       "key": "data",
       "name": "Learner data and analytics",
-      "description": "How learner data is used.",
+      "description": "How much learner data is collected, who holds it, and who may use it?",
+      "group": "data",
       "options": [
         {
           "key": "extensive",
           "label": "Detailed tracking with third-party analytics",
-          "description": "Rich behavioural data and vendor analytics.",
-          "tradeoff": "Enables personalisation, but heavy data collection about children.",
-          "rationale": "Extensive collection of children's data raises consent and proportionality concerns (RA 10173; UNESCO, 2021) and child protection duties (RA 7610).",
+          "description": "Rich behaviour data is shared with outside analytics providers.",
+          "tradeoff": "Best early-warning insight, but surveils minors and raises consent and breach risks.",
+          "rationale": "Third-party sharing of children's data raises consent and breach risks under RA 10173. Detailed data improves early warning. Hypothetical weight.",
           "effects": {
-            "privacy": -20,
-            "security": -10,
-            "accountability": -5,
-            "efficiency": 10
+            "privacy": -9,
+            "security": -6,
+            "accountability": -4,
+            "efficiency": 3
           },
           "is_default": true,
           "id": "data.extensive"
@@ -373,123 +1140,408 @@ window.SIM_DATA = {
         {
           "key": "minimal",
           "label": "Minimal, school-controlled data",
-          "description": "Only data needed for teaching, held by the agency.",
-          "tradeoff": "Protects children, but less insight.",
-          "rationale": "Data minimisation is a core principle of RA 10173. Data minimisation and school control follow the proportionality principle of the Data Privacy Act and make oversight simpler (RA 10173; NPC guidance). Hypothetical weight.",
+          "description": "Only data needed for teaching is collected and held by the school.",
+          "tradeoff": "Strongest privacy, but weaker early-warning insight.",
+          "rationale": "Collecting less and keeping it at school limits the damage of any breach and respects minors' privacy. Hypothetical weight.",
           "effects": {
-            "privacy": 15,
-            "security": 5,
-            "efficiency": -5,
-            "accountability": 10
+            "privacy": 8,
+            "security": 3,
+            "accountability": 3,
+            "efficiency": -2
           },
           "is_default": false,
           "id": "data.minimal"
+        },
+        {
+          "key": "moderate",
+          "label": "Moderate tracking on DepEd-hosted analytics",
+          "description": "No third-party sharing, with consent and retention limits.",
+          "tradeoff": "Keeps most analytic value with clear limits, but needs DepEd capacity to host and govern data.",
+          "rationale": "Keeping analytics inside DepEd with consent and retention limits balances insight and privacy. Hypothetical weight.",
+          "effects": {
+            "privacy": 3,
+            "security": 2,
+            "accountability": 4,
+            "efficiency": 1
+          },
+          "is_default": false,
+          "id": "data.moderate"
         }
       ],
       "id": "data"
     },
     {
-      "key": "hosting",
-      "name": "Infrastructure",
-      "description": "Where the platform runs.",
+      "key": "progress",
+      "name": "Learner progress reporting",
+      "description": "How do learners, parents and teachers know a learner's progress, and what safeguards support learning at a distance?",
+      "group": "data",
       "options": [
         {
-          "key": "grid",
-          "label": "Standard cloud on grid power",
-          "description": "Typical cloud hosting.",
-          "tradeoff": "Cheap, but higher footprint.",
-          "rationale": "Cloud footprint depends on energy mix (Patterson et al., 2021), and the Philippine grid still relies heavily on coal (Department of Energy).",
+          "key": "dashboard",
+          "label": "Real-time dashboard with early-warning alerts",
+          "description": "Visible to teachers, learners and parents, with prompts for remediation.",
+          "tradeoff": "Timely help, but can pressure learners and exposes more data.",
+          "rationale": "Visible progress allows timely help (DepEd Order 31, s. 2020 distance assessment). It exposes more learner data and can pressure learners. Hypothetical weight.",
           "effects": {
-            "sustainability": -10,
-            "efficiency": 5
+            "efficiency": 3,
+            "fairness": 1,
+            "privacy": -3,
+            "accountability": 1
           },
           "is_default": true,
-          "id": "hosting.grid"
+          "id": "progress.dashboard"
         },
         {
-          "key": "green",
-          "label": "Renewable-powered, efficient hosting",
-          "description": "Hosting on cleaner energy.",
-          "tradeoff": "Lower footprint, but higher cost.",
-          "rationale": "Cleaner hosting reduces emissions.",
+          "key": "periodic",
+          "label": "Periodic reports with scheduled check-ins",
+          "description": "Quarterly reports plus teacher and parent check-ins.",
+          "tradeoff": "Moderate transparency at low data exposure, but problems can be found late.",
+          "rationale": "Scheduled reports and check-ins give some transparency with little extra data, but delays can let struggling learners slip. Hypothetical weight.",
           "effects": {
-            "sustainability": 15,
-            "efficiency": -5
+            "efficiency": 1,
+            "fairness": 1,
+            "privacy": -1
           },
           "is_default": false,
-          "id": "hosting.green"
+          "id": "progress.periodic"
+        },
+        {
+          "key": "teacher",
+          "label": "Teacher-only records, shared on request",
+          "description": "Progress information stays with the teacher.",
+          "tradeoff": "Lowest data exposure, but learners and parents are kept in the dark.",
+          "rationale": "Hidden progress information lets struggling learners fall through and weakens parents' oversight. Hypothetical weight.",
+          "effects": {
+            "efficiency": -2,
+            "accountability": -3,
+            "fairness": -1,
+            "privacy": 2
+          },
+          "is_default": false,
+          "id": "progress.teacher"
         }
       ],
-      "id": "hosting"
+      "id": "progress"
+    },
+    {
+      "key": "management",
+      "name": "Platform management",
+      "description": "Who owns, funds, operates and is accountable for the platform?",
+      "group": "governance",
+      "options": [
+        {
+          "key": "central",
+          "label": "Centralised DepEd management",
+          "description": "DepEd owns and runs the platform.",
+          "tradeoff": "Clear accountability and uniform service, but less responsive to local needs.",
+          "rationale": "A single owner gives clear accountability and uniform service (RA 9155). Local needs are served more slowly. Hypothetical weight.",
+          "effects": {
+            "accountability": 3,
+            "fairness": 1,
+            "efficiency": -1
+          },
+          "is_default": true,
+          "id": "management.central"
+        },
+        {
+          "key": "shared",
+          "label": "Shared governance between DepEd and local schools",
+          "description": "Schools take part in decisions and operations.",
+          "tradeoff": "More responsive, but capacity and security practices vary by school.",
+          "rationale": "Shared governance fits local needs, but accountability is spread out and school capacity is uneven. Hypothetical weight.",
+          "effects": {
+            "accountability": 2,
+            "efficiency": 1,
+            "fairness": 1,
+            "security": -2
+          },
+          "is_default": false,
+          "id": "management.shared"
+        },
+        {
+          "key": "ppp",
+          "label": "Public-private partnership",
+          "description": "A private partner builds or operates parts of the platform.",
+          "tradeoff": "Adds capacity, but risks vendor lock-in and loss of data control.",
+          "rationale": "Partnerships add capacity (RA 11966) but dilute accountability and put learner data in a vendor's hands. Hypothetical weight.",
+          "effects": {
+            "efficiency": 2,
+            "accountability": -3,
+            "privacy": -3,
+            "security": -2
+          },
+          "is_default": false,
+          "id": "management.ppp"
+        }
+      ],
+      "id": "management"
+    },
+    {
+      "key": "privacy_gov",
+      "name": "Data privacy governance",
+      "description": "Who is accountable for protecting learner and staff data, and how are consent, access, retention and breaches handled? (How much data is collected is covered under learner data and analytics.)",
+      "group": "governance",
+      "options": [
+        {
+          "key": "basic",
+          "label": "General consent at enrolment, no privacy officer",
+          "description": "Data is collected as needed with no formal retention rules.",
+          "tradeoff": "No admin cost, but no one is accountable for protecting children's data.",
+          "rationale": "Without a privacy officer, consent specific to minors, or retention rules, the platform falls short of RA 10173. Hypothetical weight.",
+          "effects": {
+            "accountability": -7,
+            "privacy": -6,
+            "security": -2
+          },
+          "is_default": true,
+          "id": "privacy_gov.basic"
+        },
+        {
+          "key": "design",
+          "label": "Privacy by design with a Data Protection Officer",
+          "description": "Informed parental consent, data minimisation, retention limits, access and correction rights, and mandatory breach notification.",
+          "tradeoff": "Strongest protection of children's privacy, but adds administrative cost and limits data use.",
+          "rationale": "Meets the Data Privacy Act's accountability and consent requirements and builds trust in the platform. Hypothetical weight.",
+          "effects": {
+            "accountability": 7,
+            "privacy": 8,
+            "security": 2,
+            "efficiency": -1
+          },
+          "is_default": false,
+          "id": "privacy_gov.design"
+        },
+        {
+          "key": "vendor",
+          "label": "Vendors handle privacy under contract",
+          "description": "Data processing agreements give DepEd audit rights and penalties.",
+          "tradeoff": "Uses vendor expertise, but accountability weakens if audits are lax.",
+          "rationale": "Delegating to vendors can dilute accountability if audits are weak, though contracts give DepEd some control. Hypothetical weight.",
+          "effects": {
+            "accountability": 1,
+            "privacy": 1
+          },
+          "is_default": false,
+          "id": "privacy_gov.vendor"
+        }
+      ],
+      "id": "privacy_gov"
+    },
+    {
+      "key": "cybersecurity",
+      "name": "Cybersecurity",
+      "description": "How is the platform protected from breaches, ransomware, account takeover and outages, and who sets the baseline and responds to incidents?",
+      "group": "governance",
+      "options": [
+        {
+          "key": "basic",
+          "label": "Basic protections left to each school or user",
+          "description": "Passwords and antivirus only.",
+          "tradeoff": "Cheapest, but exposes learners' data and accounts.",
+          "rationale": "Weak, uneven security exposes minors' data and risks learning continuity (RA 10175, RA 10173). Hypothetical weight.",
+          "effects": {
+            "security": -10,
+            "privacy": -2,
+            "accountability": -2
+          },
+          "is_default": true,
+          "id": "cybersecurity.basic"
+        },
+        {
+          "key": "central",
+          "label": "Centralised baseline with incident response",
+          "description": "Multi-factor authentication for staff, encryption, role-based access, patching, backups, testing and an incident plan.",
+          "tradeoff": "Strong, uniform protection, but a central target and a cost for capacity.",
+          "rationale": "A common baseline lowers breach risk and sets a clear response plan (National Cybersecurity Plan 2022). Centralisation creates a single point of failure. Hypothetical weight.",
+          "effects": {
+            "security": 10,
+            "privacy": 2,
+            "accountability": 2
+          },
+          "is_default": false,
+          "id": "cybersecurity.central"
+        },
+        {
+          "key": "outsourced",
+          "label": "Outsourced managed security with periodic audits",
+          "description": "Cloud-provider or managed security with third-party audits.",
+          "tradeoff": "Strong expertise on call, but less direct control.",
+          "rationale": "Managed security gives expertise that schools lack. DepEd has less direct control over how it is done. Hypothetical weight.",
+          "effects": {
+            "security": 6,
+            "accountability": -1,
+            "privacy": 1
+          },
+          "is_default": false,
+          "id": "cybersecurity.outsourced"
+        }
+      ],
+      "id": "cybersecurity"
     }
   ],
   "interactions": [
     {
-      "name": "Online-only with learner-owned devices",
+      "name": "Online only with learner-owned devices",
       "effects": {
-        "fairness": -15
+        "fairness": -3
       },
-      "justification": "Learners without devices and without connectivity are excluded twice over.",
+      "justification": "Learners without a device and without a connection are excluded twice.",
       "assumption": "Poorer households have fewer devices and weaker signal.",
       "limitation": "Overlap between the two groups varies.",
       "option_a_id": "connectivity.online",
       "option_b_id": "devices.byod",
-      "option_a_label": "Connectivity model: Online-only platform",
-      "option_b_label": "Devices: Learners bring their own devices"
+      "option_a_label": "Connectivity model: Online only",
+      "option_b_label": "Gadgets and devices: Learners use their own devices"
     },
     {
-      "name": "Devices without teacher support",
+      "name": "Lent devices without emergency support",
       "effects": {
-        "efficiency": -10,
-        "sustainability": -5
+        "fairness": -2
       },
-      "justification": "Devices that teachers cannot use sit idle, wasting resources and adding e-waste.",
+      "justification": "When a loaned device breaks or goes missing and no hub or replacement exists, poor families carry the loss and liability.",
+      "assumption": "Loan terms hold families responsible for damage.",
+      "limitation": "Loan terms and enforcement vary by school.",
+      "option_a_id": "devices.lent",
+      "option_b_id": "emergency.none",
+      "option_a_label": "Gadgets and devices: DepEd lends devices for use",
+      "option_b_label": "Emergency access and community support: No formal arrangement"
+    },
+    {
+      "name": "Devices without training",
+      "effects": {
+        "efficiency": -2,
+        "sustainability": -4
+      },
+      "justification": "Devices that teachers and learners cannot use sit idle, wasting resources and adding e-waste.",
       "assumption": "Idle devices still have a lifecycle cost.",
       "limitation": "Usage rates are not modelled.",
-      "option_a_id": "devices.school",
-      "option_b_id": "teachers.none",
-      "option_a_label": "Devices: School-lent shared devices",
-      "option_b_label": "Teacher training: No dedicated training"
+      "option_a_id": "devices.provided",
+      "option_b_id": "training.none",
+      "option_a_label": "Gadgets and devices: DepEd issues devices to learners",
+      "option_b_label": "Learner and teacher training: No dedicated training"
     },
     {
-      "name": "Heavy data collection with untrained staff",
+      "name": "Live sessions on online-only access",
       "effects": {
-        "security": -10,
-        "privacy": -10
+        "fairness": -2
       },
-      "justification": "Teachers who are not trained cannot configure privacy settings or spot misuse of children's data.",
-      "assumption": "Teachers are first line of data handling.",
-      "limitation": "School-level practices vary.",
-      "option_a_id": "data.extensive",
-      "option_b_id": "teachers.none",
-      "option_a_label": "Learner data and analytics: Detailed tracking with third-party analytics",
-      "option_b_label": "Teacher training: No dedicated training"
+      "justification": "Fixed live sessions on a connection-only platform shut out learners with weak signal or shared devices.",
+      "assumption": "Live sessions need steady bandwidth at set times.",
+      "limitation": "Bandwidth needs depend on the tools used.",
+      "option_a_id": "interaction.sync",
+      "option_b_id": "connectivity.online",
+      "option_a_label": "Student-teacher interaction: Live (synchronous) sessions",
+      "option_b_label": "Connectivity model: Online only"
     },
     {
       "name": "Regional content works best offline",
       "effects": {
-        "fairness": 10
+        "fairness": 2
       },
-      "justification": "Localised, cached content reaches learners who are both language-minority and poorly connected.",
+      "justification": "Localised, cached content reaches learners who are both language minorities and poorly connected.",
       "assumption": "Both groups overlap in remote areas.",
       "limitation": "Overlap varies.",
-      "option_a_id": "content.local",
-      "option_b_id": "connectivity.offline",
-      "option_a_label": "Language and content: Localised content in regional languages",
-      "option_b_label": "Connectivity model: Offline-first with periodic sync"
+      "option_a_id": "language.regional",
+      "option_b_id": "connectivity.cached",
+      "option_a_label": "Language of instruction and content: Localised content in regional languages",
+      "option_b_label": "Connectivity model: Offline with periodic sync"
     },
     {
-      "name": "Online platform on fossil-heavy hosting",
+      "name": "Visual-only interface with identical exams",
       "effects": {
-        "sustainability": -10
+        "fairness": -2,
+        "accountability": -2
       },
-      "justification": "Always-on, server-heavy designs use more energy than cached designs.",
-      "assumption": "Server load is higher when online-only.",
-      "limitation": "Actual load varies.",
-      "option_a_id": "hosting.grid",
-      "option_b_id": "connectivity.online",
-      "option_a_label": "Infrastructure: Standard cloud on grid power",
-      "option_b_label": "Connectivity model: Online-only platform"
+      "justification": "Learners with disabilities face the same barrier twice, in the interface and in the assessment.",
+      "assumption": "Disability barriers add up across the learner's day.",
+      "limitation": "The size of each barrier varies by disability.",
+      "option_a_id": "accessibility.visual",
+      "option_b_id": "assessment.uniform",
+      "option_a_label": "Platform accessibility: Basic visual-only interface",
+      "option_b_label": "Learning activities and exams (fairness and inclusion): Same activities and exams for all"
+    },
+    {
+      "name": "Heavy data collection with untrained staff",
+      "effects": {
+        "security": -5,
+        "privacy": -4
+      },
+      "justification": "Teachers who are not trained cannot set privacy options or spot misuse of children's data.",
+      "assumption": "Teachers are the first line of data handling.",
+      "limitation": "School-level practices vary.",
+      "option_a_id": "data.extensive",
+      "option_b_id": "training.none",
+      "option_a_label": "Learner data and analytics: Detailed tracking with third-party analytics",
+      "option_b_label": "Learner and teacher training: No dedicated training"
+    },
+    {
+      "name": "Detailed tracking with weak security",
+      "effects": {
+        "security": -6,
+        "privacy": -2
+      },
+      "justification": "A large store of learner data protected by basic measures makes a breach more likely and more damaging.",
+      "assumption": "Breach harm grows with the amount of data stored.",
+      "limitation": "Actual breach likelihood is not modelled.",
+      "option_a_id": "data.extensive",
+      "option_b_id": "cybersecurity.basic",
+      "option_a_label": "Learner data and analytics: Detailed tracking with third-party analytics",
+      "option_b_label": "Cybersecurity: Basic protections left to each school or user"
+    },
+    {
+      "name": "Proctoring on top of detailed tracking",
+      "effects": {
+        "privacy": -5,
+        "accountability": -3
+      },
+      "justification": "Exam monitoring adds biometric-like and behaviour data to an already large store of minors' data.",
+      "assumption": "Proctoring data is retained and shared with the same analytics providers.",
+      "limitation": "Retention practices vary by vendor.",
+      "option_a_id": "grading.proctoring",
+      "option_b_id": "data.extensive",
+      "option_a_label": "Grading, academic integrity and honors: Automated proctoring and plagiarism detection",
+      "option_b_label": "Learner data and analytics: Detailed tracking with third-party analytics"
+    },
+    {
+      "name": "Public-private partnership with vendor-run privacy",
+      "effects": {
+        "accountability": -3,
+        "privacy": -2
+      },
+      "justification": "When both operations and privacy sit with vendors, no one inside DepEd holds clear accountability.",
+      "assumption": "Audit rights are weaker in practice than on paper.",
+      "limitation": "Contract terms vary.",
+      "option_a_id": "management.ppp",
+      "option_b_id": "privacy_gov.vendor",
+      "option_a_label": "Platform management: Public-private partnership",
+      "option_b_label": "Data privacy governance: Vendors handle privacy under contract"
+    },
+    {
+      "name": "No help desk and no training",
+      "effects": {
+        "efficiency": -2,
+        "fairness": -1
+      },
+      "justification": "Learners with neither training nor help are stranded as soon as something goes wrong.",
+      "assumption": "The least confident users are the least likely to ask.",
+      "limitation": "Effects depend on learner digital literacy.",
+      "option_a_id": "support.email",
+      "option_b_id": "training.none",
+      "option_a_label": "Technical support and help resources: Email support on request only",
+      "option_b_label": "Learner and teacher training: No dedicated training"
+    },
+    {
+      "name": "Tutoring with a progress dashboard",
+      "effects": {
+        "efficiency": 2
+      },
+      "justification": "Early-warning alerts tell tutors who needs help, so tiered support reaches the right learners sooner.",
+      "assumption": "Alerts are acted on in a timely way.",
+      "limitation": "Alert quality is not modelled.",
+      "option_a_id": "tutoring.tiered",
+      "option_b_id": "progress.dashboard",
+      "option_a_label": "Tutoring and one-on-one academic support: Tiered support with progress tracking",
+      "option_b_label": "Learner progress reporting: Real-time dashboard with early-warning alerts"
     }
   ],
   "team": [
