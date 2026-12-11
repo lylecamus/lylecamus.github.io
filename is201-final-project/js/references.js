@@ -4,9 +4,9 @@
     const { D, esc } = window.Sim;
     const ai = D.ai;
     const references = '<section id="references" class="mb-8"><h2 class="h1 mb-1">References</h2>' +
-        '<p class="small muted mb-6">Sources supporting the model\'s rules. See "How it works" for which rule each source supports.</p>' +
+        '<p class="small muted mb-6">Numbered sources cited in the score rationale, such as [36] or [R25]. See "How it works" for the rationale behind each score.</p>' +
         '<ol class="refs">' + D.settings.references.map((r) =>
-            '<li style="padding-left:.25rem">' + esc(r.citation) +
+            '<li id="ref-' + r.n + '" value="' + r.n + '" style="padding-left:.25rem">' + (r.citation ? esc(r.citation) : '') +
             (r.url ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.url) + '</a>' : '') + '</li>').join('') +
         '</ol></section>';
     const aiUse = '<section id="ai-use" class="mb-8"><h2 class="h1 mb-2">Declaration of AI Use</h2>' +

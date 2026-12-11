@@ -11,7 +11,6 @@
         privacy: 'Privacy, Data & Digital Rights',
         security: 'Cybersecurity',
         efficiency: 'Service Performance',
-        feasibility: 'Resources & Feasibility',
     };
 
     const WARNING_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/></svg>';
@@ -36,6 +35,20 @@
             .join('');
     }
 
+    /** Escape text and turn reference markers such as [36], [R25] or [R3, R5] into links to the numbered reference list. */
+    function linkRefs(text) {
+        return esc(text).replace(/\[(R?\d+(?:,\s*R?\d+)*)\]/g, (m, inner) =>
+            '[' + inner.split(/,\s*/).map((t) => {
+                const n = t.replace(/^R/, '');
+                return '<a class="ref-link" href="references.html#ref-' + n + '">' + t + '</a>';
+            }).join(', ') + ']');
+    }
+    function evidenceList(option) {
+        const ev = option.evidence || [];
+        if (!ev.length) return '<p class="xs muted">' + (option.unscored ? 'Not yet scored in the consequences scoring sheet, so this option makes no adjustment.' : 'No adjustment on any indicator.') + '</p>';
+        return '<ul class="evidence">' + ev.map((e) =>
+            '<li><strong>' + esc(indicatorName(e.indicator)) + ' <span class="' + (e.points > 0 ? 'pos-text' : e.points < 0 ? 'neg-text' : '') + '">' + (e.points ? formatEffect(e.points) : '0') + '</span>:</strong> ' + linkRefs(e.text) + '</li>').join('') + '</ul>';
+    }
     function defaultSelection() {
         const sel = {};
         D.variables.forEach((v) => {
@@ -49,16 +62,18 @@
     function calculate(selection) {
         const { base_score, min_score, max_score } = D.settings;
         const selected = new Set(Object.values(selection));
+        const scale = D.settings.points_scale || 1;
+        const points = {};
         const raw = {};
         const breakdown = {};
-        D.indicators.forEach((i) => { raw[i.key] = base_score; breakdown[i.key] = []; });
+        D.indicators.forEach((i) => { points[i.key] = 0; breakdown[i.key] = []; });
 
         D.variables.forEach((v) => {
             const option = v.options.find((o) => o.id === selection[v.id]);
             if (!option) return;
             Object.entries(option.effects || {}).forEach(([k, val]) => {
-                if (!(k in raw) || !val) return;
-                raw[k] += val;
+                if (!(k in points) || !val) return;
+                points[k] += val;
                 breakdown[k].push({ source: v.name + ': ' + option.label, kind: 'option', value: val });
             });
         });
@@ -66,15 +81,18 @@
         const activeInteractions = D.interactions.filter((i) => selected.has(i.option_a_id) && selected.has(i.option_b_id));
         activeInteractions.forEach((i) => {
             Object.entries(i.effects || {}).forEach(([k, val]) => {
-                if (!(k in raw) || !val) return;
-                raw[k] += val;
+                if (!(k in points) || !val) return;
+                points[k] += val;
                 breakdown[k].push({ source: i.name, kind: 'interaction', value: val });
             });
         });
 
         const scores = {};
-        Object.keys(raw).forEach((k) => { scores[k] = Math.min(max_score, Math.max(min_score, raw[k])); });
-        return { scores, raw, breakdown, activeInteractions };
+        Object.keys(points).forEach((k) => {
+            raw[k] = base_score + Math.round(points[k] * scale);
+            scores[k] = Math.min(max_score, Math.max(min_score, raw[k]));
+        });
+        return { scores, raw, points, scale, breakdown, activeInteractions };
     }
 
     function scoreBand(score) {
@@ -126,6 +144,6 @@
         }
     }
 
-    window.Sim = { D, AREA_LABELS, WARNING_ICON, esc, formatEffect, indicatorName, effectChips, defaultSelection, calculate, scoreBand };
+    window.Sim = { D, AREA_LABELS, WARNING_ICON, esc, formatEffect, indicatorName, effectChips, linkRefs, evidenceList, defaultSelection, calculate, scoreBand };
     document.addEventListener('DOMContentLoaded', renderChrome);
 })();

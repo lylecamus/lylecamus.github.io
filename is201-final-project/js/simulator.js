@@ -2,7 +2,7 @@
 (function () {
     'use strict';
     const S = window.Sim;
-    const { D, AREA_LABELS, esc, formatEffect, effectChips } = S;
+    const { D, AREA_LABELS, esc, formatEffect, effectChips, evidenceList } = S;
     const s = D.settings;
     let selection = S.defaultSelection();
     const expanded = new Set();
@@ -18,7 +18,7 @@
         '<div class="sim-layout"><div class="decisions" id="decisions"></div>' +
         '<aside><div class="sticky"><div class="card"><h2 class="h3 mb-1">Consequence dashboard</h2>' +
         '<p class="xs mb-3" style="color:var(--gray-500)">Scores range from ' + s.min_score + ' to ' + s.max_score +
-        ' (hypothetical). Select an indicator to see its calculation.</p>' +
+        ' (hypothetical). Option effects are in points and are scaled by ' + s.points_scale + '. Select an indicator to see its calculation.</p>' +
         '<ul class="dash-list" id="dashboard"></ul>' +
         '<p class="dash-note">' + S.WARNING_ICON + '<span>' + esc(s.hypothetical_notice) + '</span></p></div></div></aside></div>' +
         '<section class="mt-8" style="margin-top:2.5rem"><h2 class="h2 mb-1">Ethical explanation of your choices</h2>' +
@@ -73,7 +73,8 @@
                     '<span class="tabular ' + (c.value > 0 ? 'pos-text' : 'neg-text') + '" style="font-weight:500">' + formatEffect(c.value) + '</span></p>').join('');
                 detail = '<div class="breakdown"><p class="muted">' + esc(i.interpretation) + '</p>' +
                     '<p style="font-weight:500;padding-top:.25rem">Start ' + s.base_score + '</p>' + rows +
-                    (result.breakdown[i.key].length ? '' : '<p style="color:var(--gray-500)">No decision changes this indicator.</p>') +
+                    (result.breakdown[i.key].length ? '<p class="row"><span style="color:var(--gray-700)">Net ' + formatEffect(result.points[i.key]) + ' points × ' + result.scale + '</span>' +
+                        '<span class="tabular" style="font-weight:500">' + formatEffect(Math.round(result.points[i.key] * result.scale)) + '</span></p>' : '<p style="color:var(--gray-500)">No decision changes this indicator.</p>') +
                     '<p class="row total"><span>Total' + (result.raw[i.key] !== score ? ' (' + result.raw[i.key] + ', capped)' : '') + '</span><span class="tabular">' + score + '</span></p></div>';
             }
             return '<li><button type="button" class="dash-item" data-key="' + esc(i.key) + '" aria-expanded="' + open + '">' +
@@ -95,7 +96,8 @@
                 '<p class="mt-1" style="color:var(--gray-700)">' + esc(o.tradeoff) + '</p>' +
                 (o.gains ? '<p class="xs mt-1"><strong class="pos-text">Gains:</strong> ' + esc(o.gains) + '</p>' : '') +
                 (o.loses ? '<p class="xs"><strong class="neg-text">Loses:</strong> ' + esc(o.loses) + '</p>' : '') +
-                '<div class="chips">' + effectChips(o.effects) + '</div></div>';
+                '<div class="chips">' + effectChips(o.effects) + '</div>' +
+                '<details class="evidence-box"><summary class="xs">Evidence for each score</summary>' + evidenceList(o) + '</details></div>';
         }).join('');
 
         document.getElementById('interactions').innerHTML = result.activeInteractions.length

@@ -219,3 +219,9 @@ ol.bullets{list-style:decimal}ul.bullets{list-style:disc}
 .avatar{margin:2rem auto .5rem;height:10rem;width:10rem;border-radius:50%;background:var(--gray-100);box-shadow:0 0 0 4px var(--blue-100);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gray-400);font-size:1.25rem;font-weight:600}
 .member .contrib{white-space:pre-line;font-size:.875rem;color:var(--gray-700)}
 .member .empty{font-size:.875rem;color:var(--gray-400);font-style:italic}
+
+.refs li:target{background:var(--blue-50,#eff6ff);border-radius:.25rem}
+.ref-link{color:var(--blue-700);text-decoration:underline}
+.evidence{list-style:none;display:grid;gap:.25rem;margin:.25rem 0 .5rem;padding:0}
+.evidence-box{margin-top:.5rem}
+.evidence-box summary{cursor:pointer;color:var(--blue-700)}
