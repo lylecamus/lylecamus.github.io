@@ -56,333 +56,341 @@ window.SIM_DATA = {
     "references": [
       {
         "n": 1,
-        "citation": "",
-        "url": ""
+        "citation": "Department of Education (2020). DepEd Order No. 12, s. 2020: Adoption of the Basic Education Learning Continuity Plan for School Year 2020-2021.",
+        "url": "https://www.deped.gov.ph/wp-content/uploads/2020/06/DO_s2020_012.pdf"
       },
       {
         "n": 2,
-        "citation": "",
-        "url": ""
+        "citation": "OECD (2023). PISA 2022 Results: Country Note, Philippines.",
+        "url": "https://www.oecd.org/pisa/"
       },
       {
         "n": 3,
-        "citation": "",
-        "url": ""
+        "citation": "Republic Act No. 10533 (2013). Enhanced Basic Education Act of 2013, Philippines.",
+        "url": "https://lawphil.net/statutes/repacts/ra2013/ra_10533_2013.html"
       },
       {
         "n": 4,
-        "citation": "",
-        "url": ""
+        "citation": "Republic Act No. 10929 (2017). Free Internet Access in Public Places Act, Philippines.",
+        "url": "https://lawphil.net/statutes/repacts/ra2017/ra_10929_2017.html"
       },
       {
         "n": 5,
-        "citation": "",
-        "url": ""
+        "citation": "Republic Act No. 7610 (1992). Special Protection of Children Against Abuse, Exploitation and Discrimination Act, Philippines.",
+        "url": "https://lawphil.net/statutes/repacts/ra1992/ra_7610_1992.html"
       },
       {
         "n": 6,
-        "citation": "",
-        "url": ""
+        "citation": "Department of Trade and Industry (2021). Launch of the National Artificial Intelligence Strategy Roadmap (NAIS-PH). DTI What's Up No. 13, Philippines.",
+        "url": "https://dtiwebfiles.s3-ap-southeast-1.amazonaws.com/e-library/Main+Publications/What's+Up/2021/What's+Up+No.+13.pdf"
       },
       {
         "n": 7,
-        "citation": "",
-        "url": ""
+        "citation": "Department of Trade and Industry (2024). National AI Strategy Roadmap 2.0 (NAISR 2.0), Philippines.",
+        "url": "https://naisr.cair.ph/"
       },
       {
         "n": 8,
-        "citation": "",
-        "url": ""
+        "citation": "National Privacy Commission (Philippines). Implementing Rules and Regulations of the Data Privacy Act of 2012 and NPC issuances.",
+        "url": "https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/"
       },
       {
         "n": 9,
-        "citation": "",
-        "url": ""
+        "citation": "Department of Energy (Philippines) (2024). 2024 Philippine Energy Situationer and Key Energy Statistics.",
+        "url": "https://prod-cms.doe.gov.ph/documents/d/guest/2024-philippine-energy-situationer-and-key-energy-statistics-pdf"
       },
       {
         "n": 10,
-        "citation": "",
-        "url": ""
+        "citation": "UNESCO (2023). Global Education Monitoring Report 2023: Technology in education: A tool on whose terms?",
+        "url": "https://doi.org/10.54676/UZQV8501"
       },
       {
         "n": 11,
-        "citation": "",
-        "url": ""
+        "citation": "UNICEF & ITU (2020). How many children and young people have internet access at home? Estimating digital connectivity during the COVID-19 pandemic.",
+        "url": "https://www.unicef.org/reports/how-many-children-and-young-people-have-internet-access-home-2020"
       },
       {
         "n": 12,
-        "citation": "",
+        "citation": "Reich, J. (2020). Failure to Disrupt: Why Technology Alone Can't Transform Education. Harvard University Press.",
         "url": ""
       },
       {
         "n": 13,
-        "citation": "",
+        "citation": "van Dijk, J. (2020). The Digital Divide. Polity Press.",
         "url": ""
       },
       {
         "n": 14,
-        "citation": "",
-        "url": ""
+        "citation": "Forti, V., Baldé, C. P., Kuehr, R., & Bel, G. (2020). The Global E-waste Monitor 2020. UNU, ITU and ISWA.",
+        "url": "https://ewastemonitor.info/gem-2020/"
       },
       {
         "n": 15,
-        "citation": "",
-        "url": ""
+        "citation": "UNESCO (2021). Recommendation on the Ethics of Artificial Intelligence.",
+        "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics"
       },
       {
         "n": 16,
-        "citation": "",
-        "url": ""
+        "citation": "OECD (2019). Recommendation of the Council on Artificial Intelligence (OECD AI Principles).",
+        "url": "https://oecd.ai/en/ai-principles"
       },
       {
         "n": 17,
-        "citation": "",
-        "url": ""
+        "citation": "National Institute of Standards and Technology (2023). Artificial Intelligence Risk Management Framework (AI RMF 1.0).",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
       },
       {
         "n": 18,
-        "citation": "",
-        "url": ""
+        "citation": "Republic Act No. 10173 (2012). Data Privacy Act of 2012, Philippines.",
+        "url": "https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html"
       },
       {
         "n": 19,
-        "citation": "",
-        "url": ""
+        "citation": "National Privacy Commission (2024). NPC Advisory No. 2024-04: Guidelines on the Application of the Data Privacy Act of 2012, its Implementing Rules and Regulations, and NPC Issuances to Artificial Intelligence Systems Processing Personal Data (19 December 2024), Philippines.",
+        "url": "https://privacy.gov.ph/pips-and-pics/advisories-circulars/"
       },
       {
         "n": 20,
-        "citation": "",
-        "url": ""
+        "citation": "ASEAN (2024). ASEAN Guide on AI Governance and Ethics (non-binding; covers traditional, not generative, AI).",
+        "url": "https://asean.org/book/asean-guide-on-ai-governance-and-ethics/"
       },
       {
         "n": 21,
-        "citation": "",
-        "url": ""
+        "citation": "Association for Computing Machinery (2018). ACM Code of Ethics and Professional Conduct.",
+        "url": "https://www.acm.org/code-of-ethics"
       },
       {
         "n": 22,
-        "citation": "",
-        "url": ""
+        "citation": "Strubell, E., Ganesh, A., & McCallum, A. (2019). Energy and policy considerations for deep learning in NLP. Proceedings of ACL 2019.",
+        "url": "https://aclanthology.org/P19-1355/"
       },
       {
         "n": 23,
-        "citation": "",
-        "url": ""
+        "citation": "Patterson, D., et al. (2021). Carbon emissions and large neural network training. arXiv:2104.10350.",
+        "url": "https://arxiv.org/abs/2104.10350"
       },
       {
         "n": 24,
-        "citation": "",
-        "url": ""
+        "citation": "National Institute of Standards and Technology (2024). The NIST Cybersecurity Framework (CSF) 2.0.",
+        "url": "https://www.nist.gov/cyberframework"
       },
       {
         "n": 25,
-        "citation": "",
-        "url": ""
+        "citation": "Pugoy, R. A. (2026). IS 201 Topic 1: Foundations of Computer Ethics. UP Open University",
+        "url": "https://reinald-dp.github.io/is201/topic1.html"
       },
       {
         "n": 26,
-        "citation": "",
-        "url": ""
+        "citation": "Pugoy, R. A. (2026). IS 201 Topic 2: Ethical Frameworks and Professional Responsibility",
+        "url": "https://reinald-dp.github.io/is201/topic2.html"
       },
       {
         "n": 27,
-        "citation": "",
-        "url": ""
+        "citation": "Pugoy, R. A. (2026). IS 201 Topic 3: Privacy, Data, and Digital Rights",
+        "url": "https://reinald-dp.github.io/is201/topic3.html"
       },
       {
         "n": 28,
-        "citation": "",
-        "url": ""
+        "citation": "Pugoy, R. A. (2026). IS 201 Topic 4: Cybersecurity and Cyberethics",
+        "url": "https://reinald-dp.github.io/is201/topic4.html"
       },
       {
         "n": 29,
-        "citation": "",
-        "url": ""
+        "citation": "Pugoy, R. A. (2026). IS 201 Topic 5: AI Ethics",
+        "url": "https://reinald-dp.github.io/is201/topic5.html"
       },
       {
         "n": 30,
-        "citation": "",
-        "url": ""
+        "citation": "Pugoy, R. A. (2026). IS 201 Topic 6: Software Development Ethics",
+        "url": "https://reinald-dp.github.io/is201/topic6.html"
       },
       {
         "n": 31,
-        "citation": "",
-        "url": ""
+        "citation": "Magna Carta for Disabled Persons (RA 7277)",
+        "url": "https://lawphil.net/statutes/repacts/ra1992/ra_7277_1992.html"
       },
       {
         "n": 32,
-        "citation": "",
-        "url": ""
+        "citation": "WCAG is the DICT prescribed technical standard for accessible web content (captions, text alternatives, keyboard use).",
+        "url": "https://ncda.gov.ph/memorandum-circular-no-2017-004-prescribing-the-philippine-web-accessibility-policy-and-adopting-for-this-purpose-iso-iec-405002012-information-technology-w3c-web-content-accessibility-gu/"
       },
       {
         "n": 33,
-        "citation": "",
-        "url": ""
+        "citation": "ACM (2018). Code of Ethics and Professional Conduct",
+        "url": "https://www.acm.org/code-of-ethics"
       },
       {
         "n": 34,
-        "citation": "",
-        "url": ""
+        "citation": "Adhikari, J., Mathrani, A., & Parsons, D. (2015). Bring your own device classroom : issues of digital divides in teaching and learning contexts. In Unitec Research Bank (Unitec Institute of Technology). https://www.researchgate.net/publication/290436404_Bring_your_own_device_classroom_Issues_of_digital_divides_in_teaching_and_learning_contexts",
+        "url": "https://www.researchgate.net/publication/290436404_Bring_your_own_device_classroom_Issues_of_digital_divides_in_teaching_and_learning_contexts"
       },
       {
         "n": 35,
-        "citation": "",
-        "url": ""
+        "citation": "Moloja, D., Ngqondi, T., & Mpekoa, N. (2024). BYODelving: Unmasking Security Risks in Higher Education Learning Management Systems - A South African Perspective. In IST-Africa Conference (IST-Africa) (pp. 1–8). https://doi.org/10.23919/ist-africa63983.2024.10569717",
+        "url": "https://www.researchgate.net/profile/Noluntu-Mpekoa/publication/381903661_BYODelving_Unmasking_Security_Risks_in_Higher_Education_Learning_Management_Systems_-_A_South_African_Perspective/links/67378deb4a70511f072018c7/BYODelving-Unmasking-Security-Risks-in-Higher-Education-Learning-Management-Systems-A-South-African-Perspective.pdf"
       },
       {
         "n": 36,
-        "citation": "",
-        "url": ""
+        "citation": "Fioravanti, R., Ozimek, D., Rodriguez, J., Zulkosky, K., Costea, D., Good, L., Davis, D. M. D., Crothers, J., & Dr, K. M. D. (2024). Bring your own device (BYOD) student experiences and policy considerations for nontraditional colleges. The International Journal of Adult Community and Professional Learning, 31(2), 21–41. https://doi.org/10.18848/2328-6318/cgp/v31i02/21-41",
+        "url": "https://www.proquest.com/openview/01b3385e19c282c63ab80b85c63e3ec9/1?pq-origsite=gscholar&cbl=5527632"
       },
       {
         "n": 37,
-        "citation": "",
-        "url": ""
+        "citation": "Arthur-Nyarko, E., & Kariuki, M. G. (n.d.). Learner access to resources for eLearning and preference for eLearning delivery mode in distance education programs in Ghana. https://eric.ed.gov/?id=EJ1228278",
+        "url": "https://eric.ed.gov/?id=EJ1228278"
       },
       {
         "n": 38,
         "citation": "",
-        "url": ""
+        "url": "https://e-saliksik.deped.gov.ph/wp-content/uploads/2023/05/IX_2021_Adlawan_Hybrid-Learning-Strategy-An-Educational-Panacea-in-The-Time-of-New-Normal.pdf"
       },
       {
         "n": 39,
-        "citation": "",
-        "url": ""
+        "citation": "View of exploring the impact of digital divide on the academic performance of STEM students in hybrid modality. (n.d.). https://library.apsce.net/index.php/ICCE/article/view/4981/4909",
+        "url": "https://library.apsce.net/index.php/ICCE/article/view/4981/4909"
       },
       {
         "n": 40,
-        "citation": "",
-        "url": ""
+        "citation": "Republic Act No. 9155, Governance of Basic Education Act of 2001",
+        "url": "https://www.lawphil.net/statutes/repacts/ra2001/ra_9155_2001.html"
       },
       {
         "n": 41,
         "citation": "",
-        "url": ""
+        "url": "https://ris.cdu.edu.au/ws/portalfiles/portal/60236355/ITSE_Offline_Collaborative_Learning_Approach_for_Remote_Northern_Territory_Students_Submitted.pdf"
       },
       {
         "n": 42,
-        "citation": "",
-        "url": ""
+        "citation": "View of Online Learning Management System (OLMS) in Indonesian Higher Education: Investigating benefits and obstacles. (n.d.). https://journal.inass.ac.id/index.php/pjeis/article/view/42/15",
+        "url": "https://journal.inass.ac.id/index.php/pjeis/article/view/42/15"
       },
       {
         "n": 43,
-        "citation": "",
-        "url": ""
+        "citation": "DO 8 s. 2015  DepEd Order No. 8, s. 2015, Policy Guidelines on Classroom Assessment for the K to 12 Basic Education Program",
+        "url": "https://www.deped.gov.ph/2015/04/01/do-8-s-2015-policy-guidelines-on-classroom-assessment-for-the-k-to-12-basic-education-program/"
       },
       {
         "n": 44,
-        "citation": "",
-        "url": ""
+        "citation": "View of DEVELOPMENT AND EVALUATION OF REMOTE OFFLINE LEARNING MANAGEMENT SYSTEM WITH NETWORK FILE SYSTEM USING INTRANET NETWORKS. (n.d.). https://journals.ubmg.ac.id/index.php/JGGS/en/article/view/2287/950",
+        "url": "https://journals.ubmg.ac.id/index.php/JGGS/en/article/view/2287/950"
       },
       {
         "n": 45,
-        "citation": "",
-        "url": ""
+        "citation": "What is the environmental impact of online teaching and learning?",
+        "url": "https://teaching.westernsydney.edu.au/engage/theory/what-is-the-environmental-impact-of-online-teaching-and-learning/index.html"
       },
       {
         "n": 46,
-        "citation": "",
-        "url": ""
+        "citation": "DO 32, s. 2015 – Adopting the Indigenous Peoples Education Curriculum Framework",
+        "url": "https://deped.gov.ph/2015/07/29/do-32-s-2015-adopting-the-indigenous-peoples-education-curriculum-framework/"
       },
       {
         "n": 47,
-        "citation": "",
-        "url": ""
+        "citation": "Republic Act No. 10533 (Enhanced Basic Education Act of 2013)",
+        "url": "https://www.lawphil.net/statutes/repacts/ra2013/ra_10533_2013.html"
       },
       {
         "n": 48,
-        "citation": "",
-        "url": ""
+        "citation": "DO 76, s. 2011 – National Adoption and Implementation of the Learning Resources Management and Development System (LRMDS)",
+        "url": "https://www.deped.gov.ph/2011/10/04/do-76-s-2011-national-adoption-and-implementation-of-the-learning-resources-management-and-development-system-lrmds/"
       },
       {
         "n": 49,
-        "citation": "",
-        "url": ""
+        "citation": "Guidelines on Lesson Planning and Learning Design",
+        "url": "https://www.deped.gov.ph/wp-content/uploads/DO_s2026_016r.pdf"
       },
       {
         "n": 50,
-        "citation": "",
-        "url": ""
+        "citation": "Makie, G. C., Datario, M. R. V., & Vidal, J. N. C. (2025). The influence of online learning on the academic and social behaviors of college students. Journal of Interdisciplinary Perspectives, 3(5), 274–281. https://doi.org/10.69569/jip.2025.163",
+        "url": "https://jippublication.com/index.php/jip/article/view/272/212"
       },
       {
         "n": 51,
         "citation": "",
-        "url": ""
+        "url": "https://www.lawphil.net/statutes/repacts/ra2013/ra_10533_2013.html"
       },
       {
         "n": 52,
-        "citation": "",
-        "url": ""
+        "citation": "Assessment of open educational resources (OER) developed in interactive learning environments",
+        "url": "https://link.springer.com/article/10.1007/S10639-019-10081-7"
       },
       {
         "n": 53,
-        "citation": "",
-        "url": ""
+        "citation": "Inclusive Education Act of 2022",
+        "url": "https://lawphil.net/statutes/repacts/ra2022/ra_11650_2022.html"
       },
       {
         "n": 54,
         "citation": "",
-        "url": ""
+        "url": "https://www.washingtontech.edu/the-science-of-learning-exploring-the-4-most-common-learning-styles/"
       },
       {
         "n": 55,
-        "citation": "",
-        "url": ""
+        "citation": "Language Policy Shift in Action: Pedagogical Adaptations of Kindergarten Teachers",
+        "url": "https://www.researchgate.net/publication/418155581_Language_Policy_Shift_in_Action_Pedagogical_Adaptations_of_Kindergarten_Teachers#:~:text=language%20used%20in%20instruction.%203.70.%20Always.%20*,learners'%20first%20language%20when.%20necessary.%203.64.%20Always."
       },
       {
         "n": 56,
-        "citation": "",
-        "url": ""
+        "citation": "REPUBLIC ACT NO. 12027",
+        "url": "https://lawphil.net/statutes/repacts/ra2024/ra_12027_2024.html"
       },
       {
         "n": 57,
-        "citation": "",
-        "url": ""
+        "citation": "Mother tongue-based education in a diverse society and the acquisition of foundational skills: Evidence from the Philippines",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0927537124001374?__cf_chl_tk=Cj5p20VbGtzQnJLgpgMPIZ7w-W8Rh--okn9HNiSxYtdEnR0NPb2WWzcVwDOABBtarcqw-OJEBxsHqcLhuVc8EDnUbTU-16-vULu-HsiScFTKieFYFf0hyxmEFFAbyoN1l57WjdloCxpw2AfXOh8rmHyz"
       },
       {
         "n": 58,
-        "citation": "",
-        "url": ""
+        "citation": "Tabbu, M. T. (2025). Assessment of an online guidance delivery system at the University of Makati: Basis for its enhancements. Universitas: The Official Research Journal of the University of Makati, 13(1).",
+        "url": "https://journals.umak.edu.ph/universitas/article/view/280/213"
       },
       {
         "n": 59,
-        "citation": "",
-        "url": ""
+        "citation": "Impact of Digital Learning Tools on Student’s Engagement and Achievement in Middle School Science Classes",
+        "url": "https://ijtes.net/index.php/ijtes/article/view/1773"
       },
       {
         "n": 60,
-        "citation": "",
-        "url": ""
+        "citation": "Graff, M. (2006). The importance of online community in student academic performance. The Electronic Journal of e-Learning, 4(2), 127–132. https://files.eric.ed.gov/fulltext/EJ1099320.pdf",
+        "url": "https://files.eric.ed.gov/fulltext/EJ1099320.pdf"
       },
       {
         "n": 61,
-        "citation": "",
-        "url": ""
+        "citation": "Sora Schools. (n.d.). How digital learning changes student engagement. https://soraschools.com/blog/revolutionizing-how-students-engage-with-the-curriculum-through-digital-learning",
+        "url": "https://soraschools.com/blog/revolutionizing-how-students-engage-with-the-curriculum-through-digital-learning"
       },
       {
         "n": 62,
-        "citation": "",
-        "url": ""
+        "citation": "Towner, E., Tomova, L., Ladensack, D., Chu, K., & Callaghan, B. (2022). Virtual social interaction and loneliness among emerging adults amid the COVID-19 pandemic. Current Research in Ecological and Social Psychology, 3, Article 100058. https://doi.org/10.1016/j.cresp.2022.100058",
+        "url": "https://www.sciencedirect.com/science/article/pii/S2666622722000259"
       },
       {
         "n": 63,
-        "citation": "",
-        "url": ""
+        "citation": "Koç, S., & Koç, A. (2021). The effect failing to perform extracurricular activities has had on school culture and values education during the COVID-19 pandemic. Frontiers in Psychology, 12, Article 778678. https://doi.org/10.3389/fpsyg.2021.778678",
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2021.778678/full"
       },
       {
         "n": 64,
-        "citation": "",
-        "url": ""
+        "citation": "Rosal, A. S., Casagan, C. S. G., Bernasor, D. B., Tuloy, S. D., Dalisay, K. S., Bustamante, M. C., Villamil, M. V. D., & Pondang, K. A. (2025). The impact of financial support on student expenses among senior high school students. International Journal of Research and Innovation in Applied Science, 10(2), 131–153. https://doi.org/10.51584/IJRIAS.2025.10020011",
+        "url": "http://rsisinternational.org/journals/ijrias/articles/the-impact-of-financial-support-on-student-expenses-among-senior-high-school-students/"
       },
       {
         "n": 65,
-        "citation": "",
-        "url": ""
+        "citation": "Dinglasan, J., Canosa, F., & Orpilla, N. (2024). Implementation of Joint Delivery Voucher Program through blended reinforcement activity for competency enhancement (Project BRACE). Journal of Economics and Management Scienties, 6(2), 39–44. https://doi.org/10.37034/jems.v6i2.43",
+        "url": "https://pdfs.semanticscholar.org/a3a7/02fec060695e36404cf02d5eb58bd6c0c9dd.pdf"
       }
     ],
     "video_id": "",
     "video_note": "Add the 11-character YouTube video ID to settings.video_id in data.js to embed the group video here.",
-    "points_scale": 0.2
+    "points_scale": 0.2,
+    "additional_references": [
+      "https://www.qualitymatters.org/sites/default/files/PDFs/StandardsfromtheQMHigherEducationRubric.pdf",
+      "https://www.qualitymatters.org/sites/default/files/PDFs/StandardsfromtheK-12RubricFifthEdition.pdf",
+      "https://ncda.gov.ph/disability-laws/republic-acts/republic-act-7277/",
+      "https://lrmds.deped.gov.ph/guidelines",
+      "https://lrmds.deped.gov.ph/docs/LRMDSGuidelines.pdf",
+      "https://lrmds.deped.gov.ph/docs/LRMDSFramework.pdf"
+    ]
   },
   "indicators": [
     {

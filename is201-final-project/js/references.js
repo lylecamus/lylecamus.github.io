@@ -6,9 +6,11 @@
     const references = '<section id="references" class="mb-8"><h2 class="h1 mb-1">References</h2>' +
         '<p class="small muted mb-6">Numbered sources cited in the score rationale, such as [36] or [R25]. See "How it works" for the rationale behind each score.</p>' +
         '<ol class="refs">' + D.settings.references.map((r) =>
-            '<li id="ref-' + r.n + '" value="' + r.n + '" style="padding-left:.25rem">' + (r.citation ? esc(r.citation) : '') +
+            '<li id="ref-' + r.n + '"><span class="ref-num">[' + r.n + ']</span> ' + (r.citation ? esc(r.citation) : '') +
             (r.url ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.url) + '</a>' : '') + '</li>').join('') +
-        '</ol></section>';
+        '</ol>' + ((D.settings.additional_references || []).length ?
+            '<h3 class="h3 mt-4 mb-2">Additional sources (listed without a number in the References sheet)</h3><ul class="bullets">' +
+            D.settings.additional_references.map((u) => '<li><a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(u) + '</a></li>').join('') + '</ul>' : '') + '</section>';
     const aiUse = '<section id="ai-use" class="mb-8"><h2 class="h1 mb-2">Declaration of AI Use</h2>' +
         '<p class="mb-4" style="color:var(--gray-700)">' + esc(ai.intro) + '</p>' +
         '<h3 class="h3 mb-3">How AI was used</h3><ul class="plain-list" style="gap:.75rem">' +
