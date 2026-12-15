@@ -2,7 +2,20 @@
 (function () {
     'use strict';
     const { D, esc, formatEffect } = window.Sim;
-    const sheet = window.SCORE_SHEET;
+    const keys = D.indicators.map((i) => i.key);
+    const sheet = {
+        groups: D.groups.map((g) => ({
+            title: g.title,
+            variables: D.variables.filter((v) => v.group === g.id).map((v) => ({
+                name: v.name,
+                options: v.options.map((o, n) => ({
+                    id: String.fromCharCode(65 + n),
+                    label: o.label,
+                    scores: keys.map((k) => (o.effects && o.effects[k]) || 0),
+                })),
+            })),
+        })),
+    };
     const cls = (v) => (v > 0 ? 'pos-text' : v < 0 ? 'neg-text' : 'zero-text');
     const sum = (a) => a.reduce((n, x) => n + x, 0);
     const best = [];

@@ -26,7 +26,7 @@
     const steps = [
         ['You choose', 'Pick one option for each of ' + D.variables.length + ' decisions (' + optionCount + ' options in total).', '#2563eb'],
         ['Start at the base', 'Every indicator begins at ' + s.base_score + '.', '#4f46e5'],
-        ['Add option points', 'Each chosen option adds or subtracts points on the indicators it touches. The net points are scaled by ' + s.points_scale + '.', '#7c3aed'],
+        ['Add option points', 'Each chosen option adds or subtracts points on the indicators it touches. The net points are added to the base score.', '#7c3aed'],
         ['Add interactions', 'If two chosen options pair up (' + D.interactions.length + ' known pairs), an extra effect is added.', '#c026d3'],
         ['Cap the result', 'Scores are kept between ' + s.min_score + ' and ' + s.max_score + '.', '#e11d48'],
         ['Read the scores', D.indicators.length + ' indicators across ' + areas.length + ' areas show the trade-offs.', '#059669'],
@@ -43,9 +43,8 @@
         const ea = (a.effects || {})[key] || 0;
         const eb = (b.effects || {})[key] || 0;
         const ei = inter.effects[key];
-        const scale = s.points_scale || 1;
         const net = ea + eb + ei;
-        const raw = s.base_score + Math.round(net * scale);
+        const raw = s.base_score + net;
         const final = Math.min(s.max_score, Math.max(s.min_score, raw));
         const row = (cls, label, val, vcls) => '<div class="ex-row ' + cls + '"><dt>' + label + '</dt><dd class="tabular ' + (vcls || '') + '">' + val + '</dd></div>';
         return '<div class="panel"><h3 class="h3 small">Worked example: ' + esc(window.Sim.indicatorName(key)) + '</h3>' +
@@ -54,7 +53,7 @@
             row('', esc(a.label), formatEffect(ea), valueClass(ea)) +
             row('', esc(b.label), formatEffect(eb), valueClass(eb)) +
             row('purple', 'Interaction bonus or penalty', formatEffect(ei), valueClass(ei)) +
-            row('', 'Net points × scale ' + scale, formatEffect(net) + ' × ' + scale + ' = ' + formatEffect(Math.round(net * scale)), valueClass(net)) +
+            row('', 'Net points', formatEffect(net), valueClass(net)) +
             row('blue', 'Raw total', raw) +
             row('green', 'Final score (capped ' + s.min_score + '–' + s.max_score + ')', final) + '</dl></div>';
     }
@@ -129,8 +128,8 @@
         '<section><h2 class="h2 mb-2">Calculation method</h2><ol class="bullets">' +
         '<li>Every indicator starts at <strong>' + s.base_score + '</strong>.</li>' +
         '<li>The point adjustments of each selected option are added for each indicator (table below).</li>' +
-        '<li>The net points are multiplied by the scale <strong>' + s.points_scale + '</strong> and added to the base score.</li>' +
-        '<li>For each interaction whose two options are both selected, its extra points are added before scaling.</li>' +
+        '<li>The net points are added to the base score.</li>' +
+        '<li>For each interaction whose two options are both selected, its extra points are added before the cap.</li>' +
         '<li>The result is capped between <strong>' + s.min_score + '</strong> and <strong>' + s.max_score + '</strong>.</li></ol>' +
         '<p class="small muted mt-2">Several decisions affect the same indicator, and no option is best on every indicator.</p></section>' +
         '<section><h2 class="h2 mb-3">Indicators</h2><div class="grid md-2">' + D.indicators.map((i) =>

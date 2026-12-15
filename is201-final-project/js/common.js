@@ -62,7 +62,6 @@
     function calculate(selection) {
         const { base_score, min_score, max_score } = D.settings;
         const selected = new Set(Object.values(selection));
-        const scale = D.settings.points_scale || 1;
         const points = {};
         const raw = {};
         const breakdown = {};
@@ -89,10 +88,10 @@
 
         const scores = {};
         Object.keys(points).forEach((k) => {
-            raw[k] = base_score + Math.round(points[k] * scale);
+            raw[k] = base_score + points[k];
             scores[k] = Math.min(max_score, Math.max(min_score, raw[k]));
         });
-        return { scores, raw, points, scale, breakdown, activeInteractions };
+        return { scores, raw, points, breakdown, activeInteractions };
     }
 
     function scoreBand(score) {

@@ -40,7 +40,6 @@ window.SIM_DATA = {
       "Many isolated schools cannot rely on continuous internet, and instruction uses Filipino, English and mother tongues.",
       "Every indicator starts at the base score and effects are added as integer points, then capped between the minimum and maximum.",
       "Each option carries score adjustments (in points, from -20 to +20) on six indicators. Scores and rationale come from the group's consequences scoring sheet. A blank cell means no adjustment. Only options listed in the sheet are offered.",
-      "The total points for an indicator are multiplied by a fixed scale (0.2) before they are added to the base score, so that the best or worst combination of options stays close to the 0 to 100 range.",
       "Effect sizes are ordinal judgements informed by the cited literature, not empirical estimates.",
       "Decision variables are independent choices that can be combined freely.",
       "Only the interactions listed in the model are considered; other interactions may exist."
@@ -382,7 +381,6 @@ window.SIM_DATA = {
     ],
     "video_id": "",
     "video_note": "Add the 11-character YouTube video ID to settings.video_id in data.js to embed the group video here.",
-    "points_scale": 0.2,
     "additional_references": [
       "https://www.qualitymatters.org/sites/default/files/PDFs/StandardsfromtheQMHigherEducationRubric.pdf",
       "https://www.qualitymatters.org/sites/default/files/PDFs/StandardsfromtheK-12RubricFifthEdition.pdf",
