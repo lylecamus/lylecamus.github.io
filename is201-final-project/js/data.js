@@ -39,7 +39,7 @@ window.SIM_DATA = {
       "The scenario is set in the Philippines. Laws and programs are cited as the group understands them and must be checked against their current text before submission.",
       "Many isolated schools cannot rely on continuous internet, and instruction uses Filipino, English and mother tongues.",
       "Every indicator starts at the base score and effects are added as integer points, then capped between the minimum and maximum.",
-      "Each option carries score adjustments (in points, from -20 to +20) on six indicators. Scores and rationale come from the group's consequences scoring sheet. A blank cell means no adjustment, and an option the sheet does not yet score has no adjustment.",
+      "Each option carries score adjustments (in points, from -20 to +20) on six indicators. Scores and rationale come from the group's consequences scoring sheet. A blank cell means no adjustment. Only options listed in the sheet are offered.",
       "The total points for an indicator are multiplied by a fixed scale (0.2) before they are added to the base score, so that the best or worst combination of options stays close to the 0 to 100 range.",
       "Effect sizes are ordinal judgements informed by the cited literature, not empirical estimates.",
       "Decision variables are independent choices that can be combined freely.",
@@ -550,19 +550,6 @@ window.SIM_DATA = {
           "loses": "DepEd budget; the environment (device e-waste)",
           "is_default": false,
           "id": "devices.provided"
-        },
-        {
-          "key": "lent",
-          "label": "DepEd lends devices for use",
-          "description": "Devices are loaned and returned after use.",
-          "effects": {},
-          "evidence": [],
-          "tradeoff": "Reuses devices, but families may be held liable for loss or damage.",
-          "gains": "Learners who would otherwise have no device; DepEd (devices are reused)",
-          "loses": "Families who may be held liable for loss or damage",
-          "unscored": true,
-          "is_default": false,
-          "id": "devices.lent"
         }
       ],
       "id": "devices"
@@ -604,19 +591,6 @@ window.SIM_DATA = {
           "loses": "Learners in island and mountain schools with weak signal",
           "is_default": true,
           "id": "connectivity.online"
-        },
-        {
-          "key": "hybrid",
-          "label": "Hybrid with printed or offline modules",
-          "description": "Online lessons are paired with printed or offline modules.",
-          "effects": {},
-          "evidence": [],
-          "tradeoff": "Reaches most learners, but live interaction is limited and printing adds work.",
-          "gains": "Learners without reliable signal; parents who can supervise printed work",
-          "loses": "Teachers and schools (printing and distribution work)",
-          "unscored": true,
-          "is_default": false,
-          "id": "connectivity.hybrid"
         },
         {
           "key": "cached",
@@ -881,19 +855,6 @@ window.SIM_DATA = {
           "loses": "DepEd budget; learner privacy (more vendors hold data)",
           "is_default": false,
           "id": "tools.extended"
-        },
-        {
-          "key": "none",
-          "label": "No tools provided",
-          "description": "Learners buy or find their own tools.",
-          "effects": {},
-          "evidence": [],
-          "tradeoff": "No licence cost, but learner outcomes follow family income.",
-          "gains": "DepEd budget",
-          "loses": "Low-income learners who must buy or go without tools",
-          "unscored": true,
-          "is_default": false,
-          "id": "tools.none"
         }
       ],
       "id": "tools"
@@ -1309,19 +1270,6 @@ window.SIM_DATA = {
           "loses": "Learners who need immediate answers",
           "is_default": false,
           "id": "interaction.async"
-        },
-        {
-          "key": "none",
-          "label": "No scheduled interaction",
-          "description": "Learners work from posted materials with no set contact hours.",
-          "effects": {},
-          "evidence": [],
-          "tradeoff": "Lowest teacher workload, but learners are isolated and misconceptions go unaddressed.",
-          "gains": "Teachers (lowest workload); DepEd",
-          "loses": "Learners who need explanations; learners' motivation",
-          "unscored": true,
-          "is_default": false,
-          "id": "interaction.none"
         }
       ],
       "id": "interaction"
@@ -2097,19 +2045,6 @@ window.SIM_DATA = {
           "loses": "Learners far from hubs; hub staff (safety and supervision duties)",
           "is_default": false,
           "id": "emergency.hubs"
-        },
-        {
-          "key": "kit",
-          "label": "Hubs plus an on-demand emergency kit",
-          "description": "Rapid device replacement or repair, data or offline content packs, and approved deadline extensions.",
-          "effects": {},
-          "evidence": [],
-          "tradeoff": "Most reliable cover, but the highest cost and logistics, plus more devices.",
-          "gains": "Learners who need fast replacement or extensions",
-          "loses": "DepEd budget; the environment (replacement devices)",
-          "unscored": true,
-          "is_default": false,
-          "id": "emergency.kit"
         }
       ],
       "id": "emergency"
@@ -2350,13 +2285,31 @@ window.SIM_DATA = {
           "label": "General reminders only",
           "description": "Incidents are handled case by case with no written online code.",
           "effects": {
-            "fairness": -5
+            "fairness": -5,
+            "accountability": -10,
+            "security": -15,
+            "efficiency": -10
           },
           "evidence": [
             {
               "indicator": "fairness",
               "points": -5,
               "text": "Learners may experience inconsistent online behavior because expectations and responses to misconduct are not formally documented."
+            },
+            {
+              "indicator": "accountability",
+              "points": -10,
+              "text": "Score taken from the group's consequences scoring sheet. The written rationale and source are still to be added."
+            },
+            {
+              "indicator": "security",
+              "points": -15,
+              "text": "Score taken from the group's consequences scoring sheet. The written rationale and source are still to be added."
+            },
+            {
+              "indicator": "efficiency",
+              "points": -10,
+              "text": "Score taken from the group's consequences scoring sheet. The written rationale and source are still to be added."
             }
           ],
           "tradeoff": "No set-up cost, but victims are unprotected and sanctions are inconsistent.",
@@ -2366,29 +2319,80 @@ window.SIM_DATA = {
           "id": "conduct.reminders"
         },
         {
-          "key": "code",
-          "label": "Written code with confidential reporting and restorative responses",
-          "description": "Covers anti-bullying and netiquette or computer ethics. Learners and parents acknowledge it at enrolment, and trained staff respond.",
-          "effects": {},
-          "evidence": [],
-          "tradeoff": "Protects learners and gives due process, but needs trained staff and orientation.",
-          "gains": "Learners and parents (clear rules and a safe way to report)",
-          "loses": "Staff (training and case handling)",
-          "unscored": true,
-          "is_default": false,
-          "id": "conduct.code"
-        },
-        {
           "key": "monitoring",
           "label": "Written code plus active monitoring and strict sanctions",
           "description": "Automated moderation of chats, forums and submissions with predefined penalties.",
-          "effects": {},
-          "evidence": [],
+          "effects": {
+            "sustainability": -10,
+            "privacy": -15,
+            "security": 20
+          },
+          "evidence": [
+            {
+              "indicator": "sustainability",
+              "points": -10,
+              "text": "Score taken from the group's consequences scoring sheet. The written rationale and source are still to be added."
+            },
+            {
+              "indicator": "privacy",
+              "points": -15,
+              "text": "Score taken from the group's consequences scoring sheet. The written rationale and source are still to be added."
+            },
+            {
+              "indicator": "security",
+              "points": 20,
+              "text": "Score taken from the group's consequences scoring sheet. The written rationale and source are still to be added."
+            }
+          ],
           "tradeoff": "Quick detection, but monitors minors' messages and risks disproportionate penalties.",
           "gains": "School staff who want fast detection",
           "loses": "Learners' privacy; learners facing strict penalties",
           "is_default": false,
           "id": "conduct.monitoring"
+        },
+        {
+          "key": "none",
+          "label": "None",
+          "description": "No conduct policy of any kind, written or informal.",
+          "effects": {
+            "fairness": -15,
+            "accountability": -15,
+            "privacy": 10,
+            "security": -20,
+            "efficiency": -15
+          },
+          "evidence": [
+            {
+              "indicator": "fairness",
+              "points": -15,
+              "text": "Score taken from the group's consequences scoring sheet. The written rationale and source are still to be added."
+            },
+            {
+              "indicator": "accountability",
+              "points": -15,
+              "text": "Score taken from the group's consequences scoring sheet. The written rationale and source are still to be added."
+            },
+            {
+              "indicator": "privacy",
+              "points": 10,
+              "text": "Score taken from the group's consequences scoring sheet. The written rationale and source are still to be added."
+            },
+            {
+              "indicator": "security",
+              "points": -20,
+              "text": "Score taken from the group's consequences scoring sheet. The written rationale and source are still to be added."
+            },
+            {
+              "indicator": "efficiency",
+              "points": -15,
+              "text": "Score taken from the group's consequences scoring sheet. The written rationale and source are still to be added."
+            }
+          ],
+          "tradeoff": "No cost or effort, but learners have no protection or recourse and behavior is unmanaged.",
+          "gains": "Schools and DepEd (no set-up work)",
+          "loses": "Learners who are bullied or treated unfairly, with nowhere to report",
+          "is_default": false,
+          "id": "conduct.none"
         }
       ],
       "id": "conduct"
@@ -2941,19 +2945,6 @@ window.SIM_DATA = {
       "option_b_id": "devices.byod",
       "option_a_label": "Connectivity model: Online only",
       "option_b_label": "Gadgets and devices: Learners use their own devices"
-    },
-    {
-      "name": "Lent devices without emergency support",
-      "effects": {
-        "fairness": -5
-      },
-      "justification": "When a loaned device breaks or goes missing and no hub or replacement exists, poor families carry the loss and liability.",
-      "assumption": "Loan terms hold families responsible for damage.",
-      "limitation": "Loan terms and enforcement vary by school.",
-      "option_a_id": "devices.lent",
-      "option_b_id": "emergency.none",
-      "option_a_label": "Gadgets and devices: DepEd lends devices for use",
-      "option_b_label": "Emergency access and community support: No formal arrangement"
     },
     {
       "name": "Devices without training or support",
