@@ -13,8 +13,8 @@
     document.getElementById('app').innerHTML =
         '<div class="container page">' +
         '<div class="sim-head"><div><h1 class="h1" style="color:var(--gray-900)">Ethics Simulator</h1>' +
-        '<p class="small muted">Change the decisions. Every indicator updates immediately from the model\'s rules.</p></div>' +
-        '<button type="button" id="reset" class="btn btn-small">' + resetIcon + ' Reset to defaults</button></div>' +
+        '<p class="small muted">Every indicator starts at ' + s.base_score + '. Choose an option in each decision and its points are added immediately.</p></div>' +
+        '<button type="button" id="reset" class="btn btn-small">' + resetIcon + ' Clear all choices</button></div>' +
         '<div class="sim-layout"><div class="decisions" id="decisions"></div>' +
         '<aside><div class="sticky"><div class="card"><h2 class="h3 mb-1">Consequence dashboard</h2>' +
         '<p class="xs mb-3" style="color:var(--gray-500)">Scores range from ' + s.min_score + ' to ' + s.max_score +
@@ -83,7 +83,7 @@
                 '<span class="area-tag">' + esc(AREA_LABELS[i.area] || i.area) + '</span></button>' + detail + '</li>';
         }).join('');
 
-        const low = D.indicators.filter((i) => S.scoreBand(result.scores[i.key]) === 'low');
+        const low = !Object.keys(selection).length ? [] : D.indicators.filter((i) => S.scoreBand(result.scores[i.key]) === 'low');
         document.getElementById('warning').innerHTML = low.length
             ? '<div class="warning"><strong>Warning:</strong> ' + low.map((i) => esc(i.name)).join(', ') + ' ' + (low.length > 1 ? 'are' : 'is') + ' in the low range. See the interactions and trade-offs below.</div>'
             : '';

@@ -50,12 +50,7 @@
             '<li><strong>' + esc(indicatorName(e.indicator)) + ' <span class="' + (e.points > 0 ? 'pos-text' : e.points < 0 ? 'neg-text' : '') + '">' + (e.points ? formatEffect(e.points) : '0') + '</span>:</strong> ' + linkRefs(e.text) + '</li>').join('') + '</ul>';
     }
     function defaultSelection() {
-        const sel = {};
-        D.variables.forEach((v) => {
-            const preset = v.options.find((o) => o.is_default) || v.options[0];
-            if (preset) sel[v.id] = preset.id;
-        });
-        return sel;
+        return {};
     }
 
     /** score = clamp(base + option effects + effects of interactions whose two options are both selected) */
