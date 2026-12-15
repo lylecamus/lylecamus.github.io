@@ -4,7 +4,7 @@
     const { D, esc } = window.Sim;
     const ai = D.ai;
     const references = '<section id="references" class="mb-8"><h2 class="h1 mb-1">References</h2>' +
-        '<p class="small muted mb-6">Numbered sources cited in the score rationale, such as [36] or [R25]. See "How it works" for the rationale behind each score.</p>' +
+        '<p class="small muted mb-6">Numbered sources cited in the score rationale, such as [36] or [25]. See "How it works" for the rationale behind each score.</p>' +
         '<ol class="refs">' + D.settings.references.map((r) =>
             '<li id="ref-' + r.n + '"><span class="ref-num">[' + r.n + ']</span> ' + (r.citation ? esc(r.citation) : '') +
             (r.url ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.url) + '</a>' : '') + '</li>').join('') +

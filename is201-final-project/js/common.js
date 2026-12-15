@@ -35,12 +35,12 @@
             .join('');
     }
 
-    /** Escape text and turn reference markers such as [36], [R25] or [R3, R5] into links to the numbered reference list. */
+    /** Escape text and turn reference markers such as [36] or [R3, R5] into links to the numbered reference list. */
     function linkRefs(text) {
         return esc(text).replace(/\[(R?\d+(?:,\s*R?\d+)*)\]/g, (m, inner) =>
             '[' + inner.split(/,\s*/).map((t) => {
                 const n = t.replace(/^R/, '');
-                return '<a class="ref-link" href="references.html#ref-' + n + '">' + t + '</a>';
+                return '<a class="ref-link" href="references.html#ref-' + n + '">' + n + '</a>';
             }).join(', ') + ']');
     }
     function evidenceList(option) {
