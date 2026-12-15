@@ -1,7 +1,7 @@
 /* Scenario 7 content: Digital Learning for Public Schools. Generated from database/data/simulator/scenario-07-digital-learning-public-schools.json */
 window.SIM_DATA = {
   "settings": {
-    "base_score": 0,
+    "base_score": 50,
     "min_score": 0,
     "max_score": 100,
     "team_name": "Ethics Across Borders",
