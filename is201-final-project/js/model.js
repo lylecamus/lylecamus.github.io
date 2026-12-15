@@ -26,9 +26,9 @@
     const steps = [
         ['You choose', 'Pick one option for each of ' + D.variables.length + ' decisions (' + optionCount + ' options in total).', '#2563eb'],
         ['Start at the base', 'Every indicator begins at ' + s.base_score + '.', '#4f46e5'],
-        ['Add option points', 'Each chosen option adds or subtracts points on the indicators it touches. The net points are added to the base score.', '#7c3aed'],
+        ['Add option points', 'Each chosen option adds or subtracts points on the indicators it touches. The points are summed per indicator.', '#7c3aed'],
         ['Add interactions', 'If two chosen options pair up (' + D.interactions.length + ' known pairs), an extra effect is added.', '#c026d3'],
-        ['Cap the result', 'Scores are kept between ' + s.min_score + ' and ' + s.max_score + '.', '#e11d48'],
+        ['Normalize', 'The net points are scaled to each indicator\'s own best and worst possible total, so ' + s.base_score + ' means no net effect, ' + s.max_score + ' is the best possible and ' + s.min_score + ' the worst.', '#e11d48'],
         ['Read the scores', D.indicators.length + ' indicators across ' + areas.length + ' areas show the trade-offs.', '#059669'],
     ];
 
@@ -44,8 +44,9 @@
         const eb = (b.effects || {})[key] || 0;
         const ei = inter.effects[key];
         const net = ea + eb + ei;
-        const raw = s.base_score + net;
-        const final = Math.min(s.max_score, Math.max(s.min_score, raw));
+        const bd = window.Sim.calculate({}).bounds[key];
+        const raw = net > 0 ? s.base_score + (s.max_score - s.base_score) * net / bd.best : net < 0 ? s.base_score - (s.base_score - s.min_score) * net / bd.worst : s.base_score;
+        const final = Math.min(s.max_score, Math.max(s.min_score, Math.round(raw)));
         const row = (cls, label, val, vcls) => '<div class="ex-row ' + cls + '"><dt>' + label + '</dt><dd class="tabular ' + (vcls || '') + '">' + val + '</dd></div>';
         return '<div class="panel"><h3 class="h3 small">Worked example: ' + esc(window.Sim.indicatorName(key)) + '</h3>' +
             '<p class="xs mb-3" style="color:var(--gray-500)">Choosing “' + esc(a.label) + '” together with “' + esc(b.label) + '”.</p><dl>' +
@@ -54,8 +55,9 @@
             row('', esc(b.label), formatEffect(eb), valueClass(eb)) +
             row('purple', 'Interaction bonus or penalty', formatEffect(ei), valueClass(ei)) +
             row('', 'Net points', formatEffect(net), valueClass(net)) +
-            row('blue', 'Raw total', raw) +
-            row('green', 'Final score (capped ' + s.min_score + '–' + s.max_score + ')', final) + '</dl></div>';
+            row('', 'Possible range of net points', formatEffect(bd.worst) + ' to ' + formatEffect(bd.best)) +
+            row('blue', 'Normalized (before rounding)', raw.toFixed(1)) +
+            row('green', 'Final score (' + s.min_score + '–' + s.max_score + ')', final) + '</dl></div>';
     }
 
     const chev = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>';
@@ -128,9 +130,8 @@
         '<section><h2 class="h2 mb-2">Calculation method</h2><ol class="bullets">' +
         '<li>Every indicator starts at <strong>' + s.base_score + '</strong>.</li>' +
         '<li>The point adjustments of each selected option are added for each indicator (table below).</li>' +
-        '<li>The net points are added to the base score.</li>' +
-        '<li>For each interaction whose two options are both selected, its extra points are added before the cap.</li>' +
-        '<li>The result is capped between <strong>' + s.min_score + '</strong> and <strong>' + s.max_score + '</strong>.</li></ol>' +
+        '<li>For each interaction whose two options are both selected, its extra points are added.</li>' +
+        '<li>The net points are normalized to the indicator\'s range: a net of 0 gives <strong>' + s.base_score + '</strong>, the best possible total (taking the highest option on every decision) gives <strong>' + s.max_score + '</strong>, and the worst possible total gives <strong>' + s.min_score + '</strong>. Positive and negative nets are scaled separately. The result is rounded and kept between ' + s.min_score + ' and ' + s.max_score + '.</li></ol>' +
         '<p class="small muted mt-2">Several decisions affect the same indicator, and no option is best on every indicator.</p></section>' +
         '<section><h2 class="h2 mb-3">Indicators</h2><div class="grid md-2">' + D.indicators.map((i) =>
             '<div class="card flat small"><p style="font-weight:600">' + esc(i.name) + '</p><p class="xs text-blue mb-1">' + esc(AREA_LABELS[i.area] || i.area) + '</p>' +

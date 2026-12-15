@@ -75,7 +75,7 @@
                     '<p style="font-weight:500;padding-top:.25rem">Start ' + s.base_score + '</p>' + rows +
                     (result.breakdown[i.key].length ? '<p class="row"><span style="color:var(--gray-700)">Net ' + formatEffect(result.points[i.key]) + ' points</span>' +
                         '<span class="tabular" style="font-weight:500">' + formatEffect(result.points[i.key]) + '</span></p>' : '<p style="color:var(--gray-500)">No decision changes this indicator.</p>') +
-                    '<p class="row total"><span>Total' + (result.raw[i.key] !== score ? ' (' + result.raw[i.key] + ', capped)' : '') + '</span><span class="tabular">' + score + '</span></p></div>';
+                    '<p class="row total"><span>Score (net ' + formatEffect(result.points[i.key]) + ' of ' + formatEffect(result.bounds[i.key].worst) + ' to ' + formatEffect(result.bounds[i.key].best) + ' possible)</span><span class="tabular">' + score + '</span></p></div>';
             }
             return '<li><button type="button" class="dash-item" data-key="' + esc(i.key) + '" aria-expanded="' + open + '">' +
                 '<span class="dash-row"><span style="font-weight:500">' + esc(i.name) + '</span><span class="tabular" style="font-weight:600">' + score + '</span></span>' +

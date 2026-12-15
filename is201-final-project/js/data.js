@@ -38,7 +38,7 @@ window.SIM_DATA = {
     "assumptions": [
       "The scenario is set in the Philippines. Laws and programs are cited as the group understands them and must be checked against their current text before submission.",
       "Many isolated schools cannot rely on continuous internet, and instruction uses Filipino, English and mother tongues.",
-      "Every indicator starts at the base score and effects are added as integer points, then capped between the minimum and maximum.",
+      "Effects are added as integer points per indicator, then normalized so that a net of 0 gives the base score, the best possible total gives the maximum and the worst possible total gives the minimum.",
       "Each option carries score adjustments (in points, from -20 to +20) on six indicators. Scores and rationale come from the group's consequences scoring sheet. A blank cell means no adjustment. Only options listed in the sheet are offered.",
       "Effect sizes are ordinal judgements informed by the cited literature, not empirical estimates.",
       "Decision variables are independent choices that can be combined freely.",

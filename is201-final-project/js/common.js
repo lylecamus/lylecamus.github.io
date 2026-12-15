@@ -55,7 +55,7 @@
         return sel;
     }
 
-    /** score = clamp(base + option effects + effects of interactions whose two options are both selected) */
+    /** score = normalized(net of option effects + effects of interactions whose two options are both selected), base_score when net is 0 */
     function calculate(selection) {
         const { base_score, min_score, max_score } = D.settings;
         const selected = new Set(Object.values(selection));
@@ -84,11 +84,35 @@
         });
 
         const scores = {};
+        const bounds = pointBounds();
         Object.keys(points).forEach((k) => {
-            raw[k] = base_score + points[k];
-            scores[k] = Math.min(max_score, Math.max(min_score, raw[k]));
+            raw[k] = normalize(points[k], bounds[k]);
+            scores[k] = Math.min(max_score, Math.max(min_score, Math.round(raw[k])));
         });
-        return { scores, raw, points, breakdown, activeInteractions };
+        return { scores, raw, points, breakdown, activeInteractions, bounds };
+    }
+    /** Best and worst achievable net option points per indicator (one option chosen per decision). */
+    let boundsCache = null;
+    function pointBounds() {
+        if (boundsCache) return boundsCache;
+        const b = {};
+        D.indicators.forEach((i) => { b[i.key] = { best: 0, worst: 0 }; });
+        D.variables.forEach((v) => {
+            Object.keys(b).forEach((k) => {
+                const vals = v.options.map((o) => (o.effects || {})[k] || 0);
+                b[k].best += Math.max(0, ...vals);
+                b[k].worst += Math.min(0, ...vals);
+            });
+        });
+        boundsCache = b;
+        return b;
+    }
+    /** Scale net points so 0 maps to the base score, the best possible total to max_score and the worst to min_score. */
+    function normalize(net, bound) {
+        const { base_score, min_score, max_score } = D.settings;
+        if (net > 0) return bound.best > 0 ? base_score + (max_score - base_score) * net / bound.best : base_score;
+        if (net < 0) return bound.worst < 0 ? base_score - (base_score - min_score) * net / bound.worst : base_score;
+        return base_score;
     }
 
     function scoreBand(score) {
