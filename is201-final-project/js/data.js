@@ -240,7 +240,7 @@ window.SIM_DATA = {
       },
       {
         "n": 38,
-        "citation": "",
+        "citation": "Adlawan (2021). Hybrid Learning Strategy: An Educational Panacea in the Time of New Normal. e-SALIKSIK, DepEd.",
         "url": "https://e-saliksik.deped.gov.ph/wp-content/uploads/2023/05/IX_2021_Adlawan_Hybrid-Learning-Strategy-An-Educational-Panacea-in-The-Time-of-New-Normal.pdf"
       },
       {
@@ -255,7 +255,7 @@ window.SIM_DATA = {
       },
       {
         "n": 41,
-        "citation": "",
+        "citation": "Offline Collaborative Learning Approach for Remote Northern Territory Students. Charles Darwin University (ITSE).",
         "url": "https://ris.cdu.edu.au/ws/portalfiles/portal/60236355/ITSE_Offline_Collaborative_Learning_Approach_for_Remote_Northern_Territory_Students_Submitted.pdf"
       },
       {
@@ -305,7 +305,7 @@ window.SIM_DATA = {
       },
       {
         "n": 51,
-        "citation": "",
+        "citation": "Republic Act No. 10533 (2013). Enhanced Basic Education Act of 2013, Philippines.",
         "url": "https://www.lawphil.net/statutes/repacts/ra2013/ra_10533_2013.html"
       },
       {
@@ -320,7 +320,7 @@ window.SIM_DATA = {
       },
       {
         "n": 54,
-        "citation": "",
+        "citation": "Washington Tech. The Science of Learning: Exploring the 4 Most Common Learning Styles.",
         "url": "https://www.washingtontech.edu/the-science-of-learning-exploring-the-4-most-common-learning-styles/"
       },
       {
