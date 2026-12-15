@@ -18,7 +18,6 @@ Pages:
 | Home | [`index.html`](https://lylecamus.github.io/is201-final-project/index.html) |
 | Simulator | [`simulator.html`](https://lylecamus.github.io/is201-final-project/simulator.html) |
 | How it works | [`how-it-works.html`](https://lylecamus.github.io/is201-final-project/how-it-works.html) |
-| Best options | [`scores.html`](https://lylecamus.github.io/is201-final-project/scores.html) |
 | References, AI use and team contributions | [`references.html`](https://lylecamus.github.io/is201-final-project/references.html) |
 
 `ai-use.html` and `team.html` only redirect to sections of `references.html`.

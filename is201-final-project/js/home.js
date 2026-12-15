@@ -29,6 +29,8 @@
         '<a href="how-it-works.html" class="btn btn-outline">See how the model works</a></div></div></section>' +
         '<div class="container page stack-10" style="padding-top:2.5rem;padding-bottom:2.5rem">' +
         '<div class="notice">' + WARNING_ICON + '<p>' + esc(s.hypothetical_notice) + '</p></div>' +
+        '<section><h2 class="h2 mb-2">Group</h2><p class="h3 mb-2">' + esc(s.team_name) + '</p>' +
+        '<ul class="bullets">' + D.team.map((m) => '<li>' + esc(m.name) + '</li>').join('') + '</ul></section>' +
         '<section><h2 class="h2 mb-3">Project video</h2>' + video + '</section>' +
         '<section><h2 class="h2 mb-2">Context</h2><p class="max-4xl" style="color:var(--gray-700)">' + esc(s.scenario_context) + '</p></section>' +
         '<section><h2 class="h2 mb-4">Stakeholders</h2><div class="grid sm-2 lg-3">' + stakeholders + '</div></section>' +

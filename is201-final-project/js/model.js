@@ -94,22 +94,51 @@
             '<li class="b-high"><b>High</b><br>' + bandScore(0.7) + ' and above</li></ul></div></div></div></section>';
     }
 
+    // Per-rule note on how points were set (the scale is the group's own judgement, not a measurement).
+    function maxEffect(effects) { return Math.max.apply(null, [0].concat(Object.keys(effects || {}).map((k) => Math.abs(effects[k])))); }
+    function weightNote(d) {
+        const m = Math.max.apply(null, d.v.options.map((o) => maxEffect(o.effects)));
+        return 'Set by group judgement. Points reflect how strong the evidence above is, compared with the other options in this decision (its largest single effect is ' + m + ' points). Hypothetical value.';
+    }
+    const cellVal = (effects, key) => (effects && effects[key]) || 0;
+    const sumOf = (a) => a.reduce((n, x) => n + x, 0);
+    const valCls = (v) => (v > 0 ? 'pos-text' : v < 0 ? 'neg-text' : 'zero-text');
+    // Each option's six indicator points are added into one total with equal weight.
+    const scored = D.variables.map((v) => {
+        const options = v.options.map((o, n) => {
+            const scores = D.indicators.map((i) => cellVal(o.effects, i.key));
+            return { o, id: String.fromCharCode(65 + n), scores, total: sumOf(scores) };
+        });
+        const max = Math.max.apply(null, options.map((x) => x.total));
+        options.forEach((x) => { x.best = x.total === max; });
+        return { v, options, bestOption: options.find((x) => x.best) };
+    });
+    const pkgTotals = D.indicators.map((_, i) => sumOf(scored.map((d) => d.bestOption.scores[i])));
+    const pkgTotal = sumOf(pkgTotals);
     function decisionTables() {
-        const cell = (effects, key) => (effects && effects[key]) || 0;
-        return D.variables.map((v) =>
-            '<div class="mb-6"><h3 class="h3">' + esc(v.name) + '</h3><div class="table-wrap"><table><thead><tr><th>Option</th>' +
-            D.indicators.map((i) => '<th>' + esc(i.name) + '</th>').join('') + '</tr></thead><tbody>' +
-            v.options.map((o) =>
-                '<tr class="top"><td style="font-weight:500">' + esc(o.label) + '</td>' +
-                D.indicators.map((i) => {
-                    const val = cell(o.effects, i.key);
-                    return '<td class="tabular ' + (val > 0 ? 'pos-text' : val < 0 ? 'neg-text' : 'zero-text') + '"' + (val ? ' style="font-weight:500"' : '') + '>' + (val ? formatEffect(val) : '—') + '</td>';
-                }).join('') + '</tr>' +
-                '<tr><td class="why" colspan="' + (D.indicators.length + 1) + '"><strong>Evidence:</strong>' + evidenceList(o) +
-                    (o.tradeoff ? '<strong>Trade-off:</strong> ' + esc(o.tradeoff) : '') + (o.gains ? '<br><strong>Gains:</strong> ' + esc(o.gains) : '') + (o.loses ? '<br><strong>Loses:</strong> ' + esc(o.loses) : '') + '</td></tr>').join('') +
+        return scored.map((d) =>
+            '<div class="mb-6"><h3 class="h3">' + esc(d.v.name) + '</h3><div class="table-wrap"><table><thead><tr><th>Option</th>' +
+            D.indicators.map((i) => '<th>' + esc(i.name) + '</th>').join('') + '<th>Total</th></tr></thead><tbody>' +
+            d.options.map((x) => {
+                const o = x.o;
+                return '<tr class="top"' + (x.best ? ' style="background:var(--green-100)"' : '') + '><td style="font-weight:500">' + esc(x.id + '. ' + o.label) + (x.best ? ' <strong>(best)</strong>' : '') + '</td>' +
+                    x.scores.map((val) => '<td class="tabular ' + valCls(val) + '"' + (val ? ' style="font-weight:500"' : '') + '>' + (val ? formatEffect(val) : '—') + '</td>').join('') +
+                    '<td class="tabular ' + valCls(x.total) + '" style="font-weight:700">' + formatEffect(x.total) + '</td></tr>' +
+                    '<tr><td class="why" colspan="' + (D.indicators.length + 2) + '"><strong>Evidence:</strong>' + evidenceList(o) +
+                    (o.tradeoff ? '<strong>Trade-off:</strong> ' + esc(o.tradeoff) : '') + (o.gains ? '<br><strong>Gains:</strong> ' + esc(o.gains) : '') + (o.loses ? '<br><strong>Loses:</strong> ' + esc(o.loses) : '') +
+                    '<br><strong>How the weight was set:</strong> ' + weightNote(d) + '</td></tr>';
+            }).join('') +
             '</tbody></table></div></div>').join('');
     }
-
+    function packageSection() {
+        return '<section><h2 class="h2 mb-2">Best options by total score</h2>' +
+            '<p class="small muted mb-3">Each option\'s six indicator points are added into one total with equal weight. The highest total in each decision is marked as best. Choosing the best option in every decision gives a package total of <strong>' + formatEffect(pkgTotal) + '</strong>. Equal weighting is an assumption; a different weighting can change which option is best.</p>' +
+            '<div class="table-wrap"><table><thead><tr><th>Decision</th><th>Best option</th><th>Total</th></tr></thead><tbody>' +
+            scored.map((d) => '<tr><td style="font-weight:500">' + esc(d.v.name) + '</td><td>' + esc(d.bestOption.id + '. ' + d.bestOption.o.label) + '</td><td class="tabular ' + valCls(d.bestOption.total) + '">' + formatEffect(d.bestOption.total) + '</td></tr>').join('') +
+            '<tr><td colspan="2" style="font-weight:700">Package total (' + scored.length + ' decisions)</td><td class="tabular" style="font-weight:700">' + formatEffect(pkgTotal) + '</td></tr></tbody></table></div>' +
+            '<p class="small muted mt-3">Package total per indicator:</p>' +
+            '<div class="chips">' + D.indicators.map((i, n) => '<span class="chip ' + (pkgTotals[n] >= 0 ? 'pos' : 'neg') + '">' + esc(i.name) + ' ' + formatEffect(pkgTotals[n]) + '</span>').join('') + '</div></section>';
+    }
     function interactionCards() {
         return D.interactions.map((i, n) =>
             '<article class="interaction-card white"><h3 class="t">Interaction ' + (n + 1) + ': ' + esc(i.name) + '</h3>' +
@@ -119,12 +148,13 @@
             '<div><dt style="display:inline;font-weight:500">Justification: </dt><dd style="display:inline">' + esc(i.justification) + '</dd></div>' +
             (i.assumption ? '<div><dt style="display:inline;font-weight:500">Assumption: </dt><dd style="display:inline">' + esc(i.assumption) + '</dd></div>' : '') +
             (i.limitation ? '<div><dt style="display:inline;font-weight:500">Limitation: </dt><dd style="display:inline">' + esc(i.limitation) + '</dd></div>' : '') +
+            '<div><dt style="display:inline;font-weight:500">How the weight was set: </dt><dd style="display:inline">Set by group judgement. The extra points (largest: ' + maxEffect(i.effects) + ') are sized to be smaller than or similar to the single-option effects they modify, so the interaction adjusts the result without overriding it. Hypothetical value.</dd></div>' +
             '</dl></article>').join('');
     }
 
     document.getElementById('app').innerHTML =
         '<div class="container page stack-10">' +
-        '<header><h1 class="h1">Model transparency</h1><p class="small muted max-3xl">Every rule, value, assumption and limitation used by the simulator is listed here. Nothing is hidden in the calculation.</p></header>' +
+        '<header><h1 class="h1">Model transparency</h1><p class="small muted max-3xl">Every rule, value, assumption and limitation used by the simulator is listed here, along with the best option in each decision. Nothing is hidden in the calculation.</p></header>' +
         '<div class="notice">' + esc(s.hypothetical_notice) + '</div>' +
         infographic() +
         '<section><h2 class="h2 mb-2">Calculation method</h2><ol class="bullets">' +
@@ -137,6 +167,7 @@
             '<div class="card flat small"><p style="font-weight:600">' + esc(i.name) + '</p><p class="xs text-blue mb-1">' + esc(AREA_LABELS[i.area] || i.area) + '</p>' +
             '<p style="color:var(--gray-700)">' + esc(i.description) + '</p><p class="mt-1" style="color:var(--gray-500)"><em>Interpretation:</em> ' + esc(i.interpretation) + '</p></div>').join('') + '</div></section>' +
         '<section><h2 class="h2 mb-3">Decision rules (effect of each option)</h2>' + decisionTables() + '</section>' +
+        packageSection() +
         '<section><h2 class="h2 mb-3">Variable interactions</h2><p class="small muted mb-3">An interaction adds an extra effect only when both of its options are selected together.</p>' +
         '<div class="stack" style="gap:1rem">' + interactionCards() + '</div></section>' +
         '<section class="grid md-2" style="gap:1.5rem"><div><h2 class="h2 mb-2">Assumptions</h2><ul class="bullets">' + s.assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul></div>' +

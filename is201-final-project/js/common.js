@@ -127,7 +127,6 @@
             ['index.html', 'Overview', 'home'],
             ['simulator.html', 'Simulator', 'simulator'],
             ['how-it-works.html', 'How it works', 'model'],
-            ['scores.html', 'Best options', 'scores'],
             ['references.html', 'References, AI Use & Team', 'references'],
         ];
         const items = links.map((l) =>
