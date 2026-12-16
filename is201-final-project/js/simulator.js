@@ -15,6 +15,8 @@
         '<div class="sim-head"><div><h1 class="h1" style="color:var(--gray-900)">Ethics Simulator</h1>' +
         '<p class="small muted">Every indicator starts at ' + s.base_score + '. Change the decisions and the points of each chosen option are added immediately.</p></div>' +
         '<button type="button" id="reset" class="btn btn-small">' + resetIcon + ' Reset to defaults</button></div>' +
+        '<div class="presets" id="presets"><span class="small" style="font-weight:600">Preset choices:</span>' +
+        D.indicators.map((i) => '<button type="button" class="btn btn-small" data-preset="' + esc(i.key) + '">Best for ' + esc(i.name) + '</button>').join('') + '</div>' +
         '<div class="sim-layout"><div class="decisions" id="decisions"></div>' +
         '<aside><div class="sticky"><div class="card"><h2 class="h3 mb-1">Consequence dashboard</h2>' +
         '<p class="xs mb-3" style="color:var(--gray-500)">Scores range from ' + s.min_score + ' to ' + s.max_score +
@@ -139,6 +141,37 @@
     document.getElementById('reset').addEventListener('click', () => {
         selection = S.defaultSelection();
         prevScores = null;
+        renderDecisions();
+        renderResults();
+    });
+
+    /** Pick one option per decision to maximise an indicator's net points (greedy, then refine for interactions). */
+    function bestSelectionFor(key) {
+        const sel = {};
+        D.variables.forEach((v) => {
+            if (!v.options.length) return;
+            sel[v.id] = v.options.reduce((a, o) => (((o.effects || {})[key] || 0) > ((a.effects || {})[key] || 0) ? o : a), v.options[0]).id;
+        });
+        for (let pass = 0; pass < 3; pass++) {
+            let changed = false;
+            D.variables.forEach((v) => {
+                let best = sel[v.id], bestPts = S.calculate(sel).points[key];
+                v.options.forEach((o) => {
+                    const pts = S.calculate(Object.assign({}, sel, { [v.id]: o.id })).points[key];
+                    if (pts > bestPts) { best = o.id; bestPts = pts; }
+                });
+                if (best !== sel[v.id]) { sel[v.id] = best; changed = true; }
+            });
+            if (!changed) break;
+        }
+        return sel;
+    }
+    document.getElementById('presets').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-preset]');
+        if (!btn) return;
+        const r = S.calculate(selection);
+        prevScores = { scores: r.scores, points: r.points };
+        selection = bestSelectionFor(btn.dataset.preset);
         renderDecisions();
         renderResults();
     });
