@@ -107,7 +107,7 @@ main{flex:1}
 .sim-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.75rem;margin-bottom:1.5rem}
 .sim-layout{display:grid;gap:1.5rem}
 @media(min-width:1024px){.sim-layout{grid-template-columns:3fr 2fr;align-items:start}.sticky{position:sticky;top:5rem}}
-.decisions{display:grid;gap:2rem}
+.decisions{display:grid;gap:2rem;max-height:60vh;overflow-y:auto;padding-right:.5rem}
 .decisions-inner{display:grid;gap:1.25rem}
 .decision-group-title{display:flex;align-items:center;justify-content:space-between;gap:.75rem;cursor:pointer;list-style:none;margin-bottom:.5rem;padding-bottom:.25rem;border-bottom:2px solid var(--gray-200)}
 .decision-group-title::-webkit-details-marker{display:none}
