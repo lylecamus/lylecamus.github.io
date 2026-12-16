@@ -83,7 +83,7 @@
             if (open) {
                 const rows = result.breakdown[i.key].map((c) =>
                     '<p class="row"><span class="' + (c.kind === 'interaction' ? 'interaction-src' : '') + '" style="color:' + (c.kind === 'interaction' ? '' : 'var(--gray-700)') + '">' +
-                    (c.kind === 'interaction' ? 'Interaction: ' : '') + esc(c.source) + '</span>' +
+                    (c.kind === 'interaction' ? esc(c.code || 'Interaction') + ': ' : '') + esc(c.source) + '</span>' +
                     '<span class="tabular ' + (c.value > 0 ? 'pos-text' : 'neg-text') + '" style="font-weight:500">' + formatEffect(c.value) + '</span></p>').join('');
                 detail = '<div class="breakdown"><p class="muted">' + esc(i.interpretation) + '</p>' +
                     '<p style="font-weight:500;padding-top:.25rem">Start ' + s.base_score + '</p>' + rows +
@@ -116,9 +116,9 @@
 
         document.getElementById('interactions').innerHTML = result.activeInteractions.length
             ? result.activeInteractions.map((i) =>
-                '<div class="interaction-card"><p class="t">' + esc(i.name) + '</p>' +
-                '<p class="pair">' + esc(i.option_a_label) + ' + ' + esc(i.option_b_label) + '</p>' +
-                '<p class="mt-1" style="color:var(--gray-800)">' + esc(i.justification) + '</p>' +
+                '<div class="interaction-card"><p class="t">' + (i.code ? esc(i.code) + ': ' : '') + esc(i.name) + '</p>' +
+                '<p class="pair">' + esc(S.interactionPair(i).join(' + ')) + '</p>' +
+                '<p class="mt-1" style="color:var(--gray-800)">' + S.linkRefs(i.justification) + '</p>' +
                 '<div class="chips">' + effectChips(i.effects) + '</div></div>').join('')
             : '<p class="small" style="color:var(--gray-500)">None of the model\'s interactions apply to this combination.</p>';
     }

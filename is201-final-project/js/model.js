@@ -27,7 +27,7 @@
         ['You choose', 'Pick one option for each of ' + D.variables.length + ' decisions (' + optionCount + ' options in total).', '#2563eb'],
         ['Start at the base', 'Every indicator begins at ' + s.base_score + '.', '#4f46e5'],
         ['Add option points', 'Each chosen option adds or subtracts points on the indicators it touches. The points are summed per indicator.', '#7c3aed'],
-        ['Add interactions', 'If two chosen options pair up (' + D.interactions.length + ' known pairs), an extra effect is added.', '#c026d3'],
+        ['Add interactions', 'If the options of a known interaction are all chosen together (' + D.interactions.length + ' rules, mostly on two options), an extra effect is added.', '#c026d3'],
         ['Normalize', 'The net points are scaled to each indicator\'s own best and worst possible total, so ' + s.base_score + ' means no net effect, ' + s.max_score + ' is the best possible and ' + s.min_score + ' the worst.', '#e11d48'],
         ['Read the scores', D.indicators.length + ' indicators across ' + areas.length + ' areas show the trade-offs.', '#059669'],
     ];
@@ -141,12 +141,13 @@
     }
     function interactionCards() {
         return D.interactions.map((i, n) =>
-            '<article class="interaction-card white"><h3 class="t">Interaction ' + (n + 1) + ': ' + esc(i.name) + '</h3>' +
-            '<p class="pair">' + esc(i.option_a_label) + ' + ' + esc(i.option_b_label) + '</p>' +
+            '<article class="interaction-card white"><h3 class="t">' + (i.code ? esc(i.code) : 'Interaction ' + (n + 1)) + ': ' + esc(i.name) + '</h3>' +
+            '<p class="pair">' + esc(window.Sim.interactionPair(i).join(' + ')) + '</p>' +
             '<div class="chips">' + effectChips(i.effects) + '</div>' +
             '<dl class="mt-3" style="display:grid;gap:.25rem;color:var(--gray-700)">' +
-            '<div><dt style="display:inline;font-weight:500">Justification: </dt><dd style="display:inline">' + esc(i.justification) + '</dd></div>' +
+            '<div><dt style="display:inline;font-weight:500">Justification: </dt><dd style="display:inline">' + window.Sim.linkRefs(i.justification) + '</dd></div>' +
             (i.assumption ? '<div><dt style="display:inline;font-weight:500">Assumption: </dt><dd style="display:inline">' + esc(i.assumption) + '</dd></div>' : '') +
+            (i.concepts ? '<div><dt style="display:inline;font-weight:500">Concepts applied: </dt><dd style="display:inline">' + esc(i.concepts.join(', ')) + '</dd></div>' : '') +
             (i.limitation ? '<div><dt style="display:inline;font-weight:500">Limitation: </dt><dd style="display:inline">' + esc(i.limitation) + '</dd></div>' : '') +
             '<div><dt style="display:inline;font-weight:500">How the weight was set: </dt><dd style="display:inline">Set by group judgement. The extra points (largest: ' + maxEffect(i.effects) + ') are sized to be smaller than or similar to the single-option effects they modify, so the interaction adjusts the result without overriding it. Hypothetical value.</dd></div>' +
             '</dl></article>').join('');
@@ -160,7 +161,7 @@
         '<section><h2 class="h2 mb-2">Calculation method</h2><ol class="bullets">' +
         '<li>Every indicator starts at <strong>' + s.base_score + '</strong>.</li>' +
         '<li>The point adjustments of each selected option are added for each indicator (table below).</li>' +
-        '<li>For each interaction whose two options are both selected, its extra points are added.</li>' +
+        '<li>For each interaction whose options are all selected, its extra points are added.</li>' +
         '<li>The net points are normalized to the indicator\'s range: a net of 0 gives <strong>' + s.base_score + '</strong>, the best possible total (taking the highest option on every decision) gives <strong>' + s.max_score + '</strong>, and the worst possible total gives <strong>' + s.min_score + '</strong>. Positive and negative nets are scaled separately. The result is rounded and kept between ' + s.min_score + ' and ' + s.max_score + '.</li></ol>' +
         '<p class="small muted mt-2">Several decisions affect the same indicator, and no option is best on every indicator.</p></section>' +
         '<section><h2 class="h2 mb-3">Indicators</h2><div class="grid md-2">' + D.indicators.map((i) =>
@@ -168,7 +169,7 @@
             '<p style="color:var(--gray-700)">' + esc(i.description) + '</p><p class="mt-1" style="color:var(--gray-500)"><em>Interpretation:</em> ' + esc(i.interpretation) + '</p></div>').join('') + '</div></section>' +
         '<section><h2 class="h2 mb-3">Decision rules (effect of each option)</h2>' + decisionTables() + '</section>' +
         packageSection() +
-        '<section><h2 class="h2 mb-3">Variable interactions</h2><p class="small muted mb-3">An interaction adds an extra effect only when both of its options are selected together.</p>' +
+        '<section><h2 class="h2 mb-3">Variable interactions</h2><p class="small muted mb-3">An interaction adds an extra effect only when all of its options are selected together.</p>' +
         '<div class="stack" style="gap:1rem">' + interactionCards() + '</div></section>' +
         '<section class="grid md-2" style="gap:1.5rem"><div><h2 class="h2 mb-2">Assumptions</h2><ul class="bullets">' + s.assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul></div>' +
         '<div><h2 class="h2 mb-2">Limitations</h2><ul class="bullets">' + s.limitations.map((l) => '<li>' + esc(l) + '</li>').join('') + '</ul></div></section></div>';

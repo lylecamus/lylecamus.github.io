@@ -175,32 +175,32 @@ window.SIM_DATA = {
       },
       {
         "n": 25,
-        "citation": "Pugoy, R. A. (2026). IS 201 Topic 1: Foundations of Computer Ethics. UP Open University",
+        "citation": "Pugoy, R. A. (2026). IS 201 Topic 1 (T1): Foundations of Computer Ethics. UP Open University",
         "url": "https://reinald-dp.github.io/is201/topic1.html"
       },
       {
         "n": 26,
-        "citation": "Pugoy, R. A. (2026). IS 201 Topic 2: Ethical Frameworks and Professional Responsibility",
+        "citation": "Pugoy, R. A. (2026). IS 201 Topic 2 (T2): Ethical Frameworks and Professional Responsibility",
         "url": "https://reinald-dp.github.io/is201/topic2.html"
       },
       {
         "n": 27,
-        "citation": "Pugoy, R. A. (2026). IS 201 Topic 3: Privacy, Data, and Digital Rights",
+        "citation": "Pugoy, R. A. (2026). IS 201 Topic 3 (T3): Privacy, Data, and Digital Rights",
         "url": "https://reinald-dp.github.io/is201/topic3.html"
       },
       {
         "n": 28,
-        "citation": "Pugoy, R. A. (2026). IS 201 Topic 4: Cybersecurity and Cyberethics",
+        "citation": "Pugoy, R. A. (2026). IS 201 Topic 4 (T4): Cybersecurity and Cyberethics",
         "url": "https://reinald-dp.github.io/is201/topic4.html"
       },
       {
         "n": 29,
-        "citation": "Pugoy, R. A. (2026). IS 201 Topic 5: AI Ethics",
+        "citation": "Pugoy, R. A. (2026). IS 201 Topic 5 (T5): AI Ethics",
         "url": "https://reinald-dp.github.io/is201/topic5.html"
       },
       {
         "n": 30,
-        "citation": "Pugoy, R. A. (2026). IS 201 Topic 6: Software Development Ethics",
+        "citation": "Pugoy, R. A. (2026). IS 201 Topic 6 (T6): Software Development Ethics",
         "url": "https://reinald-dp.github.io/is201/topic6.html"
       },
       {
@@ -2931,120 +2931,404 @@ window.SIM_DATA = {
     }
   ],
   "interactions": [
-    {
-      "name": "Online only with learner-owned devices",
-      "effects": {
-        "fairness": -10
+      {
+          "code": "Interaction 1",
+          "name":  "Issued devices still need a support plan (per-region support)",
+          "effects":  {
+                          "efficiency":  -10
+                      },
+          "justification":  "Learning support suffers when learners do not get efficient technical support, whether devices are family-owned or issued by DepEd [35]. Per-region support with mandatory training is too far from the learner, so the penalty is written under both device options (this entry covers learner-owned devices).",
+          "assumption":  "Assumes the per-region support model is too remote to fix everyday device issues.",
+          "concepts":  [
+                           "T2 Ethical frameworks",
+                           "T4 Cybersecurity",
+                           "T6 Software ethics"
+                       ],
+          "option_a_id":  "techsupport.region",
+          "option_b_id":  "devices.byod",
+          "option_a_label":  "Technical support and help resources: Per-region support with mandatory training",
+          "option_b_label":  "Gadgets and devices: Learners use their own devices"
       },
-      "justification": "Learners without a device and without a connection are excluded twice.",
-      "assumption": "Poorer households have fewer devices and weaker signal.",
-      "limitation": "Overlap between the two groups varies.",
-      "option_a_id": "connectivity.online",
-      "option_b_id": "devices.byod",
-      "option_a_label": "Connectivity model: Online only",
-      "option_b_label": "Gadgets and devices: Learners use their own devices"
-    },
-    {
-      "name": "Devices without training or support",
-      "effects": {
-        "efficiency": -10,
-        "sustainability": -10
+      {
+          "code": "Interaction 2",
+          "name":  "Issued devices still need a support plan (per-region support)",
+          "effects":  {
+                          "efficiency":  -10
+                      },
+          "justification":  "Learning support suffers when learners do not get efficient technical support, whether devices are family-owned or issued by DepEd [35]. This entry covers DepEd-issued devices with per-region support and mandatory training.",
+          "assumption":  "Assumes the per-region support model is too remote to fix everyday device issues.",
+          "concepts":  [
+                           "T2 Ethical frameworks",
+                           "T4 Cybersecurity",
+                           "T6 Software ethics"
+                       ],
+          "option_a_id":  "techsupport.region",
+          "option_b_id":  "devices.provided",
+          "option_a_label":  "Technical support and help resources: Per-region support with mandatory training",
+          "option_b_label":  "Gadgets and devices: DepEd issues devices to learners"
       },
-      "justification": "Devices that teachers and learners cannot use or get help with sit idle, wasting resources and adding e-waste.",
-      "assumption": "Idle devices still have a lifecycle cost.",
-      "limitation": "Usage rates are not modelled.",
-      "option_a_id": "devices.provided",
-      "option_b_id": "training.none",
-      "option_a_label": "Gadgets and devices: DepEd issues devices to learners",
-      "option_b_label": "Learners and teachers training: No dedicated training or tutorials"
-    },
-    {
-      "name": "Live sessions on online-only access",
-      "effects": {
-        "fairness": -5
+      {
+          "code": "Interaction 3",
+          "name":  "Issued devices still need a support plan (email-only support)",
+          "effects":  {
+                          "sustainability":  -10,
+                          "efficiency":  -5
+                      },
+          "justification":  "A large fleet of issued devices needs a clear plan for repairs and replacements. With no one responsible for repairs, failed devices are discarded and replaced, which creates e-waste. Support must also be easy to understand for learners who are not fluent in Filipino or English [35].",
+          "assumption":  "Assumes many device failures are repairable and that, without a support channel, they are discarded.",
+          "concepts":  [
+                           "T2 Ethical frameworks",
+                           "T4 Cybersecurity",
+                           "T6 Software ethics"
+                       ],
+          "option_a_id":  "devices.provided",
+          "option_b_id":  "techsupport.email",
+          "option_a_label":  "Gadgets and devices: DepEd issues devices to learners",
+          "option_b_label":  "Technical support and help resources: Email support on request only"
       },
-      "justification": "Fixed live sessions on a connection-only platform shut out learners with weak signal or shared devices.",
-      "assumption": "Live sessions need steady bandwidth at set times.",
-      "limitation": "Bandwidth needs depend on the tools used.",
-      "option_a_id": "interaction.sync",
-      "option_b_id": "connectivity.online",
-      "option_a_label": "Student-teacher interaction: Live (synchronous) sessions",
-      "option_b_label": "Connectivity model: Online only"
-    },
-    {
-      "name": "Regional content works best offline",
-      "effects": {
-        "fairness": 5
+      {
+          "code": "Interaction 4",
+          "name":  "Support in a language learners understand",
+          "effects":  {
+                          "efficiency":  10
+                      },
+          "justification":  "Built-in, easy-to-follow guides at school level work best when learners can read them. Regional-language content makes the technical help understandable even for learners who are not fluent in Filipino or English, so the platform reaches more learners.",
+          "assumption":  "Assumes built-in guides and the school ICT contact are delivered in the regional language when regional-language content is chosen.",
+          "concepts":  [
+                           "T2 Ethical frameworks",
+                           "T6 Software ethics"
+                       ],
+          "option_a_id":  "techsupport.school",
+          "option_b_id":  "language.regional",
+          "option_a_label":  "Technical support and help resources: Per-school support with built-in guides",
+          "option_b_label":  "Language of instruction and content: Localised content in regional languages"
       },
-      "justification": "Localised, cached content reaches learners who are both language minorities and poorly connected.",
-      "assumption": "Both groups overlap in remote areas.",
-      "limitation": "Overlap varies.",
-      "option_a_id": "language.regional",
-      "option_b_id": "connectivity.cached",
-      "option_a_label": "Language of instruction and content: Localised content in regional languages",
-      "option_b_label": "Connectivity model: Offline with periodic sync"
-    },
-    {
-      "name": "Visual-only interface with identical exams",
-      "effects": {
-        "fairness": -5,
-        "accountability": -5
+      {
+          "code": "Interaction 5",
+          "name":  "Issued devices widen who can use the LMS (online-only)",
+          "effects":  {
+                          "fairness":  5
+                      },
+          "justification":  "When DepEd provides the device, every learner at least has hardware to study with, and equal specifications mean the LMS runs on all of them [37].",
+          "assumption":  "The workbook text says +10 for online-only but the cell value is +5. The model uses +5 (the value in the scores sheet).",
+          "concepts":  [
+                           "T2 Ethical frameworks",
+                           "T6 Software ethics"
+                       ],
+          "option_a_id":  "devices.provided",
+          "option_b_id":  "connectivity.online",
+          "option_a_label":  "Gadgets and devices: DepEd issues devices to learners",
+          "option_b_label":  "Connectivity model: Online only"
       },
-      "justification": "Learners with disabilities face the same barrier twice, in the interface and in the assessment.",
-      "assumption": "Disability barriers add up across the learner's day.",
-      "limitation": "The size of each barrier varies by disability.",
-      "option_a_id": "accessibility.visual",
-      "option_b_id": "assessment.uniform",
-      "option_a_label": "Platform accessibility: Basic visual-only interface",
-      "option_b_label": "Learning activities and exams (fairness and inclusion): Same activities and exams for all"
-    },
-    {
-      "name": "Public-private partnership with vendor-run privacy",
-      "effects": {
-        "accountability": -10,
-        "privacy": -5
+      {
+          "code": "Interaction 6",
+          "name":  "Issued devices widen who can use the LMS (offline-cached)",
+          "effects":  {
+                          "fairness":  5
+                      },
+          "justification":  "When DepEd provides the device, every learner at least has hardware to study with, and equal specifications mean the LMS runs on all of them [37]. Under offline-cached mode the benefit is larger in practice because learners are not required to be online at the same time as classmates.",
+          "assumption":  "The workbook lists this rule under both connectivity options. The model applies +5 to each.",
+          "concepts":  [
+                           "T2 Ethical frameworks",
+                           "T6 Software ethics"
+                       ],
+          "option_a_id":  "devices.provided",
+          "option_b_id":  "connectivity.cached",
+          "option_a_label":  "Gadgets and devices: DepEd issues devices to learners",
+          "option_b_label":  "Connectivity model: Offline with periodic sync"
       },
-      "justification": "When both operations and privacy sit with vendors, no one inside DepEd holds clear accountability.",
-      "assumption": "Audit rights are weaker in practice than on paper.",
-      "limitation": "Contract terms vary.",
-      "option_a_id": "management.ppp",
-      "option_b_id": "privacy_gov.vendor",
-      "option_a_label": "Platform management: Public-private partnership",
-      "option_b_label": "Data privacy governance: Vendors handle privacy under contract"
-    },
-    {
-      "name": "Live sessions without technical help",
-      "effects": {
-        "efficiency": -10,
-        "fairness": -5
+      {
+          "code": "Interaction 7",
+          "name":  "Offline, asynchronous and issued devices reinforce each other",
+          "effects":  {
+                          "fairness":  10
+                      },
+          "justification":  "A learner with an issued device, pre-loaded content and no need to be online at a fixed time can take part from an isolated community. The three choices remove the device, connectivity and scheduling barriers together, so the combined equity gain is larger than any one alone [41].",
+          "assumption":  "Treated as an additional bonus on top of Interaction 6 (the workbook lists both). Assumes asynchronous forums sync when the learner reaches a connection.",
+          "concepts":  [
+                           "T2 Ethical frameworks",
+                           "T6 Software ethics"
+                       ],
+          "option_a_id":  "devices.provided",
+          "option_b_id":  "connectivity.cached",
+          "option_c_id":  "interaction.async",
+          "option_a_label":  "Gadgets and devices: DepEd issues devices to learners",
+          "option_b_label":  "Connectivity model: Offline with periodic sync",
+          "option_c_label":  "Student-teacher interaction: Discussion forums (asynchronous)"
       },
-      "justification": "A failed login or dropped connection in a live session has no quick fix, so the lesson is lost for the learners least able to recover.",
-      "assumption": "Live sessions have fixed times and cannot be repeated.",
-      "limitation": "Failure rates depend on devices and connections.",
-      "option_a_id": "interaction.sync",
-      "option_b_id": "training.none",
-      "option_a_label": "Student-teacher interaction: Live (synchronous) sessions",
-      "option_b_label": "Learners and teachers training: No dedicated training or tutorials"
-    },
-    {
-      "name": "Tutoring with a progress dashboard",
-      "effects": {
-        "efficiency": 5
+      {
+          "code": "Interaction 8",
+          "name":  "Accommodations depend on an accessible platform",
+          "effects":  {
+                          "fairness":  -10,
+                          "accountability":  -5
+                      },
+          "justification":  "Extra time, alternative formats and assistive tools depend on an accessible platform [R31, R32]. Offering accommodations on top of a visual-only interface gives a false sense of inclusion, so the equity gain from accommodations is cancelled and the legal duty under RA 7277 is only paper compliance.",
+          "assumption":  "Assumes accommodations depend on assistive features of the platform, not only on paper alternatives from the teacher.",
+          "concepts":  [
+                           "T1 Foundations",
+                           "T2 Ethical frameworks",
+                           "T6 Software ethics"
+                       ],
+          "option_a_id":  "accessibility.visual",
+          "option_b_id":  "assessment.accommodations",
+          "option_a_label":  "Platform accessibility: Basic visual-only interface",
+          "option_b_label":  "Learning activities and exams (fairness and inclusion): Standard core with accommodations on request"
       },
-      "justification": "Early-warning alerts tell tutors who needs help, so tiered support reaches the right learners sooner.",
-      "assumption": "Alerts are acted on in a timely way.",
-      "limitation": "Alert quality is not modelled.",
-      "option_a_id": "tutoring.tiered",
-      "option_b_id": "progress.dashboard",
-      "option_a_label": "Tutoring and one-on-one academic support: One-on-one tutoring for learners with the greatest need, with progress tracked",
-      "option_b_label": "Learner progress reporting: Real-time dashboard with early-warning alerts"
-    }
+      {
+          "code": "Interaction 9",
+          "name":  "Required tools alone do not meet every learner\u0027s needs",
+          "effects":  {
+                          "fairness":  -10
+                      },
+          "justification":  "Learners have different styles (visual, auditory, reading/writing, kinesthetic) [54], and some need specialised assistive technology. Access to the LMS is not enough. They must also be able to use tools that fit their condition, so the justice question \"does everyone have a fair opportunity to benefit?\" is answered no [26].",
+          "assumption":  "Assumes learners needing assistive tools cannot get them from the required tool set alone.",
+          "concepts":  [
+                           "T2 Ethical frameworks",
+                           "T6 Software ethics"
+                       ],
+          "option_a_id":  "tools.required",
+          "option_b_id":  "accessibility.visual",
+          "option_a_label":  "Software, tools and licences: Required tools provided",
+          "option_b_label":  "Platform accessibility: Basic visual-only interface"
+      },
+      {
+          "code": "Interaction 10",
+          "name":  "Language and accessibility together create inclusion",
+          "effects":  {
+                          "fairness":  10,
+                          "efficiency":  10
+                      },
+          "justification":  "A platform accessible to learners with disabilities introduces inclusion [53]. The language used must also be understandable to every learner, whether or not they are fluent in Filipino or English. Together the two remove both the sensory and the language barrier.",
+          "assumption":  "The workbook writes this rule under the Software option A row. The model applies it whenever both conditions hold, because its stated condition does not mention software.",
+          "concepts":  [
+                           "T2 Ethical frameworks",
+                           "T5 AI ethics",
+                           "T6 Software ethics"
+                       ],
+          "option_a_id":  "language.auxiliary",
+          "option_b_id":  "accessibility.wcag",
+          "option_a_label":  "Language of instruction and content: Filipino/English with regional-language support",
+          "option_b_label":  "Platform accessibility: WCAG compliant"
+      },
+      {
+          "code": "Interaction 11",
+          "name":  "Teacher-localised materials work best with language support",
+          "effects":  {
+                          "fairness":  5,
+                          "efficiency":  10
+                      },
+          "justification":  "Teachers bring community and indigenous knowledge, and learners can use regional-language glossaries and audio to follow the lesson. This removes the language barrier and improves the quality of education [30].",
+          "assumption":  "Assumes teachers have the time and training to localise materials (teacher overload is not a separate indicator in this model).",
+          "concepts":  [
+                           "T2 Ethical frameworks",
+                           "T6 Software ethics"
+                       ],
+          "option_a_id":  "materials.local",
+          "option_b_id":  "language.auxiliary",
+          "option_a_label":  "Learning materials: DepEd core plus teacher-created local materials",
+          "option_b_label":  "Language of instruction and content: Filipino/English with regional-language support"
+      },
+      {
+          "code": "Interaction 12",
+          "name":  "Third-party OER depend on a connection",
+          "effects":  {
+                          "fairness":  -10,
+                          "efficiency":  -10
+                      },
+          "justification":  "Learners without stable internet have limited access to OER that need a connection, so the distribution of opportunities and burdens is unequal [26]. The interactive benefit of OER is lost for the learners who most need alternatives.",
+          "assumption":  "Assumes OER are streamed rather than downloadable when connectivity is online-only.",
+          "concepts":  [
+                           "T2 Ethical frameworks"
+                       ],
+          "option_a_id":  "materials.oer",
+          "option_b_id":  "connectivity.online",
+          "option_a_label":  "Learning materials: DepEd core plus third-party or open resources",
+          "option_b_label":  "Connectivity model: Online only"
+      },
+      {
+          "code": "Interaction 13",
+          "name":  "Disability records need privacy governance",
+          "effects":  {
+                          "privacy":  15
+                      },
+          "justification":  "Accommodations on request require learners to declare a disability, so sensitive records such as medical records must be stored and handled properly. Under privacy-by-design (a named officer, informed parental consent, minimisation and retention limits) those records are protected against secondary use, which matters because users may accept terms without understanding them [27].",
+          "assumption":  "Assumes accommodation records are covered by the privacy-by-design retention and access rules.",
+          "concepts":  [
+                           "T3 Privacy and data"
+                       ],
+          "option_a_id":  "assessment.accommodations",
+          "option_b_id":  "privacy_gov.design",
+          "option_a_label":  "Learning activities and exams (fairness and inclusion): Standard core with accommodations on request",
+          "option_b_label":  "Data privacy governance: Privacy by design with a Data Protection Officer"
+      },
+      {
+          "code": "Interaction 14",
+          "name":  "Real-time dashboards mislead when learners are offline",
+          "effects":  {
+                          "accountability":  -5,
+                          "efficiency":  -5
+                      },
+          "justification":  "Offline learners only upload progress when connected, so a \"real-time\" dashboard shows outdated data. Teachers may trust it and miss struggling learners, which is a false-confidence problem and weakens the transparency the dashboard promises [R29].",
+          "assumption":  "Assumes offline learners sync only occasionally, for example once a week at school.",
+          "concepts":  [
+                           "T2 Ethical frameworks",
+                           "T5 AI ethics"
+                       ],
+          "option_a_id":  "connectivity.cached",
+          "option_b_id":  "progress.dashboard",
+          "option_a_label":  "Connectivity model: Offline with periodic sync",
+          "option_b_label":  "Learner progress reporting: Real-time dashboard with early-warning alerts"
+      },
+      {
+          "code": "Interaction 15",
+          "name":  "Every extra tool is another processor of minors\u0027 data",
+          "effects":  {
+                          "privacy":  -10,
+                          "accountability":  -5
+                      },
+          "justification":  "Every tool is another processor of minors\u0027 data. Without a Data Protection Officer, retention rules or informed consent, the number of tools multiplies the exposure, and DepEd as controller cannot show lawful, accountable processing under RA 10173 [18, 27].",
+          "assumption":  "Assumes supplemental tools are provided by outside vendors who collect usage data unless contracts prevent it.",
+          "concepts":  [
+                           "T3 Privacy and data",
+                           "T5 AI ethics"
+                       ],
+          "option_a_id":  "tools.extended",
+          "option_b_id":  "privacy_gov.basic",
+          "option_a_label":  "Software, tools and licences: Required and supplemental tools provided",
+          "option_b_label":  "Data privacy governance: General consent at enrolment, no privacy officer"
+      },
+      {
+          "code": "Interaction 16",
+          "name":  "Monitoring minors needs limits",
+          "effects":  {
+                          "privacy":  -10,
+                          "accountability":  -5
+                      },
+          "justification":  "Monitoring minors\u0027 messages needs a legitimate purpose, necessity and proportionality [27]. Without privacy governance, monitoring data has no limits on use or retention, so the privacy loss exceeds the monitoring rule alone.",
+          "assumption":  "The workbook labels the monitoring option as \"Option C\" in this rule, but the monitoring option is Option B in the conduct list. The model uses B. Assumes monitoring data is retained and could be reused because no retention or access rules exist.",
+          "concepts":  [
+                           "T3 Privacy and data",
+                           "T5 AI ethics"
+                       ],
+          "option_a_id":  "conduct.monitoring",
+          "option_b_id":  "privacy_gov.basic",
+          "option_a_label":  "School conduct policies: Written code plus active monitoring and strict sanctions",
+          "option_b_label":  "Data privacy governance: General consent at enrolment, no privacy officer"
+      },
+      {
+          "code": "Interaction 17",
+          "name":  "Outsourcing both privacy and security dilutes accountability",
+          "effects":  {
+                          "accountability":  -10,
+                          "security":  -5
+                      },
+          "justification":  "Under the Data Privacy Act the controller stays responsible for its processors [18]. When both privacy and security are outsourced, DepEd depends on two sets of audits, so the accountability gap is larger than either choice alone.",
+          "assumption":  "Assumes the two outsourced services are run by different parties with separate audits.",
+          "concepts":  [
+                           "T3 Privacy and data",
+                           "T4 Cybersecurity"
+                       ],
+          "option_a_id":  "privacy_gov.vendor",
+          "option_b_id":  "cybersecurity.outsourced",
+          "option_a_label":  "Data privacy governance: Vendors handle privacy under contract",
+          "option_b_label":  "Cybersecurity: Outsourced managed security with periodic audits"
+      },
+      {
+          "code": "Interaction 18",
+          "name":  "A real-time dashboard concentrates data that basic security cannot protect",
+          "effects":  {
+                          "security":  -10,
+                          "privacy":  -5
+                      },
+          "justification":  "A real-time dashboard concentrates sensitive learner data and exposes it to teachers and parents. With basic protections only, the confidentiality risk is much higher than either decision alone [28].",
+          "assumption":  "Assumes parents and teachers access the dashboard through ordinary accounts.",
+          "concepts":  [
+                           "T3 Privacy and data",
+                           "T4 Cybersecurity"
+                       ],
+          "option_a_id":  "progress.dashboard",
+          "option_b_id":  "cybersecurity.basic",
+          "option_a_label":  "Learner progress reporting: Real-time dashboard with early-warning alerts",
+          "option_b_label":  "Cybersecurity: Basic protections left to each school or user"
+      },
+      {
+          "code": "Interaction 19",
+          "name":  "Online only with learner-owned devices",
+          "effects":  {
+                          "fairness":  -10
+                      },
+          "justification":  "Learners without a device and without a connection are excluded twice.",
+          "assumption":  "Poorer households have fewer devices and weaker signal.",
+          "limitation":  "Overlap between the two groups varies.",
+          "option_a_id":  "connectivity.online",
+          "option_b_id":  "devices.byod",
+          "option_a_label":  "Connectivity model: Online only",
+          "option_b_label":  "Gadgets and devices: Learners use their own devices"
+      },
+      {
+          "code": "Interaction 20",
+          "name":  "Live sessions on online-only access",
+          "effects":  {
+                          "fairness":  -5
+                      },
+          "justification":  "Fixed live sessions on a connection-only platform shut out learners with weak signal or shared devices.",
+          "assumption":  "Live sessions need steady bandwidth at set times.",
+          "limitation":  "Bandwidth needs depend on the tools used.",
+          "option_a_id":  "interaction.sync",
+          "option_b_id":  "connectivity.online",
+          "option_a_label":  "Student-teacher interaction: Live (synchronous) sessions",
+          "option_b_label":  "Connectivity model: Online only"
+      },
+      {
+          "code": "Interaction 21",
+          "name":  "Regional content works best offline",
+          "effects":  {
+                          "fairness":  5
+                      },
+          "justification":  "Localised, cached content reaches learners who are both language minorities and poorly connected.",
+          "assumption":  "Both groups overlap in remote areas.",
+          "limitation":  "Overlap varies.",
+          "option_a_id":  "language.regional",
+          "option_b_id":  "connectivity.cached",
+          "option_a_label":  "Language of instruction and content: Localised content in regional languages",
+          "option_b_label":  "Connectivity model: Offline with periodic sync"
+      },
+      {
+          "code": "Interaction 22",
+          "name":  "Live sessions without technical help",
+          "effects":  {
+                          "efficiency":  -10,
+                          "fairness":  -5
+                      },
+          "justification":  "A failed login or dropped connection in a live session has no quick fix, so the lesson is lost for the learners least able to recover.",
+          "assumption":  "Live sessions have fixed times and cannot be repeated.",
+          "limitation":  "Failure rates depend on devices and connections.",
+          "option_a_id":  "interaction.sync",
+          "option_b_id":  "training.none",
+          "option_a_label":  "Student-teacher interaction: Live (synchronous) sessions",
+          "option_b_label":  "Learners and teachers training: No dedicated training or tutorials"
+      },
+      {
+          "code": "Interaction 23",
+          "name":  "Tutoring with a progress dashboard",
+          "effects":  {
+                          "efficiency":  5
+                      },
+          "justification":  "Early-warning alerts tell tutors who needs help, so tiered support reaches the right learners sooner.",
+          "assumption":  "Alerts are acted on in a timely way.",
+          "limitation":  "Alert quality is not modelled.",
+          "option_a_id":  "tutoring.tiered",
+          "option_b_id":  "progress.dashboard",
+          "option_a_label":  "Tutoring and one-on-one academic support: One-on-one tutoring for learners with the greatest need, with progress tracked",
+          "option_b_label":  "Learner progress reporting: Real-time dashboard with early-warning alerts"
+      }
   ],
   "team": [
     {
       "name": "Raenalyn Gabrielle Biagtan",
       "role_title": "",
-      "contribution": "Added and refined decision variables, defined consequence scores, weights, interactions, compiled supporting evidence and assumptions, and finalized model calculations."
+      "contribution": "Prototyped the scoring model in Excel, formulating and refining decision variables, consequence scores, weights, interactions, assumptions, and supporting evidence, to serve as the foundation for the web simulator."
     },
     {
       "name": "Michael Ross Buela",
@@ -3059,12 +3343,12 @@ window.SIM_DATA = {
     {
       "name": "Sunrise Galan",
       "role_title": "",
-      "contribution": "Added and refined decision variables, defined consequence scores, weights, interactions, compiled supporting evidence and assumptions, finalized model calculations, and updated the simulator UI (scrollable decision panel and project disclosures)"
+      "contribution": "Prototyped the scoring model in Excel, formulating and refining decision variables, consequence scores, weights, interactions, assumptions, and supporting evidence, to serve as the foundation for the web simulator; Updated the web simulator UI (scrollable decision panel, score change indicators, preset best for consequences buttons, interactions, and disclosures)"
     },
     {
       "name": "Cayle Sam Panganiban",
       "role_title": "",
-      "contribution": "Added and refined decision variables, defined consequence scores, weights, interactions, compiled supporting evidence and assumptions, and finalized model calculations."
+      "contribution": "Prototyped the scoring model in Excel, formulating and refining decision variables, consequence scores, weights, interactions, assumptions, and supporting evidence, to serve as the foundation for the web simulator."
     }
   ],
   "ai": {

@@ -55,7 +55,10 @@
         return sel;
     }
 
-    /** score = normalized(net of option effects + effects of interactions whose two options are both selected), base_score when net is 0 */
+    /** Option ids that must all be selected for an interaction to fire (two, or three for Interaction 7). */
+    function interactionIds(i) { return [i.option_a_id, i.option_b_id, i.option_c_id].filter(Boolean); }
+    function interactionPair(i) { return [i.option_a_label, i.option_b_label, i.option_c_label].filter(Boolean); }
+    /** score = normalized(net of option effects + effects of interactions whose options are all selected), base_score when net is 0 */
     function calculate(selection) {
         const { base_score, min_score, max_score } = D.settings;
         const selected = new Set(Object.values(selection));
@@ -74,12 +77,12 @@
             });
         });
 
-        const activeInteractions = D.interactions.filter((i) => selected.has(i.option_a_id) && selected.has(i.option_b_id));
+        const activeInteractions = D.interactions.filter((i) => interactionIds(i).every((id) => selected.has(id)));
         activeInteractions.forEach((i) => {
             Object.entries(i.effects || {}).forEach(([k, val]) => {
                 if (!(k in points) || !val) return;
                 points[k] += val;
-                breakdown[k].push({ source: i.name, kind: 'interaction', value: val });
+                breakdown[k].push({ source: i.name, code: i.code, kind: 'interaction', value: val });
             });
         });
 
@@ -164,6 +167,6 @@
         }
     }
 
-    window.Sim = { D, AREA_LABELS, WARNING_ICON, esc, formatEffect, indicatorName, effectChips, linkRefs, evidenceList, defaultSelection, calculate, scoreBand };
+    window.Sim = { D, AREA_LABELS, WARNING_ICON, esc, formatEffect, indicatorName, effectChips, linkRefs, interactionPair, evidenceList, defaultSelection, calculate, scoreBand };
     document.addEventListener('DOMContentLoaded', renderChrome);
 })();
