@@ -59,6 +59,18 @@
         if (!d.classList || !d.classList.contains('decision-group')) return;
         if (d.open) collapsed.delete(d.dataset.group); else collapsed.add(d.dataset.group);
     }, true);
+    let prevScores = null;
+    function signed(n) { return n > 0 ? '+' + n : n < 0 ? '\u2212' + Math.abs(n) : '0'; }
+    function prevHtml(key, score, net) {
+        if (!prevScores) return '';
+        const before = prevScores.scores[key], beforeNet = prevScores.points[key];
+        const dScore = score - before, dNet = net - beforeNet;
+        const cls = dScore > 0 ? 'pos-text' : dScore < 0 ? 'neg-text' : 'muted';
+        const icon = dScore > 0 ? '\u25B2' : dScore < 0 ? '\u25BC' : '\u2013';
+        return '<span class="prev-score xs tabular ' + cls + '" style="font-weight:500;margin-left:auto;margin-right:.5rem" ' +
+            'title="Previous: ' + signed(beforeNet) + ' net points, score ' + before + '%">' +
+            icon + ' ' + signed(dScore) + '% (' + signed(dNet) + ' raw)</span>';
+    }
     function renderResults() {
         const result = S.calculate(selection);
 
@@ -78,7 +90,7 @@
                     '<p class="row total"><span>Score (net ' + formatEffect(result.points[i.key]) + ' of ' + formatEffect(result.bounds[i.key].worst) + ' to ' + formatEffect(result.bounds[i.key].best) + ' possible)</span><span class="tabular">' + score + '</span></p></div>';
             }
             return '<li><button type="button" class="dash-item" data-key="' + esc(i.key) + '" aria-expanded="' + open + '">' +
-                '<span class="dash-row"><span style="font-weight:500">' + esc(i.name) + '</span><span class="tabular" style="font-weight:600">' + score + '</span></span>' +
+                '<span class="dash-row"><span style="font-weight:500">' + esc(i.name) + '</span>' + prevHtml(i.key, score, result.points[i.key]) + '<span class="tabular" style="font-weight:600">' + score + '</span></span>' +
                 '<span class="bar" style="display:block"><div class="' + S.scoreBand(score) + '" style="width:' + pct(score) + '%"></div></span>' +
                 '<span class="area-tag">' + esc(AREA_LABELS[i.area] || i.area) + '</span></button>' + detail + '</li>';
         }).join('');
@@ -111,6 +123,7 @@
 
     document.getElementById('decisions').addEventListener('change', (e) => {
         if (e.target.type !== 'radio') return;
+        { const r = S.calculate(selection); prevScores = { scores: r.scores, points: r.points }; }
         selection[e.target.name] = e.target.value;
         e.target.closest('.options').querySelectorAll('.option').forEach((l) =>
             l.classList.toggle('selected', l.contains(e.target)));
@@ -125,6 +138,7 @@
     });
     document.getElementById('reset').addEventListener('click', () => {
         selection = S.defaultSelection();
+        prevScores = null;
         renderDecisions();
         renderResults();
     });
