@@ -3054,7 +3054,7 @@ window.SIM_DATA = {
     {
       "name": "Lyle Camus",
       "role_title": "",
-      "contribution": ""
+      "contribution": "Developed the website (page structure, navigation, styling and the interactive simulator, model explanation, AI use, team and references pages), reviewed and corrected the References page (completed missing citations and simplified the [Rnn] reference markers to numbers), set the base score to 50, and revised the scoring method to normalize each indicator to its own best and worst possible range, then updated the simulator and How it works page to match"
     },
     {
       "name": "Sunrise Galan",
