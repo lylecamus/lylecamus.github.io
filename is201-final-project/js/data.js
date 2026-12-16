@@ -3044,7 +3044,7 @@ window.SIM_DATA = {
     {
       "name": "Raenalyn Gabrielle Biagtan",
       "role_title": "",
-      "contribution": ""
+      "contribution": "Added and refined decision variables, defined consequence scores, weights, interactions, compiled supporting evidence and assumptions, and finalized model calculations."
     },
     {
       "name": "Michael Ross Buela",
@@ -3059,12 +3059,12 @@ window.SIM_DATA = {
     {
       "name": "Sunrise Galan",
       "role_title": "",
-      "contribution": ""
+      "contribution": "Added and refined decision variables, defined consequence scores, weights, interactions, compiled supporting evidence and assumptions, finalized model calculations, and updated the simulator UI (scrollable decision panel and project disclosures)"
     },
     {
       "name": "Cayle Sam Panganiban",
       "role_title": "",
-      "contribution": ""
+      "contribution": "Added and refined decision variables, defined consequence scores, weights, interactions, compiled supporting evidence and assumptions, and finalized model calculations."
     }
   ],
   "ai": {
@@ -3077,7 +3077,7 @@ window.SIM_DATA = {
       },
       {
         "tool": "Kiro (AI coding assistant)",
-        "purpose": "Drafting scenario content, indicator and option wording, and candidate references for the model.",
+        "purpose": "Drafting scenario content, indicator and option wording containing 6 starter decisions (expanded by the group with 21 additional decisions variables).",
         "scope": "Draft text and starting values"
       }
     ],
