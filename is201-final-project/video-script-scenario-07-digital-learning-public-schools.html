@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Video Script: Digital Learning for Public Schools: A Unified DepEd Platform, Including Geographically Isolated Communities</title><style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;color:#1f2937}
+h1{font-size:1.7rem;line-height:1.25}h2{margin-top:2.2rem;border-bottom:2px solid #e5e7eb;padding-bottom:.3rem}h3{margin-top:1.5rem}
+blockquote{margin:1rem 0;padding:.4rem 1rem;border-left:4px solid #2563eb;background:#eff6ff;border-radius:0 6px 6px 0}
+blockquote p{margin:.6rem 0}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}th,td{border:1px solid #d1d5db;padding:.4rem .6rem;text-align:left;vertical-align:top}th{background:#f3f4f6}
+code{background:#f3f4f6;padding:.1rem .3rem;border-radius:4px;font-size:.9em}
+mark{background:#fef08a;padding:0 .15rem;border-radius:3px}
+hr{border:0;border-top:1px solid #e5e7eb;margin:2rem 0}
+ul{padding-left:1.4rem}li input{margin-right:.4rem}
+@media print{body{max-width:none;margin:0}blockquote{break-inside:avoid}}
+</style></head><body>
+<h1>Video Script: Digital Learning for Public Schools: A Unified DepEd Platform, Including Geographically Isolated Communities</h1>
+<p><strong>Team:</strong> Ethics Across Borders<br />
+<strong>Course:</strong> IS 201 Final Group Project<br />
+<strong>Target length:</strong> about 11 minutes (the requirement is 10 to 12)<br />
+<strong>Estimated narration:</strong> about 1,570 spoken words, roughly 10.4 minutes at 150 words per minute, plus about a minute for on-screen actions. If the final recording runs past 12 minutes, shorten Sections 2 and 3 first.<br />
+<strong>Source of facts and numbers:</strong> <code>is201-final-project/js/data.js</code> (scenario 7 data) and the live model in <code>js/common.js</code></p>
+<p>Words in <code><mark>[brackets]</mark></code> are things to fill in or confirm before recording. Demo scores come from the model as it stands in <code>data.js</code>. If the group changes any value, run each demo again and update the numbers.</p>
+<h2>Speakers and timing</h2>
+<p>Every member speaks and appears on camera. Sunrise Galan opens the video, names the group and scenario, and hands each section to a teammate. Suggested split (swap names as you like):</p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Section</th>
+<th>Speaker</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00 to 1:00</td>
+<td>1. Introduction and member assignments</td>
+<td>Sunrise Galan</td>
+</tr>
+<tr>
+<td>1:00 to 2:15</td>
+<td>2. Scenario, context and stakeholders</td>
+<td>Michael Ross Buela</td>
+</tr>
+<tr>
+<td>2:15 to 4:00</td>
+<td>3. Variables and indicators</td>
+<td>Raenalyn Gabrielle Biagtan</td>
+</tr>
+<tr>
+<td>4:00 to 5:30</td>
+<td>4. The model and its justification</td>
+<td>Cayle Sam Panganiban</td>
+</tr>
+<tr>
+<td>5:30 to 8:45</td>
+<td>5. Live demo</td>
+<td>Lyle Camus (5a, 5b, 5c), Sunrise Galan (5d, 5e)</td>
+</tr>
+<tr>
+<td>8:45 to 9:45</td>
+<td>6. Explanations, transparency, references and AI use</td>
+<td>Lyle Camus</td>
+</tr>
+<tr>
+<td>9:45 to 10:45</td>
+<td>7. Insights and limitations</td>
+<td>Michael Ross Buela</td>
+</tr>
+<tr>
+<td>10:45 to 11:15</td>
+<td>8. Closing</td>
+<td>Sunrise Galan, then each member</td>
+</tr>
+</tbody>
+</table>
+<p>Why this split: Raenalyn, Sunrise and Cayle built the Excel scoring model, so Raenalyn and Cayle explain the variables and the model. Lyle built the website, so he runs the live demo and the transparency pages. Sunrise built the preset buttons and score-change indicators, so she demos the presets.</p>
+<hr />
+<h2>Before recording</h2>
+<ul>
+<li><input type="checkbox"> Open the live site at <code><mark>[https://lylecamus.github.io/is201-final-project/ — confirm]</mark></code> in a clean browser window at 100% zoom.</li>
+<li><input type="checkbox"> Open these tabs in order: <code>index.html</code> (Overview), <code>simulator.html</code>, <code>how-it-works.html</code>, <code>references.html</code> (it holds References, AI Use and Team).</li>
+<li><input type="checkbox"> Press <strong>Reset to defaults</strong> on the simulator so the dashboard shows the starting state.</li>
+<li><input type="checkbox"> Confirm every member's contribution shows under Team contributions on <code>references.html</code>. <strong>Michael Ross Buela's contribution is blank in <code>data.js</code> right now. Fill it in before recording.</strong></li>
+<li><input type="checkbox"> Confirm the AI Use section says only what the group actually did.</li>
+<li><input type="checkbox"> Add the YouTube video ID to <code>settings.video_id</code> in <code>data.js</code> after upload so the Overview page embeds the video.</li>
+<li><input type="checkbox"> Test the microphone and record a 10 second sample.</li>
+</ul>
+<hr />
+<h2>1. Introduction and member assignments (0:00 to 1:00)</h2>
+<p><strong>Speaker: Sunrise Galan.</strong> <em>On screen: Overview page, with the Group list visible.</em></p>
+<blockquote>
+<p>Good day. I am Sunrise Galan, and this is our video for the IS 201 final group project. Our group is called Ethics Across Borders. We are five students: Lyle Camus, Michael Ross Buela, Raenalyn Gabrielle Biagtan, Cayle Sam Panganiban, and me.</p>
+<p>Our project is the Technology and Society Ethics Simulator. You change technology decisions, and a rule-based model calculates their effects on equity, governance, privacy, security and sustainability.</p>
+<p>Our chosen scenario is "Digital Learning for Public Schools: A Unified DepEd Platform, Including Geographically Isolated Communities". Our guiding question is: how can technological decisions be modeled to show their consequences for equity, governance and sustainability?</p>
+<p>Here is who does what. Michael presents the scenario and stakeholders. Raenalyn explains the decisions and indicators. Cayle explains the model and its justification. Lyle runs the live demo, and I join him for the presets. Lyle then shows our transparency pages, and Michael closes with insights and limitations. Michael, please start us off.</p>
+</blockquote>
+<p><em>Action: show the Group list on the Overview page for about five seconds while naming the members. Gesture or cut to each member as they are named.</em></p>
+<hr />
+<h2>2. Scenario, context and stakeholders (1:00 to 2:15)</h2>
+<p><strong>Speaker: Michael Ross Buela.</strong> <em>On screen: Overview page. Scroll slowly to Context, then Stakeholders.</em></p>
+<blockquote>
+<p>Thank you, Sunrise. The Department of Education, or DepEd, plans one digital learning platform for all public schools, including island, mountain and indigenous community schools with poor connectivity. You advise DepEd on 21 decisions in six groups: access and technology, content and pedagogy, capacity and support, student wellbeing, learner progress, and platform governance.</p>
+<p>The Philippines has thousands of public schools across 7,000 islands. Some are in cities with fibre internet. Others are in geographically isolated and disadvantaged areas, called GIDA, with intermittent mobile signal and shared devices. The pandemic showed how online learning left many learners behind, and the 2022 PISA results showed low learning levels. Learner data belongs to minors and is protected by RA 10173 and child protection rules. <mark>[Confirm every factual claim in this paragraph against the References page before recording, or remove it.]</mark></p>
+<p>Our stakeholders are: learners, including indigenous and island learners; public school teachers and school heads; parents, barangays and local governments; DepEd central, regional and division offices; platform vendors, telecom providers and developers; and the National Privacy Commission, the Commission on Audit and child rights groups. These groups want different things, so the decisions create trade-offs and not a single right answer.</p>
+</blockquote>
+<p><em>Action: pause on the hypothetical-values notice on the Overview page, if shown.</em></p>
+<blockquote>
+<p>One more point. Every score and weight in this simulator is hypothetical. They illustrate trade-offs. They are not measurements, and we label them as such throughout the site.</p>
+</blockquote>
+<hr />
+<h2>3. Variables and indicators (2:15 to 4:00)</h2>
+<p><strong>Speaker: Raenalyn Gabrielle Biagtan.</strong> <em>On screen: Simulator page, decisions panel on the left.</em></p>
+<blockquote>
+<p>The simulator has 21 decision variables, grouped into six sections. Between them they offer 58 options, and every decision has at least two. Access and Technology covers devices, connectivity and accessibility. Content and Pedagogy covers language, materials, assessment, and grading, including whether AI helps grade.</p>
+</blockquote>
+<p><em>Action: expand and collapse each decision group as it is named. Point to one decision card in each.</em></p>
+<blockquote>
+<p>The other four groups cover training and support, student wellbeing, progress reporting, and platform governance, including data privacy and cybersecurity.</p>
+<p>The dashboard measures six consequence indicators, each scored from 0 to 100. Equity of Access, Governance and Learner Rights, and Energy and E-waste cover the three required areas: equity and social justice, technology governance and responsible innovation, and computing and sustainability. We added Learner Data Privacy, Child Safety and Security, and Learning Support Effectiveness.</p>
+<p>Privacy and cybersecurity are the two additional areas the project requires. Choices that collect more data, or protect it less, lower those indicators. Artificial intelligence enters through the grading decision.</p>
+<p>Each indicator has a plain-language interpretation. A score below 40 on Equity of Access suggests the platform mainly serves well-connected schools.</p>
+</blockquote>
+<p><em>Action: click or scroll to the Equity of Access indicator and point to its interpretation text.</em></p>
+<hr />
+<h2>4. The model and its justification (4:00 to 5:30)</h2>
+<p><strong>Speaker: Cayle Sam Panganiban.</strong> <em>On screen: How it works page, Calculation method section.</em></p>
+<blockquote>
+<p>Our model is rule-based. Every indicator starts at 50. Each option you pick adds or subtracts points, from minus 20 to plus 20. When two options in a known interaction are both chosen, an extra effect is added. Finally, the net points are scaled to each indicator's own best and worst possible total, so 50 means no net effect, 100 is the best possible and 0 the worst.</p>
+<p>Several decisions change the same indicator, and no option is best on everything. Take the connectivity decision. "Online only" lowers Equity of Access by 15, but raises Energy and E-waste by 10 and Learning Support Effectiveness by 15. "Offline with periodic sync" raises Equity of Access by 15, and also gives plus 15 on the other two.</p>
+</blockquote>
+<p><em>Action: scroll to the Decision rules table and show the connectivity rows.</em></p>
+<blockquote>
+<p>Every value is justified. Each option shows its evidence, trade-off, gains and losses, and how its weight was set. The weights are group judgement informed by the cited literature, not measured data. The References page lists 65 numbered sources.</p>
+<p>We have 23 interactions, each with a justification, an assumption and a limitation.</p>
+</blockquote>
+<p><em>Action: scroll to Variable interactions. Read two out loud.</em></p>
+<blockquote>
+<p>"Online only with learner-owned devices" applies when connectivity is "Online only" and devices are "Learners use their own devices". It lowers Equity of Access by 10, because learners without a device and without a connection are excluded twice.</p>
+<p>"Every extra tool is another processor of minors' data" applies when we provide required and supplemental tools but have only general consent at enrolment and no privacy officer. It lowers Learner Data Privacy by 10 and Governance and Learner Rights by 5, because without a Data Protection Officer DepEd cannot show lawful, accountable processing under RA 10173.</p>
+<p><mark>[Check these legal references against the final reference list before recording.]</mark></p>
+</blockquote>
+<hr />
+<h2>5. Live demo: how decisions change outcomes (5:30 to 8:45)</h2>
+<p><em>On screen: Simulator page. Press </em><em>Reset to defaults</em><em> first. Narrate each change aloud so the viewer can follow the numbers.</em></p>
+<h3>5a. Starting point (Lyle Camus)</h3>
+<blockquote>
+<p>Thank you, Cayle. This is the starting state. Learners use their own devices, connectivity is online only, the interface is basic and visual-only, and there is no dedicated training. Progress uses a real-time dashboard, and cybersecurity is left to each school or user.</p>
+<p>The scores are Equity of Access 31, Governance and Learner Rights 55, Energy and E-waste 73, Learner Data Privacy 60, Child Safety and Security 46, and Learning Support Effectiveness 65. Five interactions are already active.</p>
+</blockquote>
+<p><em>Expected: Equity of Access 31, Governance &amp; Learner Rights 55, Energy &amp; E-waste 73, Learner Data Privacy 60, Child Safety &amp; Security 46, Learning Support Effectiveness 65. 5 interactions: Required tools alone do not meet every learner's needs; A real-time dashboard concentrates data that basic security cannot protect; Online only with learner-owned devices; Live sessions on online-only access; Live sessions without technical help.</em></p>
+<h3>5b. One change, with interactions (Lyle Camus)</h3>
+<blockquote>
+<p>Now I change one decision: connectivity from "Online only" to "Offline with periodic sync".</p>
+<p>Equity of Access rises from 31 to 42, and Energy and E-waste rises from 73 to 75. But Governance and Learner Rights falls from 55 to 53.</p>
+</blockquote>
+<p><em>Action: point to the score-change indicators beside each score, then scroll to the triggered interactions.</em></p>
+<blockquote>
+<p>Look at the interactions. Two disappeared: "Online only with learner-owned devices" and "Live sessions on online-only access". One new one appeared: "Real-time dashboards mislead when learners are offline". That new interaction is why governance went down. The same choice has a different effect depending on what else was chosen.</p>
+</blockquote>
+<p><em>Expected: Equity of Access 42, Governance &amp; Learner Rights 53, Energy &amp; E-waste 75, Learner Data Privacy 60, Child Safety &amp; Security 46, Learning Support Effectiveness 64. 4 interactions: Required tools alone do not meet every learner's needs; Real-time dashboards mislead when learners are offline; A real-time dashboard concentrates data that basic security cannot protect; Live sessions without technical help.</em></p>
+<h3>5c. Adding a second change (Lyle Camus)</h3>
+<blockquote>
+<p>Next I also change devices to "DepEd issues devices to learners".</p>
+<p>Equity of Access rises again, from 42 to 50, and Child Safety and Security rises from 46 to 53. Energy and E-waste falls from 75 to 69, because issued devices add e-waste. A fifth interaction switches on: "Issued devices widen who can use the LMS".</p>
+</blockquote>
+<p><em>Expected: Equity of Access 50, Governance &amp; Learner Rights 53, Energy &amp; E-waste 69, Learner Data Privacy 60, Child Safety &amp; Security 53, Learning Support Effectiveness 64. 5 interactions: Issued devices widen who can use the LMS (offline-cached); Required tools alone do not meet every learner's needs; Real-time dashboards mislead when learners are offline; A real-time dashboard concentrates data that basic security cannot protect; Live sessions without technical help.</em></p>
+<h3>5d. The presets (Sunrise Galan)</h3>
+<blockquote>
+<p>Thanks, Lyle. I added preset buttons to the simulator. Each one picks the options that maximize one indicator. I will press "Best for Equity of Access".</p>
+<p>Equity of Access reaches 100 and Learning Support Effectiveness reaches 99. But Learner Data Privacy drops to 33 and Energy and E-waste to 38. Nine interactions are active.</p>
+<p>Now compare "Best for Energy and E-waste". Energy reaches 100, but Equity of Access falls to 33 and Learning Support Effectiveness to 56. The best result on one indicator costs another.</p>
+</blockquote>
+<p><em>Action: press "Best for Equity of Access", read the scores, then press "Best for Energy &amp; E-waste" and read those.</em></p>
+<p><em>Expected (Best for Equity of Access): Equity of Access 100, Governance &amp; Learner Rights 66, Energy &amp; E-waste 38, Learner Data Privacy 33, Child Safety &amp; Security 61, Learning Support Effectiveness 99. 9 interactions.</em><br />
+<em>Expected (Best for Energy &amp; E-waste): Equity of Access 33, Governance &amp; Learner Rights 52, Energy &amp; E-waste 100, Learner Data Privacy 76, Child Safety &amp; Security 57, Learning Support Effectiveness 56. 1 interaction.</em></p>
+<h3>5e. A balanced design (Sunrise Galan)</h3>
+<blockquote>
+<p>No preset is simply right, so a decision maker might start from one and repair its weak spots. I press "Best for Equity of Access" again, then make three changes: learner progress to "Periodic reports with scheduled check-ins", data privacy governance to "Privacy by design with a Data Protection Officer", and cybersecurity to "Centralised baseline with incident response".</p>
+<p>Equity of Access stays at 100 and Learning Support Effectiveness stays at 99. Governance and Learner Rights rises from 66 to 84, Learner Data Privacy from 33 to 58, and Child Safety and Security from 61 to 80. Interactions fall from nine to four. Energy and E-waste is still 38. This design gives up energy, and the dashboard shows where.</p>
+</blockquote>
+<p><em>Expected: Equity of Access 100, Governance &amp; Learner Rights 84, Energy &amp; E-waste 38, Learner Data Privacy 58, Child Safety &amp; Security 80, Learning Support Effectiveness 99. 4 interactions: Issued devices widen who can use the LMS (offline-cached); Offline, asynchronous and issued devices reinforce each other; Language and accessibility together create inclusion; Teacher-localised materials work best with language support.</em></p>
+<hr />
+<h2>6. Explanations, transparency, references and AI use (8:45 to 9:45)</h2>
+<p><strong>Speaker: Lyle Camus.</strong> <em>On screen: bottom of Simulator page, then How it works, then <code>references.html</code>.</em></p>
+<blockquote>
+<p>Below the dashboard, the simulator explains the ethical consequences of each choice you made. It shows which indicators a choice raises or lowers, and when an interaction applies, it explains why.</p>
+</blockquote>
+<p><em>Action: scroll through two explanation cards.</em></p>
+<blockquote>
+<p>The How it works page makes the whole model visible: the calculation method, every effect value, every interaction, and our assumptions and limitations. It also shows a worked example step by step. The References page lists 65 sources.</p>
+<p>We also publish a Declaration of AI Use on the same page. We used Kiro, an AI coding assistant, to help write and debug the website code and automated tests, and to draft starter scenario text, indicator wording and option wording. <mark>[Edit to match what the group did.]</mark> The group is responsible for the model. We verify every source, justify every rule and weight, and validate the results. Scores come only from the published rules. <mark>[Say this only if the group has done it.]</mark></p>
+</blockquote>
+<p><em>Action: show the AI Use section of <code>references.html</code> for a few seconds, then scroll to Team contributions.</em></p>
+<hr />
+<h2>7. Insights and limitations (9:45 to 10:45)</h2>
+<p><strong>Speaker: Michael Ross Buela.</strong> <em>On screen: How it works, assumptions and limitations section.</em></p>
+<blockquote>
+<p>What did we learn? First, no option wins everywhere. Each "Best for" preset reaches 100 only on its own indicator, and the lowest score we found on the others was 25. Second, interactions matter as much as single choices. Best for Equity of Access triggers nine interactions, and the starting state triggers five, so the scores cannot be read off any one option alone. Third, the connectivity decision alone swings Equity of Access by 30 points between its two options, minus 15 for "Online only" against plus 15 for "Offline with periodic sync", before any interaction applies.</p>
+<p>Now the limits. Philippine legal and program details are simplified, and the model is not legal advice. Learning outcomes such as test scores are not modelled, only access and safeguards. The model illustrates trade-offs and does not predict outcomes. Weights are hypothetical group judgements, and only the interactions we listed are considered.</p>
+<p>That is why the values are labelled hypothetical across the site, and why each rule has a justification that anyone can read and challenge.</p>
+</blockquote>
+<hr />
+<h2>8. Closing (10:45 to 11:15)</h2>
+<p><strong>Speaker: Sunrise Galan, then each member.</strong> <em>On screen: Team contributions section of <code>references.html</code>.</em></p>
+<blockquote>
+<p>Thank you for watching. The simulator is live at <code><mark>[URL]</mark></code>. Here is what each of us contributed.</p>
+</blockquote>
+<p><em>Each member says one line while their card is shown. The lines below come from the Team contributions on the site. Edit to match what each person did.</em></p>
+<ul>
+<li><strong>Lyle Camus:</strong> Developed the website and the interactive simulator, revised the scoring method to normalize each indicator to its own best and worst range, and reviewed and corrected the References page.</li>
+<li><strong>Michael Ross Buela:</strong> <code><mark>[One sentence. His contribution is blank on the site, so fill in both.]</mark></code></li>
+<li><strong>Sunrise Galan:</strong> Helped build the Excel scoring model and updated the simulator interface with scrollable decisions, score-change indicators and preset buttons.</li>
+<li><strong>Cayle Sam Panganiban:</strong> Helped build the Excel scoring model, including variables, scores, weights, interactions, assumptions and evidence.</li>
+<li><strong>Raenalyn Gabrielle Biagtan:</strong> Helped build the Excel scoring model, including variables, scores, weights, interactions, assumptions and evidence.</li>
+</ul>
+<blockquote>
+<p>Thank you.</p>
+</blockquote>
+<hr />
+<h2>Checklist coverage</h2>
+<table>
+<thead>
+<tr>
+<th>Video must cover</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scenario and context</td>
+<td>Sections 1 and 2</td>
+</tr>
+<tr>
+<td>Variables and indicators</td>
+<td>Section 3</td>
+</tr>
+<tr>
+<td>Model and its justification</td>
+<td>Section 4</td>
+</tr>
+<tr>
+<td>How different decisions change outcomes</td>
+<td>Section 5</td>
+</tr>
+<tr>
+<td>Insights and limitations</td>
+<td>Section 7</td>
+</tr>
+<tr>
+<td>Every member appears and contributes</td>
+<td>Sections 1 to 8, with a line each in Section 8</td>
+</tr>
+</tbody>
+</table>
+<p>Items the video cannot show on their own: publishing the website, uploading to YouTube, and submitting by <code><mark>[deadline]</mark></code>.</p>
+<h2>After recording</h2>
+<ul>
+<li><input type="checkbox"> Check the length is between 10:00 and 12:00.</li>
+<li><input type="checkbox"> Check that every member is on camera and speaks.</li>
+<li><input type="checkbox"> Check that the numbers on screen match the narration.</li>
+<li><input type="checkbox"> Upload to YouTube with a clear title, for example "Ethics Across Borders: Digital Learning for Public Schools (IS 201)". Test the link while logged out.</li>
+<li><input type="checkbox"> Add the video ID to <code>settings.video_id</code> in <code>data.js</code>, then add the video link and the website link to the submission.</li>
+</ul>
+</body></html>
