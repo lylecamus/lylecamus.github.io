@@ -3333,7 +3333,7 @@ window.SIM_DATA = {
     {
       "name": "Michael Ross Buela",
       "role_title": "",
-      "contribution": "Conducted manual testing of the simulator's functionality, decision options, score calculations, preset selections, and reset functionality. Reviewed the application for potential security issues, exposed sensitive information, and unsafe client-side practices."
+      "contribution": "Edited and enhanced the project video through trimming, arranging clips, and improving presentation. Conducted manual testing of the simulator's functionality, decision options, and overall usability."
     },
     {
       "name": "Lyle Camus",
