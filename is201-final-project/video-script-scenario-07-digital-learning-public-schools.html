@@ -15,8 +15,8 @@ ul{padding-left:1.4rem}li input{margin-right:.4rem}
 <p><strong>Team:</strong> Ethics Across Borders<br />
 <strong>Course:</strong> IS 201 Final Group Project<br />
 <strong>Target length:</strong> about 11 minutes (the requirement is 10 to 12)<br />
-<strong>Estimated narration:</strong> about 1,570 spoken words, roughly 10.4 minutes at 150 words per minute, plus about a minute for on-screen actions. If the final recording runs past 12 minutes, shorten Sections 2 and 3 first.<br />
-<strong>Source of facts and numbers:</strong> <code>is201-final-project/js/data.js</code> (scenario 7 data) and the live model in <code>js/common.js</code></p>
+<strong>Estimated narration:</strong> about 1,590 spoken words, roughly 10.6 minutes at 150 words per minute, plus about a minute for on-screen actions. If the final recording runs past 12 minutes, shorten Sections 2 and 3 first.<br />
+<strong>Source of facts and numbers:</strong> <code>is201-final-project/js/data.js</code> (scenario 7 data) and the live model in <code>js/common.js</code>. Checked against the system as of commit <code>ce9aad9</code> (Dec 17, 2026). <code>data.js</code> and <code>common.js</code> last changed Dec 16, 2026.</p>
 <p>Words in <code><mark>[brackets]</mark></code> are things to fill in or confirm before recording. Demo scores come from the model as it stands in <code>data.js</code>. If the group changes any value, run each demo again and update the numbers.</p>
 <h2>Speakers and timing</h2>
 <p>Every member speaks and appears on camera. Sunrise Galan opens the video, names the group and scenario, and hands each section to a teammate. Suggested split (swap names as you like):</p>
@@ -77,7 +77,8 @@ ul{padding-left:1.4rem}li input{margin-right:.4rem}
 <ul>
 <li><input type="checkbox"> Open the live site at <code><mark>[https://lylecamus.github.io/is201-final-project/ — confirm]</mark></code> in a clean browser window at 100% zoom.</li>
 <li><input type="checkbox"> Open these tabs in order: <code>index.html</code> (Overview), <code>simulator.html</code>, <code>how-it-works.html</code>, <code>references.html</code> (it holds References, AI Use and Team).</li>
-<li><input type="checkbox"> Press <strong>Reset to defaults</strong> on the simulator so the dashboard shows the starting state.</li>
+<li><input type="checkbox"> Press <strong>Reset to defaults</strong> on the simulator so the dashboard shows the starting state. Reset clears the score-change markers, so the first change in 5b shows fresh ▲/▼ values.</li>
+<li><input type="checkbox"> The AI Use text on the site mentions "management modules", but this site has no management pages. Edit <code>data.js</code> (<code>ai.uses<mark>[0]</mark>.purpose</code>) so the page and the narration in Section 6 say the same thing.</li>
 <li><input type="checkbox"> Confirm every member's contribution shows under Team contributions on <code>references.html</code>. <strong>Michael Ross Buela's contribution is blank in <code>data.js</code> right now. Fill it in before recording.</strong></li>
 <li><input type="checkbox"> Confirm the AI Use section says only what the group actually did.</li>
 <li><input type="checkbox"> Add the YouTube video ID to <code>settings.video_id</code> in <code>data.js</code> after upload so the Overview page embeds the video.</li>
@@ -85,7 +86,7 @@ ul{padding-left:1.4rem}li input{margin-right:.4rem}
 </ul>
 <hr />
 <h2>1. Introduction and member assignments (0:00 to 1:00)</h2>
-<p><strong>Speaker: Sunrise Galan.</strong> <em>On screen: Overview page, with the Group list visible.</em></p>
+<p><strong>Speaker: Sunrise Galan.</strong> <em>On screen: Overview page, with the Group list and the "21 decisions you control / 6 consequences measured" lists visible.</em></p>
 <blockquote>
 <p>Good day. I am Sunrise Galan, and this is our video for the IS 201 final group project. Our group is called Ethics Across Borders. We are five students: Lyle Camus, Michael Ross Buela, Raenalyn Gabrielle Biagtan, Cayle Sam Panganiban, and me.</p>
 <p>Our project is the Technology and Society Ethics Simulator. You change technology decisions, and a rule-based model calculates their effects on equity, governance, privacy, security and sustainability.</p>
@@ -121,7 +122,7 @@ ul{padding-left:1.4rem}li input{margin-right:.4rem}
 <p><em>Action: click or scroll to the Equity of Access indicator and point to its interpretation text.</em></p>
 <hr />
 <h2>4. The model and its justification (4:00 to 5:30)</h2>
-<p><strong>Speaker: Cayle Sam Panganiban.</strong> <em>On screen: How it works page, Calculation method section.</em></p>
+<p><strong>Speaker: Cayle Sam Panganiban.</strong> <em>On screen: How it works page, Calculation method section. Then the "Decision rules" and "Variable interactions" sections.</em></p>
 <blockquote>
 <p>Our model is rule-based. Every indicator starts at 50. Each option you pick adds or subtracts points, from minus 20 to plus 20. When two options in a known interaction are both chosen, an extra effect is added. Finally, the net points are scaled to each indicator's own best and worst possible total, so 50 means no net effect, 100 is the best possible and 0 the worst.</p>
 <p>Several decisions change the same indicator, and no option is best on everything. Take the connectivity decision. "Online only" lowers Equity of Access by 15, but raises Energy and E-waste by 10 and Learning Support Effectiveness by 15. "Offline with periodic sync" raises Equity of Access by 15, and also gives plus 15 on the other two.</p>
@@ -143,15 +144,16 @@ ul{padding-left:1.4rem}li input{margin-right:.4rem}
 <h3>5a. Starting point (Lyle Camus)</h3>
 <blockquote>
 <p>Thank you, Cayle. This is the starting state. Learners use their own devices, connectivity is online only, the interface is basic and visual-only, and there is no dedicated training. Progress uses a real-time dashboard, and cybersecurity is left to each school or user.</p>
-<p>The scores are Equity of Access 31, Governance and Learner Rights 55, Energy and E-waste 73, Learner Data Privacy 60, Child Safety and Security 46, and Learning Support Effectiveness 65. Five interactions are already active.</p>
+<p>The scores are Equity of Access 31, Governance and Learner Rights 55, Energy and E-waste 73, Learner Data Privacy 60, Child Safety and Security 46, and Learning Support Effectiveness 65. Five interactions are already active, and Equity of Access sits in the low range, below 40.</p>
 </blockquote>
+<p><em>Action: scroll down once to show the "Warning" banner, which names Equity of Access as low, and the interactions list under "Interactions triggered by your combination", then scroll back up.</em></p>
 <p><em>Expected: Equity of Access 31, Governance &amp; Learner Rights 55, Energy &amp; E-waste 73, Learner Data Privacy 60, Child Safety &amp; Security 46, Learning Support Effectiveness 65. 5 interactions: Required tools alone do not meet every learner's needs; A real-time dashboard concentrates data that basic security cannot protect; Online only with learner-owned devices; Live sessions on online-only access; Live sessions without technical help.</em></p>
 <h3>5b. One change, with interactions (Lyle Camus)</h3>
 <blockquote>
 <p>Now I change one decision: connectivity from "Online only" to "Offline with periodic sync".</p>
 <p>Equity of Access rises from 31 to 42, and Energy and E-waste rises from 73 to 75. But Governance and Learner Rights falls from 55 to 53.</p>
 </blockquote>
-<p><em>Action: point to the score-change indicators beside each score, then scroll to the triggered interactions.</em></p>
+<p><em>Action: point to the ▲/▼ score-change markers beside each score (for example "▲ +11%" on Equity of Access), then scroll to "Interactions triggered by your combination".</em></p>
 <blockquote>
 <p>Look at the interactions. Two disappeared: "Online only with learner-owned devices" and "Live sessions on online-only access". One new one appeared: "Real-time dashboards mislead when learners are offline". That new interaction is why governance went down. The same choice has a different effect depending on what else was chosen.</p>
 </blockquote>
@@ -165,10 +167,10 @@ ul{padding-left:1.4rem}li input{margin-right:.4rem}
 <h3>5d. The presets (Sunrise Galan)</h3>
 <blockquote>
 <p>Thanks, Lyle. I added preset buttons to the simulator. Each one picks the options that maximize one indicator. I will press "Best for Equity of Access".</p>
-<p>Equity of Access reaches 100 and Learning Support Effectiveness reaches 99. But Learner Data Privacy drops to 33 and Energy and E-waste to 38. Nine interactions are active.</p>
+<p>Equity of Access reaches 100 and Learning Support Effectiveness reaches 99. But Learner Data Privacy drops to 33 and Energy and E-waste to 38. Nine interactions are active, and the warning banner now flags Learner Data Privacy and Energy and E-waste as low.</p>
 <p>Now compare "Best for Energy and E-waste". Energy reaches 100, but Equity of Access falls to 33 and Learning Support Effectiveness to 56. The best result on one indicator costs another.</p>
 </blockquote>
-<p><em>Action: press "Best for Equity of Access", read the scores, then press "Best for Energy &amp; E-waste" and read those.</em></p>
+<p><em>Action: press "Best for Equity of Access" in the Preset choices row, read the scores and the warning banner, then press "Best for Energy &amp; E-waste" and read those. The ▲/▼ markers show the change from the previous state.</em></p>
 <p><em>Expected (Best for Equity of Access): Equity of Access 100, Governance &amp; Learner Rights 66, Energy &amp; E-waste 38, Learner Data Privacy 33, Child Safety &amp; Security 61, Learning Support Effectiveness 99. 9 interactions.</em><br />
 <em>Expected (Best for Energy &amp; E-waste): Equity of Access 33, Governance &amp; Learner Rights 52, Energy &amp; E-waste 100, Learner Data Privacy 76, Child Safety &amp; Security 57, Learning Support Effectiveness 56. 1 interaction.</em></p>
 <h3>5e. A balanced design (Sunrise Galan)</h3>
