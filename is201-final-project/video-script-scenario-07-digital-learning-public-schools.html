@@ -15,7 +15,7 @@ ul{padding-left:1.4rem}li input{margin-right:.4rem}
 <p><strong>Team:</strong> Ethics Across Borders<br />
 <strong>Course:</strong> IS 201 Final Group Project<br />
 <strong>Target length:</strong> about 11 minutes (the requirement is 10 to 12)<br />
-<strong>Estimated narration:</strong> about 1,590 spoken words, roughly 10.6 minutes at 150 words per minute, plus about a minute for on-screen actions. If the final recording runs past 12 minutes, shorten Sections 2 and 3 first.<br />
+<strong>Estimated narration:</strong> about 1,630 spoken words, roughly 10.9 minutes at 150 words per minute, plus about a minute for on-screen actions. If the final recording runs past 12 minutes, shorten Sections 2 and 3 first.<br />
 <strong>Source of facts and numbers:</strong> <code>is201-final-project/js/data.js</code> (scenario 7 data) and the live model in <code>js/common.js</code>. Checked against the system as of commit <code>ce9aad9</code> (Dec 17, 2026). <code>data.js</code> and <code>common.js</code> last changed Dec 16, 2026.</p>
 <p>Words in <code><mark>[brackets]</mark></code> are things to fill in or confirm before recording. Demo scores come from the model as it stands in <code>data.js</code>. If the group changes any value, run each demo again and update the numbers.</p>
 <h2>Speakers and timing</h2>
@@ -122,9 +122,11 @@ ul{padding-left:1.4rem}li input{margin-right:.4rem}
 <p><em>Action: click or scroll to the Equity of Access indicator and point to its interpretation text.</em></p>
 <hr />
 <h2>4. The model and its justification (4:00 to 5:30)</h2>
-<p><strong>Speaker: Lyle Camus.</strong> <em>On screen: How it works page, Calculation method section. Then the "Decision rules" and "Variable interactions" sections.</em></p>
+<p><strong>Speaker: Lyle Camus.</strong> <em>On screen: How it works page. Start at the top with "How the simulator works at a glance" (six steps and the Worked example card). Then show "Calculation method", "Decision rules" and "Variable interactions".</em></p>
 <blockquote>
 <p>Our model is rule-based. Every indicator starts at 50. Each option you pick adds or subtracts points, from minus 20 to plus 20. When two options in a known interaction are both chosen, an extra effect is added. Finally, the net points are scaled to each indicator's own best and worst possible total, so 50 means no net effect, 100 is the best possible and 0 the worst.</p>
+<p>The Worked example card shows this for one case, Learning Support Effectiveness. We start at 50. "Learners use their own devices" adds 15, and "Per-region support with mandatory training" adds 0. Their interaction subtracts 10. The net is plus 5, within a possible range of minus 150 to plus 250, which normalizes to 51.</p>
+<p>[The card always shows the first interaction in <code>data.js</code>. If the group reorders or edits interactions or values, read the numbers off the card before recording.]</p>
 <p>Several decisions change the same indicator, and no option is best on everything. Take the connectivity decision. "Online only" lowers Equity of Access by 15, but raises Energy and E-waste by 10 and Learning Support Effectiveness by 15. "Offline with periodic sync" raises Equity of Access by 15, and also gives plus 15 on the other two.</p>
 </blockquote>
 <p><em>Action: scroll to the Decision rules table and show the connectivity rows.</em></p>
@@ -187,7 +189,7 @@ ul{padding-left:1.4rem}li input{margin-right:.4rem}
 </blockquote>
 <p><em>Action: scroll through two explanation cards.</em></p>
 <blockquote>
-<p>The How it works page makes the whole model visible: the calculation method, every effect value, every interaction, and our assumptions and limitations. It also shows a worked example step by step. The References page lists 65 sources.</p>
+<p>The How it works page makes the whole model visible: the calculation method, every effect value, every interaction, and our assumptions and limitations. The References page lists 65 sources.</p>
 <p>We also publish a Declaration of AI Use on the same page. We used Kiro, an AI coding assistant, to help write and debug the website code and automated tests, and to draft starter scenario text, indicator wording and option wording. <mark>[Edit to match what the group did.]</mark> The group is responsible for the model. We verify every source, justify every rule and weight, and validate the results. Scores come only from the published rules. <mark>[Say this only if the group has done it.]</mark></p>
 </blockquote>
 <p><em>Action: show the AI Use section of <code>references.html</code> for a few seconds, then scroll to Team contributions.</em></p>
