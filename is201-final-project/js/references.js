@@ -15,7 +15,7 @@
         ai.uses.map((u) => '<li class="card small"><p style="font-weight:600">' + esc(u.tool) + '</p>' +
             '<p class="mt-1" style="color:var(--gray-700)">' + esc(u.purpose) + '</p>' +
             (u.scope ? '<p class="xs text-blue mt-2">Scope: ' + esc(u.scope) + '</p>' : '') + '</li>').join('') +
-        '</ul><div class="callout mt-4"><h3 class="h3 mb-2">Responsibility of the group</h3><p class="small">' + esc(ai.responsibility) + '</p></div>' +
+        '</ul><div class="callout mt-8 mb-8"><h3 class="h3 mb-2">Responsibility of the group</h3><p class="small">' + esc(ai.responsibility) + '</p></div>' +
         '<h3 class="h3 mt-4 mb-2">Limits and cautions</h3><ul class="bullets">' +
         ai.limits.map((l) => '<li>' + esc(l) + '</li>').join('') + '</ul></section>';
     const team = '<section id="team"><h2 class="h1 mb-1">Team contributions</h2>' +
