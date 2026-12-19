@@ -3367,7 +3367,6 @@ window.SIM_DATA = {
     ],
     "responsibility": "The group is responsible for the model. The group verifies every source, justifies every rule and weight, and validates the results. AI-generated ethical judgments do not replace the rule-based model: scores come only from the rules published on the How it works page.",
     "limits": [
-      "AI output can contain errors, including incorrect or invented citations.",
       "Effect values are hypothetical and are not produced by AI as evidence.",
       "AI was not used to make the ethical judgments that the model represents."
     ]
