@@ -379,7 +379,7 @@ window.SIM_DATA = {
         "url": "https://pdfs.semanticscholar.org/a3a7/02fec060695e36404cf02d5eb58bd6c0c9dd.pdf"
       }
     ],
-    "video_id": "",
+    "video_id": "aP3IRxwYing",
     "video_note": "Add the 11-character YouTube video ID to settings.video_id in data.js to embed the group video here.",
     "additional_references": [
       "https://www.qualitymatters.org/sites/default/files/PDFs/StandardsfromtheQMHigherEducationRubric.pdf",
