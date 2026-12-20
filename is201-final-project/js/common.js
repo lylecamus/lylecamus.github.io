@@ -130,7 +130,7 @@
             ['index.html', 'Overview', 'home'],
             ['simulator.html', 'Simulator', 'simulator'],
             ['how-it-works.html', 'How it works', 'model'],
-            ['references.html', 'Credits & Sources', 'references'],
+            ['references.html', 'Credits & References', 'references'],
         ];
         const items = links.map((l) =>
             '<a href="' + l[0] + '"' + (l[2] === page ? ' class="active" aria-current="page"' : '') + '>' + l[1] + '</a>').join('');
